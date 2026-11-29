@@ -339,7 +339,7 @@ private val SEARCH_WHITESPACE = Regex("""\s+""")
 private val CREDITS =
     listOf(
 
-        Regex("""\s*[(\[]\s*(feat|ft|featuring|with)\b[^)\]]*[)\]]""", RegexOption.IGNORE_CASE),
+        Regex("""\s*[(\[]\s*(feat|ft|featuring|with|avec|con|mit|com)\b[^)\]]*[)\]]""", RegexOption.IGNORE_CASE),
 
         Regex("""\s+(feat|ft|featuring)\.?\s+.*$""", RegexOption.IGNORE_CASE),
 

@@ -125,3 +125,4 @@ here must preserve the invariants below.
 
 - Never commit credentials, tokens, keystores or agent session state (`.swarm/`, `.opencode/`, `.jcode/` stay untracked).
 - Local working notes (`ARCHIVETUNE_SESSION_NOTES.md`, `ARCHIVETUNE_CODE_MAP.md`) are scratch memory — never ship them.
+- **Lyrics search titles.** Every provider call in `LyricsHelper` (`fetchProviderLyrics`, `getAllLyrics`) and the lyrics search dialog prefill use `forLyricsSearch()`, which drops credit parentheses including the localized YouTube Music forms ("(avec X)", "(con X)", "(mit X)", "(com X)") and "(Official Video)"-style tags. Never send the raw display title to a lyrics provider; never add words that can start a real title part (e.g. "Part").

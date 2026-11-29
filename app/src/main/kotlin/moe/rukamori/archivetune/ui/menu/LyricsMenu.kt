@@ -122,6 +122,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.lyrics.forLyricsSearch
 import moe.rukamori.archivetune.ai.AiLyricsDocumentParser
 import moe.rukamori.archivetune.ai.AiLyricsSegment
 import moe.rukamori.archivetune.constants.AiApiKeyKey
@@ -213,7 +214,7 @@ fun LyricsMenu(
         rememberSaveable(showSearchDialog, stateSaver = TextFieldValue.Saver) {
             mutableStateOf(
                 TextFieldValue(
-                    text = mediaMetadataProvider().title,
+                    text = mediaMetadataProvider().title.forLyricsSearch(),
                 ),
             )
         }

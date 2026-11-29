@@ -353,7 +353,7 @@ class LyricsHelper
                         async {
                             try {
                                 withTimeoutOrNull(PROVIDER_TIMEOUT_MS) {
-                                    provider.getAllLyrics(mediaId, songTitle, songArtists, songAlbum, duration) lyricsCallback@{ lyrics ->
+                                    provider.getAllLyrics(mediaId, songTitle.forLyricsSearch(), songArtists, songAlbum, duration) lyricsCallback@{ lyrics ->
                                         val normalizedLyrics = LyricsUtils.lyricsOrNotFound(lyrics)
                                         if (normalizedLyrics == LYRICS_NOT_FOUND) return@lyricsCallback
                                         val result = LyricsResult(provider.name, normalizedLyrics)
@@ -501,7 +501,7 @@ class LyricsHelper
                 provider
                     .getLyrics(
                         mediaMetadata.id,
-                        mediaMetadata.title,
+                        mediaMetadata.title.forLyricsSearch(),
                         artist,
                         mediaMetadata.album?.title,
                         mediaMetadata.duration,

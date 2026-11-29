@@ -7067,3 +7067,18 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-40
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Lyrics searched with the localized feat title ("Hope (avec CeeLo)") returned another song's lyrics.
+
+Work Log:
+- YouTube Music localizes feat credits ("avec" in French). `forLyricsSearch()` only stripped feat/ft/featuring/with, and only a few providers called it; `LyricsHelper` passed the raw display title to the others (LrcLib, KuGou, BetterLyrics, SimpMusic, Unison, Musixmatch…), and the search dialog was prefilled with the raw title.
+- `forLyricsSearch()` also strips "(avec …)", "(con …)", "(mit …)", "(com …)". `fetchProviderLyrics` and `getAllLyrics` send the cleaned title to every provider; the search dialog title field is prefilled with it. Cache keys are unchanged.
+- Lyrics already saved for a song are kept: a wrong match must be replaced once through the search dialog or a refresh.
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.
