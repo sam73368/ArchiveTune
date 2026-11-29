@@ -7082,3 +7082,18 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-41
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Updates installed "out of nowhere" with the Play Protect scan/install prompt.
+
+Work Log:
+- `UpdateCheckWorker` downloaded every new canary build in the background and committed an install session; the system confirmation (and Play Protect's "scan or install" prompt, shown for every new APK hash from an unknown source) then popped over whatever the user was doing.
+- Added `AutoInstallUpdatesKey` (default off) and a switch "Install updates automatically" on the Update screen (canary channel). Off: the worker only posts the update notification; installs start from the notification, the update popup or the Update screen.
+- Play Protect's prompt cannot be skipped from the app.
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.

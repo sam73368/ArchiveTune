@@ -1590,6 +1590,7 @@ val LastUpdateCheckKey = longPreferencesKey("lastUpdateCheck")
 val YtDlpManualUpdateHistoryKey = stringSetPreferencesKey("ytDlpManualUpdateHistory")
 val LastNotifiedVersionKey = stringPreferencesKey("lastNotifiedVersion")
 val LastAutoInstallVersionKey = stringPreferencesKey("lastAutoInstallVersion")
+val AutoInstallUpdatesKey = booleanPreferencesKey("autoInstallUpdates")
 
 val SeenNewReleaseIdsKey = stringPreferencesKey("seenNewReleaseIds")
 

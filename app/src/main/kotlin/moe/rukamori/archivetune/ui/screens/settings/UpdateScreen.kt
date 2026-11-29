@@ -106,6 +106,7 @@ import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.BuildConfig
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.constants.AutoInstallUpdatesKey
 import moe.rukamori.archivetune.constants.EnableUpdateNotificationKey
 import moe.rukamori.archivetune.constants.UpdateChannel
 import moe.rukamori.archivetune.constants.UpdateChannelKey
@@ -1159,6 +1160,42 @@ private fun UpdatePreferencesPanel(
                 Text(text = stringResource(R.string.enable_update_notification))
             },
         )
+
+        if (updateChannel == UpdateChannel.CANARY) {
+            val (autoInstallUpdates, onAutoInstallUpdatesChange) =
+                rememberPreference(AutoInstallUpdatesKey, defaultValue = false)
+            SegmentedListItem(
+                onClick = { onAutoInstallUpdatesChange(!autoInstallUpdates) },
+                shapes =
+                    ListItemDefaults.shapes(
+                        shape = MaterialTheme.shapes.extraLarge,
+                    ),
+                modifier = Modifier.fillMaxWidth(),
+                colors =
+                    ListItemDefaults.segmentedColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                leadingContent = {
+                    FeatureIcon(
+                        iconRes = R.drawable.download,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                },
+                trailingContent = {
+                    Switch(
+                        checked = autoInstallUpdates,
+                        onCheckedChange = null,
+                    )
+                },
+                supportingContent = {
+                    Text(text = stringResource(R.string.auto_install_updates_desc))
+                },
+                content = {
+                    Text(text = stringResource(R.string.auto_install_updates))
+                },
+            )
+        }
 
         Card(
             modifier = Modifier.fillMaxWidth(),

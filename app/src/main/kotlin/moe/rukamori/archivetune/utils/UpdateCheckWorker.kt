@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.BuildConfig
+import moe.rukamori.archivetune.constants.AutoInstallUpdatesKey
 import moe.rukamori.archivetune.constants.EnableUpdateNotificationKey
 import moe.rukamori.archivetune.constants.LastAutoInstallVersionKey
 import moe.rukamori.archivetune.constants.UpdateChannel
@@ -83,6 +84,8 @@ class UpdateCheckWorker(
     private suspend fun tryAutoInstall(latestVersion: String): Boolean {
         val ctx = applicationContext
         val dataStore = ctx.dataStore
+        val autoInstall = dataStore.data.map { it[AutoInstallUpdatesKey] ?: false }.first()
+        if (!autoInstall) return false
         val alreadyTried = dataStore.data.map { it[LastAutoInstallVersionKey] }.first()
         if (alreadyTried == latestVersion) return false
         if (!ctx.packageManager.canRequestPackageInstalls()) return false
