@@ -7050,3 +7050,20 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-39
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Bring the live search principle (horizontal artist bubbles, songs by popularity, suggestions) to the TV search.
+
+Work Log:
+- The TV Search tab already used `LiveSearchSuggestionsPanel`, but the rail often opens the search overlay instead (`openSearch` from sub-pages or a second press), which still showed the old suggestion list with artists as rows.
+- The live loader moved out of `SearchScreen` into `rememberLiveSearchResults(rawQuery, provider)` (same logic, the "still current" checks read the latest query through `rememberUpdatedState`).
+- `OnlineSearchScreen` on TV with a YouTube query now shows `LiveSearchSuggestionsPanel` (artist bubbles row scrollable with ◀ ▶, songs ranked by popularity, text suggestions). The overlay's view model gets an empty query meanwhile so it does not run a second search; recent searches still show when the field is empty. Spotify/Apple Music overlays keep their lists.
+- Panel actions close the overlay (`onDismiss`); long-press OK on a song row opens the song menu on TV (phone keeps the haptic only).
+- The full results page already had the artist row on TV (LITE of Nov 12).
+- Nothing compiled locally; not run on a TV.
+
+Stage Summary:
+- Pending CI.

@@ -89,9 +89,14 @@ fun OnlineSearchScreen(
             }
     }
 
-    LaunchedEffect(query, searchProvider) {
+    val tvLivePanel =
+        moe.rukamori.archivetune.ui.tv.LocalTvLayout.current &&
+            searchProvider == SearchProvider.YOUTUBE &&
+            query.isNotBlank()
+
+    LaunchedEffect(query, searchProvider, tvLivePanel) {
         viewModel.updateProvider(searchProvider)
-        viewModel.updateQuery(query)
+        viewModel.updateQuery(if (tvLivePanel) "" else query)
     }
 
     val backgroundColor =
@@ -109,6 +114,31 @@ fun OnlineSearchScreen(
                 .background(backgroundColor),
         contentAlignment = Alignment.TopCenter,
     ) {
+        if (tvLivePanel) {
+            val live = rememberLiveSearchResults(query, searchProvider)
+            Box(
+                modifier =
+                    Modifier
+                        .widthIn(max = SearchContentMaxWidth)
+                        .fillMaxSize()
+                        .padding(top = topContentPadding ?: 12.dp),
+            ) {
+                LiveSearchSuggestionsPanel(
+                    suggestions = live.suggestions,
+                    artists = live.artists,
+                    songs = live.songs,
+                    navController = navController,
+                    maxHeight = Dp.Infinity,
+                    hazeState = null,
+                    disableBlur = true,
+                    onQueryPick = { picked ->
+                        onSearch(picked)
+                        onDismiss()
+                    },
+                    onDismiss = onDismiss,
+                )
+            }
+        } else {
         LazyColumn(
             state = lazyListState,
             contentPadding =
@@ -450,6 +480,7 @@ fun OnlineSearchScreen(
                             ).animateItem(),
                 )
             }
+        }
         }
     }
 }

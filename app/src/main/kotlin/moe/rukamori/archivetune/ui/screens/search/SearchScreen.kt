@@ -72,6 +72,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -168,130 +169,10 @@ fun SearchScreen(
     }
     var searchProvider by rememberEnumPreference(DefaultSearchSourceKey, SearchProvider.YOUTUBE)
 
-    var liveSuggestions by remember { mutableStateOf<SearchSuggestions?>(null) }
-    var liveArtists by remember { mutableStateOf<List<ArtistItem>>(emptyList()) }
-    var liveSongs by remember { mutableStateOf<List<SongItem>>(emptyList()) }
-    val (hideExplicit) = rememberPreference(HideExplicitKey, defaultValue = false)
-    val (showVideosInSearch) = rememberPreference(ShowVideosInSearchKey, defaultValue = false)
-    val hideVideo = !showVideosInSearch
-    val database = moe.rukamori.archivetune.LocalDatabase.current
-    LaunchedEffect(searchQuery, searchProvider, hideExplicit, hideVideo) {
-        val query = searchQuery.trim()
-        if (query.isEmpty()) {
-            liveSuggestions = null
-            liveArtists = emptyList()
-            liveSongs = emptyList()
-            return@LaunchedEffect
-        }
-
-        delay(250)
-        if (searchQuery.trim() != query) return@LaunchedEffect
-
-        val plexArtists = plexArtistsMatching(database, query)
-
-        val suggestionPage = YouTube.searchSuggestions(query).getOrNull()
-        val recommended =
-            suggestionPage
-                ?.recommendedItems
-                .orEmpty()
-                .filterExplicit(hideExplicit)
-                .filterVideo(hideVideo)
-        if (searchQuery.trim() != query) return@LaunchedEffect
-        suggestionPage?.let { page ->
-            liveSuggestions = SearchSuggestions(queries = page.queries, recommendedItems = recommended)
-        }
-        val recommendedArtists = recommended.filterIsInstance<ArtistItem>().distinctBy { it.id }
-        val recommendedSongs = recommended.filterIsInstance<SongItem>()
-        val isYouTubeSearch = searchProvider == SearchProvider.YOUTUBE
-        if (!isYouTubeSearch) {
-            liveArtists = (plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }
-        } else if (liveArtists.isEmpty()) {
-            liveArtists = recommendedArtists
-        }
-        if (!isYouTubeSearch || liveSongs.isEmpty()) {
-            liveSongs =
-                SongVersions.sortByPopularity(
-                    SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
-                    query,
-                )
-        }
-        if (!isYouTubeSearch) return@LaunchedEffect
-
-        coroutineScope {
-            val completedQuery =
-                suggestionPage
-                    ?.queries
-                    ?.firstOrNull()
-                    ?.trim()
-                    ?.takeIf { it.length > query.length && it.startsWith(query, ignoreCase = true) }
-            val completedArtistsJob =
-                async {
-                    completedQuery
-                        ?.let { YouTube.search(it, YouTube.SearchFilter.FILTER_ARTIST).getOrNull() }
-                        ?.items
-                        ?.filterIsInstance<ArtistItem>()
-                        ?.take(3)
-                        .orEmpty()
-                }
-            val exactArtistsJob =
-                async {
-                    YouTube
-                        .search(query, YouTube.SearchFilter.FILTER_ARTIST)
-                        .getOrNull()
-                        ?.items
-                        ?.filterIsInstance<ArtistItem>()
-                        ?.take(5)
-                        .orEmpty()
-                }
-            val songsJob =
-                async {
-                    YouTube
-                        .search(query, YouTube.SearchFilter.FILTER_SONG)
-                        .getOrNull()
-                        ?.items
-                        ?.filterIsInstance<SongItem>()
-                        ?.filterExplicit(hideExplicit)
-                        ?.filterVideo(hideVideo)
-                        .orEmpty()
-                }
-
-            val artists =
-                (recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await())
-                    .distinctBy { it.id }
-                    .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
-                    .take(LiveArtistLimit)
-            if (searchQuery.trim() != query) return@coroutineScope
-            if (artists.map { it.id } != liveArtists.map { it.id }) liveArtists = artists
-
-            val songs =
-                (songsJob.await() + recommendedSongs)
-                    .map { SongVersions.withKnownAlbumVersion(it) }
-                    .let { SongVersions.mergeSameSongs(it) }
-                    .let { it.dropSingleTwins() }
-            if (searchQuery.trim() != query) return@coroutineScope
-            val ranked = SongVersions.sortByPopularity(songs, query)
-
-            suspend fun refine(): List<SongItem> {
-                val refined =
-                    SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
-                        ranked.drop(LiveSongRefineCount)
-                return SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
-            }
-
-            fun publish(result: List<SongItem>) {
-                if (searchQuery.trim() == query && result.map { it.id } != liveSongs.map { it.id }) liveSongs = result
-            }
-
-            val quick = withTimeoutOrNull(LiveRefineWaitMs) { refine() }
-            if (quick != null) {
-                publish(quick)
-            } else {
-                publish(ranked)
-                publish(refine())
-            }
-            Unit
-        }
-    }
+    val live = rememberLiveSearchResults(searchQuery, searchProvider)
+    val liveSuggestions = live.suggestions
+    val liveArtists = live.artists
+    val liveSongs = live.songs
 
     val onSearchSourceSelection: (SearchSource, SearchProvider) -> Unit = { _, provider ->
         searchProvider = provider
@@ -525,9 +406,149 @@ private fun RecentSearchesPanel(
     }
 }
 
+internal data class LiveSearchResults(
+    val suggestions: SearchSuggestions?,
+    val artists: List<ArtistItem>,
+    val songs: List<SongItem>,
+)
+
+@Composable
+internal fun rememberLiveSearchResults(
+    rawQuery: String,
+    provider: SearchProvider,
+): LiveSearchResults {
+    var liveSuggestions by remember { mutableStateOf<SearchSuggestions?>(null) }
+    var liveArtists by remember { mutableStateOf<List<ArtistItem>>(emptyList()) }
+    var liveSongs by remember { mutableStateOf<List<SongItem>>(emptyList()) }
+    val (hideExplicit) = rememberPreference(HideExplicitKey, defaultValue = false)
+    val (showVideosInSearch) = rememberPreference(ShowVideosInSearchKey, defaultValue = false)
+    val hideVideo = !showVideosInSearch
+    val database = moe.rukamori.archivetune.LocalDatabase.current
+    val currentQuery by rememberUpdatedState(rawQuery)
+    LaunchedEffect(rawQuery, provider, hideExplicit, hideVideo) {
+        val query = rawQuery.trim()
+        if (query.isEmpty()) {
+            liveSuggestions = null
+            liveArtists = emptyList()
+            liveSongs = emptyList()
+            return@LaunchedEffect
+        }
+
+        delay(250)
+        if (currentQuery.trim() != query) return@LaunchedEffect
+
+        val plexArtists = plexArtistsMatching(database, query)
+
+        val suggestionPage = YouTube.searchSuggestions(query).getOrNull()
+        val recommended =
+            suggestionPage
+                ?.recommendedItems
+                .orEmpty()
+                .filterExplicit(hideExplicit)
+                .filterVideo(hideVideo)
+        if (currentQuery.trim() != query) return@LaunchedEffect
+        suggestionPage?.let { page ->
+            liveSuggestions = SearchSuggestions(queries = page.queries, recommendedItems = recommended)
+        }
+        val recommendedArtists = recommended.filterIsInstance<ArtistItem>().distinctBy { it.id }
+        val recommendedSongs = recommended.filterIsInstance<SongItem>()
+        val isYouTubeSearch = provider == SearchProvider.YOUTUBE
+        if (!isYouTubeSearch) {
+            liveArtists = (plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }
+        } else if (liveArtists.isEmpty()) {
+            liveArtists = recommendedArtists
+        }
+        if (!isYouTubeSearch || liveSongs.isEmpty()) {
+            liveSongs =
+                SongVersions.sortByPopularity(
+                    SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
+                    query,
+                )
+        }
+        if (!isYouTubeSearch) return@LaunchedEffect
+
+        coroutineScope {
+            val completedQuery =
+                suggestionPage
+                    ?.queries
+                    ?.firstOrNull()
+                    ?.trim()
+                    ?.takeIf { it.length > query.length && it.startsWith(query, ignoreCase = true) }
+            val completedArtistsJob =
+                async {
+                    completedQuery
+                        ?.let { YouTube.search(it, YouTube.SearchFilter.FILTER_ARTIST).getOrNull() }
+                        ?.items
+                        ?.filterIsInstance<ArtistItem>()
+                        ?.take(3)
+                        .orEmpty()
+                }
+            val exactArtistsJob =
+                async {
+                    YouTube
+                        .search(query, YouTube.SearchFilter.FILTER_ARTIST)
+                        .getOrNull()
+                        ?.items
+                        ?.filterIsInstance<ArtistItem>()
+                        ?.take(5)
+                        .orEmpty()
+                }
+            val songsJob =
+                async {
+                    YouTube
+                        .search(query, YouTube.SearchFilter.FILTER_SONG)
+                        .getOrNull()
+                        ?.items
+                        ?.filterIsInstance<SongItem>()
+                        ?.filterExplicit(hideExplicit)
+                        ?.filterVideo(hideVideo)
+                        .orEmpty()
+                }
+
+            val artists =
+                (recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await())
+                    .distinctBy { it.id }
+                    .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
+                    .take(LiveArtistLimit)
+            if (currentQuery.trim() != query) return@coroutineScope
+            if (artists.map { it.id } != liveArtists.map { it.id }) liveArtists = artists
+
+            val songs =
+                (songsJob.await() + recommendedSongs)
+                    .map { SongVersions.withKnownAlbumVersion(it) }
+                    .let { SongVersions.mergeSameSongs(it) }
+                    .let { it.dropSingleTwins() }
+            if (currentQuery.trim() != query) return@coroutineScope
+            val ranked = SongVersions.sortByPopularity(songs, query)
+
+            suspend fun refine(): List<SongItem> {
+                val refined =
+                    SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
+                        ranked.drop(LiveSongRefineCount)
+                return SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
+            }
+
+            fun publish(result: List<SongItem>) {
+                if (currentQuery.trim() == query && result.map { it.id } != liveSongs.map { it.id }) liveSongs = result
+            }
+
+            val quick = withTimeoutOrNull(LiveRefineWaitMs) { refine() }
+            if (quick != null) {
+                publish(quick)
+            } else {
+                publish(ranked)
+                publish(refine())
+            }
+            Unit
+        }
+    }
+
+    return LiveSearchResults(liveSuggestions, liveArtists, liveSongs)
+}
+
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
-private fun LiveSearchSuggestionsPanel(
+internal fun LiveSearchSuggestionsPanel(
     suggestions: SearchSuggestions?,
     artists: List<ArtistItem>,
     songs: List<SongItem>,
@@ -536,6 +557,7 @@ private fun LiveSearchSuggestionsPanel(
     hazeState: HazeState?,
     disableBlur: Boolean,
     onQueryPick: (String) -> Unit,
+    onDismiss: () -> Unit = {},
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
@@ -589,7 +611,10 @@ private fun LiveSearchSuggestionsPanel(
                         ) { artist ->
                             SearchArtistChip(
                                 artist = artist,
-                                onClick = { navController.navigate("artist/${artist.id}") },
+                                onClick = {
+                                    navController.navigate("artist/${artist.id}")
+                                    onDismiss()
+                                },
                             )
                         }
                     }
@@ -615,6 +640,7 @@ private fun LiveSearchSuggestionsPanel(
                     navController = navController,
                     playerConnection = playerConnection,
                     haptic = haptic,
+                    onDismiss = onDismiss,
                 )
             }
 
@@ -837,7 +863,10 @@ private fun SuggestedResultRow(
     navController: NavController,
     playerConnection: PlayerConnection,
     haptic: HapticFeedback,
+    onDismiss: () -> Unit = {},
 ) {
+    val tv = moe.rukamori.archivetune.ui.tv.LocalTvLayout.current
+    val menuState = moe.rukamori.archivetune.ui.component.LocalMenuState.current
     YouTubeListItem(
         item = item,
         isActive =
@@ -863,20 +892,42 @@ private fun SuggestedResultRow(
                                         item.toMediaMetadata(),
                                     ),
                                 )
+                                onDismiss()
                             }
                         }
 
-                        is AlbumItem -> navController.navigate("album/${item.id}")
+                        is AlbumItem -> {
+                            navController.navigate("album/${item.id}")
+                            onDismiss()
+                        }
 
-                        is ArtistItem -> navController.navigate("artist/${item.id}")
+                        is ArtistItem -> {
+                            navController.navigate("artist/${item.id}")
+                            onDismiss()
+                        }
 
-                        is PlaylistItem -> navController.navigate("online_playlist/${item.id}")
+                        is PlaylistItem -> {
+                            navController.navigate("online_playlist/${item.id}")
+                            onDismiss()
+                        }
 
                         else -> {}
                     }
                 },
                 onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    if (tv && item is SongItem) {
+                        menuState.show {
+                            moe.rukamori.archivetune.ui.menu.YouTubeSongMenu(
+                                song = item,
+                                navController = navController,
+                                onDismiss = {
+                                    menuState.dismiss()
+                                    onDismiss()
+                                },
+                            )
+                        }
+                    }
                 },
             ),
     )
