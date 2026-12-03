@@ -7097,3 +7097,17 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-42
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: "The app is stuck, nothing starts" (log of Dec 3, in the car: BMW X1 Bluetooth + Android Auto, Plex tracks).
+
+Work Log:
+- The log shows no crash and no frozen service: each time playback starts it is paused again within about 0.6 s (07:22:56, 07:23:04, 07:23:06, 07:23:15, 07:23:16, 07:23:18), and Android sent a permanent audio focus loss (`onAudioFocusChange(-1)`, another app or the car took the audio) five times (07:22:33, 07:23:02, 07:23:10, 07:23:38, 07:23:51). Nothing in the log says who sent the quick pauses (car AVRCP button, Android Auto, a failed focus request, or the mute pause).
+- Added `PlayPause` logs: every playWhenReady change with Media3's reason and the media controller package that requested it (`controllerForCurrentRequest`, "app" otherwise), every audio focus change, focus requests that come back delayed/failed (with the audio mode), and the two internal pause paths (focus not held, device media volume muted).
+- No behavior change. Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI; next log will name the source of the pauses.

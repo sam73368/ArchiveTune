@@ -4970,6 +4970,9 @@ class MusicService :
     }
 
     private fun pauseForAudioFocusLoss(resumeWhenFocusReturns: Boolean) {
+        if (player.playWhenReady) {
+            Timber.tag("PlayPause").w("pausing: audio focus not held (resumeWhenFocusReturns=%s)", resumeWhenFocusReturns)
+        }
         audioFocusVolumeFactor.value = 1f
         wasPlayingBeforeAudioFocusLoss = resumeWhenFocusReturns && player.playWhenReady
         if (player.playWhenReady) {
@@ -4984,7 +4987,35 @@ class MusicService :
         return false
     }
 
+    private fun playWhenReadyReasonName(reason: Int): String =
+        when (reason) {
+            Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST -> "user_request"
+            Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS -> "audio_focus_loss"
+            Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY -> "becoming_noisy"
+            Player.PLAY_WHEN_READY_CHANGE_REASON_REMOTE -> "remote"
+            Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM -> "end_of_item"
+            Player.PLAY_WHEN_READY_CHANGE_REASON_SUPPRESSED_TOO_LONG -> "suppressed_too_long"
+            else -> reason.toString()
+        }
+
+    private fun audioFocusName(focusChange: Int): String =
+        when (focusChange) {
+            AudioManager.AUDIOFOCUS_GAIN -> "gain"
+            AudioManager.AUDIOFOCUS_LOSS -> "loss"
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> "loss_transient"
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> "duck"
+            AudioManager.AUDIOFOCUS_GAIN_TRANSIENT -> "gain_transient"
+            AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK -> "gain_transient_may_duck"
+            else -> focusChange.toString()
+        }
+
     private fun handleAudioFocusChange(focusChange: Int) {
+        Timber.tag("PlayPause").i(
+            "audio focus %s playWhenReady=%s resumeAfter=%s",
+            audioFocusName(focusChange),
+            player.playWhenReady,
+            wasPlayingBeforeAudioFocusLoss,
+        )
         when (focusChange) {
             AudioManager.AUDIOFOCUS_GAIN -> {
                 hasAudioFocus = true
@@ -5054,6 +5085,13 @@ class MusicService :
         audioFocusRequest?.let { request ->
             val result = audioManager.requestAudioFocus(request)
             hasAudioFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            if (!hasAudioFocus) {
+                Timber.tag("PlayPause").w(
+                    "audio focus request %s mode=%d",
+                    if (result == AudioManager.AUDIOFOCUS_REQUEST_DELAYED) "delayed" else "failed",
+                    audioManager.mode,
+                )
+            }
             if (hasAudioFocus) {
                 restoreAudioFocusVolume()
             }
@@ -5137,6 +5175,7 @@ class MusicService :
                     player.playbackState != Player.STATE_ENDED
 
             if (canPauseNow) {
+                Timber.tag("PlayPause").w("pausing: device media volume is muted (requestedWhileMuted=%s)", playbackRequestedWhileMuted)
                 player.pause()
                 wasAutoPausedByDeviceMute = true
                 registerMuteRecoveryObserver()
@@ -8025,6 +8064,20 @@ class MusicService :
         reason: Int,
     ) {
         super.onPlayWhenReadyChanged(playWhenReady, reason)
+        val requestingController =
+            if (::mediaSession.isInitialized) {
+                runCatching { mediaSession.controllerForCurrentRequest?.packageName }.getOrNull()
+            } else {
+                null
+            }
+        Timber.tag("PlayPause").i(
+            "playWhenReady=%s reason=%s controller=%s focus=%s state=%d",
+            playWhenReady,
+            playWhenReadyReasonName(reason),
+            requestingController ?: "app",
+            hasAudioFocus,
+            player.playbackState,
+        )
         val isEndOfOutgoingItemPause =
             !playWhenReady &&
                 reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM &&
