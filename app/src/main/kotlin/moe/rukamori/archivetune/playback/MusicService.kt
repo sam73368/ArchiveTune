@@ -8070,6 +8070,9 @@ class MusicService :
             } else {
                 null
             }
+        if (playWhenReady && requestingController == null) {
+            CarPauseGuard.onAppPlay()
+        }
         Timber.tag("PlayPause").i(
             "playWhenReady=%s reason=%s controller=%s focus=%s state=%d",
             playWhenReady,

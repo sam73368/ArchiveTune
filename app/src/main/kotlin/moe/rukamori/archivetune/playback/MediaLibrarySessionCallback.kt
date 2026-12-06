@@ -146,6 +146,39 @@ class MediaLibrarySessionCallback
             return subList(from.toInt(), to)
         }
 
+        override fun onMediaButtonEvent(
+            session: MediaSession,
+            controllerInfo: MediaSession.ControllerInfo,
+            intent: android.content.Intent,
+        ): Boolean {
+            val event =
+                androidx.core.content.IntentCompat.getParcelableExtra(
+                    intent,
+                    android.content.Intent.EXTRA_KEY_EVENT,
+                    android.view.KeyEvent::class.java,
+                ) ?: return false
+            val playing = session.player.playWhenReady
+            val wouldPause =
+                playing &&
+                    (
+                        event.keyCode == android.view.KeyEvent.KEYCODE_MEDIA_PAUSE ||
+                            event.keyCode == android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE ||
+                            event.keyCode == android.view.KeyEvent.KEYCODE_HEADSETHOOK
+                    )
+            val ignore = wouldPause && CarPauseGuard.shouldIgnorePause()
+            if (event.action == android.view.KeyEvent.ACTION_DOWN) {
+                timber.log.Timber.tag("PlayPause").i(
+                    "media button %s from=%s playing=%s sinceAppPlayMs=%d ignored=%s",
+                    android.view.KeyEvent.keyCodeToString(event.keyCode),
+                    controllerInfo.packageName,
+                    playing,
+                    CarPauseGuard.msSinceAppPlay().coerceAtMost(999_999L),
+                    ignore,
+                )
+            }
+            return ignore
+        }
+
         override fun onConnect(
             session: MediaSession,
             controller: MediaSession.ControllerInfo,

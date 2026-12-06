@@ -7111,3 +7111,17 @@ Work Log:
 
 Stage Summary:
 - Pending CI; next log will name the source of the pauses.
+
+---
+Task ID: LITE-43
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Second log for "nothing starts" (Dec 6, BMW X1 Bluetooth + Android Auto).
+
+Work Log:
+- The new `PlayPause` lines settle it: every play comes from the app (`controller=app`, focus held) and 0.6–0.7 s later a pause arrives with `reason=user_request controller=moe.rukamori.archivetune.debug` (Media3 attributes system media-key events to the app's own notification controller). No focus loss, no mute pause, no error: the car sends PAUSE over Bluetooth right after the phone starts.
+- Added `CarPauseGuard` and `onMediaButtonEvent`: a PAUSE / PLAY_PAUSE / HEADSETHOOK key arriving within 2.5 s of an in-app play is consumed; every media key is logged (key, sender, ms since the in-app play, ignored or not).
+- Nothing compiled locally; not run on a device or in the car.
+
+Stage Summary:
+- Pending CI.
