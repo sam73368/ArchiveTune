@@ -7125,3 +7125,18 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-44
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Casting often needs a second try and sometimes nothing works.
+
+Work Log:
+- The Dec 6 log only shows "Casting Plex file" and nothing else from Cast: no session, load or proxy logs existed. Code review found the likely failures: (1) Media3's `RemoteCastPlayer` loads the WHOLE queue in one message, and Cast messages are capped at 64 KB, so long queues (albums, radios, Plex artists) failed silently; (2) the receiver's proxy fetched resolved URLs with a plain `HttpURLConnection` (system DNS, so `*.plex.direct` breaks behind DNS-rebinding protection, no app headers, no custom schemes like Deezer/Echo/Tidal DASH/SoundCloud HLS, no cache/downloads); (3) when the proxy had no LAN address the converter resolved every queue item on the main thread; (4) the proxy server started on the main thread at the first load.
+- New `CastQueueFeeder.kt`: `CastQueuePlan` (window of 3 before / 15 after in play order), `CastQueueFeeder` (chunks of 20 after the receiver confirms, reload after 12 s idle up to 2 times, backlog returned on transfer back), `CastQueueForwardingPlayer` (windowing for new queues and chunking big adds while casting).
+- `LocalCastMediaServer` streams through the app's playback `DataSource` (new `CastMediaItemResolver.castDataSourceFactory` / `castMimeType`, implemented in `MusicService`), opens off the main thread, logs every request; warm-up on session starting/resuming; items are tagged as music tracks for the receiver; session events logged with Cast status codes.
+- Nothing compiled locally; not tested with a Cast device.
+
+Stage Summary:
+- Pending CI.

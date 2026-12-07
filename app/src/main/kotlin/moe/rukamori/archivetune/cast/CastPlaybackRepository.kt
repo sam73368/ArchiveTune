@@ -10,11 +10,16 @@ package moe.rukamori.archivetune.cast
 import android.content.Context
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.datasource.DataSource
 import androidx.media3.exoplayer.ExoPlayer
 import kotlinx.coroutines.flow.StateFlow
 
 fun interface CastMediaItemResolver {
     fun resolveForCast(mediaItem: MediaItem): MediaItem
+
+    fun castDataSourceFactory(): DataSource.Factory? = null
+
+    fun castMimeType(mediaItem: MediaItem): String? = null
 }
 
 interface CastPlaybackRepository {

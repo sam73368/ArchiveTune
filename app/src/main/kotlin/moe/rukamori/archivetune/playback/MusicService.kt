@@ -1585,7 +1585,7 @@ class MusicService :
                 .createPlayer(
                     context = this,
                     localPlayer = localPlayer,
-                    mediaItemResolver = CastMediaItemResolver(::resolveMediaItemForCast),
+                    mediaItemResolver = castMediaItemResolver,
                 ).apply {
                     addListener(this@MusicService)
                     sleepTimer = SleepTimer(scope, this, this@MusicService)
@@ -4627,7 +4627,7 @@ class MusicService :
                     .createPlayer(
                         context = this,
                         localPlayer = localPlayer,
-                        mediaItemResolver = CastMediaItemResolver(::resolveMediaItemForCast),
+                        mediaItemResolver = castMediaItemResolver,
                     ).apply {
                         addListener(this@MusicService)
                     }
@@ -9262,6 +9262,32 @@ class MusicService :
                 }.getOrDefault(false)
             } finally {
                 cancelOnCompletion.dispose()
+            }
+        }
+
+    private val castDataSourceFactory: DataSource.Factory by lazy { createDataSourceFactory() }
+
+    private val castMediaItemResolver =
+        object : CastMediaItemResolver {
+            override fun resolveForCast(mediaItem: MediaItem): MediaItem = resolveMediaItemForCast(mediaItem)
+
+            override fun castDataSourceFactory(): DataSource.Factory = castDataSourceFactory
+
+            override fun castMimeType(mediaItem: MediaItem): String? {
+                val mediaId = mediaItem.localConfiguration?.customCacheKey ?: mediaItem.mediaId
+                return runCatching {
+                    runBlocking(Dispatchers.IO) {
+                        withTimeoutOrNull(CAST_MIME_LOOKUP_TIMEOUT_MS) {
+                            database
+                                .format(mediaId)
+                                .first()
+                                ?.mimeType
+                                ?.substringBefore(";")
+                                ?.trim()
+                                ?.takeIf { it.isNotEmpty() }
+                        }
+                    }
+                }.getOrNull()
             }
         }
 
@@ -14020,6 +14046,7 @@ class MusicService :
         const val LIBRARY = "library"
         const val HOME_QUICK_PICKS = "home_quick_picks"
 
+        private const val CAST_MIME_LOOKUP_TIMEOUT_MS = 1_500L
         private const val TIDAL_CACHE_KEY_PREFIX = "tidal:"
         private const val ALTERNATE_UPLOAD_CACHE_KEY_PREFIX = "ytalt:"
         private const val UNSYNCED_LYRICS_RETRY_MS = 12L * 60 * 60 * 1000

@@ -13,24 +13,31 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
+import android.os.SystemClock
 import android.webkit.MimeTypeMap
 import androidx.core.net.toUri
 import androidx.media3.cast.CastPlayer
 import androidx.media3.cast.DefaultMediaItemConverter
 import androidx.media3.cast.MediaItemConverter
 import androidx.media3.cast.RemoteCastPlayer
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.PlayerTransferState
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.DataSourceException
+import androidx.media3.datasource.DataSpec
 import androidx.media3.exoplayer.ExoPlayer
+import com.google.android.gms.cast.CastStatusCodes
 import com.google.android.gms.cast.MediaInfo
 import com.google.android.gms.cast.MediaQueueItem
 import com.google.android.gms.cast.framework.CastContext
-import com.google.android.gms.cast.framework.media.RemoteMediaClient
-import com.google.android.gms.cast.framework.media.MediaQueue
 import com.google.android.gms.cast.framework.CastSession
 import com.google.android.gms.cast.framework.SessionManagerListener
+import com.google.android.gms.cast.framework.media.MediaQueue
+import com.google.android.gms.cast.framework.media.RemoteMediaClient
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -45,9 +52,6 @@ import io.ktor.server.response.respond
 import io.ktor.server.response.respondOutputStream
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import timber.log.Timber
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
@@ -61,6 +65,11 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 import kotlin.math.min
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withContext
+import timber.log.Timber
 import com.google.android.gms.cast.MediaMetadata as CastMetadata
 
 private const val MAX_FETCHED_QUEUE_ITEMS = 500
@@ -125,7 +134,7 @@ class DefaultCastPlaybackRepository(
         queueClient = null
         CastQueueItems.clear()
     }
-    private val remotePlayersBySessionPlayer = ConcurrentHashMap<Player, RemoteCastPlayer>()
+    private val remotePlayersBySessionPlayer = ConcurrentHashMap<Player, RemotePlayers>()
 
     override val screenState: StateFlow<CastScreenState> = mutableScreenState
 
@@ -153,21 +162,33 @@ class DefaultCastPlaybackRepository(
                 .Builder(context.applicationContext)
                 .setMediaItemConverter(converter)
                 .build()
-        return CastPlayer
-            .Builder(context.applicationContext)
-            .setLocalPlayer(localPlayer)
-            .setRemotePlayer(remotePlayer)
-            .setTransferCallback(SafeCastTransferCallback(localPlayer))
-            .build()
-            .also { castPlayer -> remotePlayersBySessionPlayer[castPlayer] = remotePlayer }
+        val feeder = CastQueueFeeder { remotePlayer.isCastSessionAvailable }
+        val castPlayer =
+            CastPlayer
+                .Builder(context.applicationContext)
+                .setLocalPlayer(localPlayer)
+                .setRemotePlayer(remotePlayer)
+                .setTransferCallback(SafeCastTransferCallback(localPlayer, feeder))
+                .build()
+        return CastQueueForwardingPlayer(
+            castPlayer = castPlayer,
+            isRemoteActive = { remotePlayer.isCastSessionAvailable },
+            feeder = feeder,
+        ).also { sessionPlayer -> remotePlayersBySessionPlayer[sessionPlayer] = RemotePlayers(remotePlayer, feeder) }
     }
 
     override fun releasePlayer(player: Player) {
-        remotePlayersBySessionPlayer.remove(player)?.let { remotePlayer ->
-            runCatching { remotePlayer.release() }
+        remotePlayersBySessionPlayer.remove(player)?.let { players ->
+            players.feeder.cancel()
+            runCatching { players.remote.release() }
                 .onFailure { Timber.tag("Cast").w(it, "Unable to release remote Cast player") }
         }
     }
+
+    private class RemotePlayers(
+        val remote: RemoteCastPlayer,
+        val feeder: CastQueueFeeder,
+    )
 
     override fun disconnect() {
         castContext?.sessionManager?.endCurrentSession(true)
@@ -197,12 +218,17 @@ class DefaultCastPlaybackRepository(
 
     private val sessionListener =
         object : SessionManagerListener<CastSession> {
-            override fun onSessionStarting(session: CastSession) = updateState(session)
+            override fun onSessionStarting(session: CastSession) {
+                Timber.tag("Cast").i("Session starting on %s", session.castDevice?.friendlyName)
+                localMediaServer.warmUp()
+                updateState(session)
+            }
 
             override fun onSessionStarted(
                 session: CastSession,
                 sessionId: String,
             ) {
+                Timber.tag("Cast").i("Session started on %s", session.castDevice?.friendlyName)
                 attachQueue(session)
                 updateState(session)
             }
@@ -211,17 +237,22 @@ class DefaultCastPlaybackRepository(
                 session: CastSession,
                 error: Int,
             ) {
+                Timber.tag("Cast").w("Session start failed: %s", CastStatusCodes.getStatusCodeString(error))
                 localMediaServer.stop()
                 detachQueue()
                 updateState(null)
             }
 
-            override fun onSessionEnding(session: CastSession) = updateState(session)
+            override fun onSessionEnding(session: CastSession) {
+                Timber.tag("Cast").i("Session ending")
+                updateState(session)
+            }
 
             override fun onSessionEnded(
                 session: CastSession,
                 error: Int,
             ) {
+                Timber.tag("Cast").i("Session ended: %s", CastStatusCodes.getStatusCodeString(error))
                 localMediaServer.stop()
                 detachQueue()
                 updateState(null)
@@ -230,12 +261,17 @@ class DefaultCastPlaybackRepository(
             override fun onSessionResuming(
                 session: CastSession,
                 sessionId: String,
-            ) = updateState(session)
+            ) {
+                Timber.tag("Cast").i("Session resuming")
+                localMediaServer.warmUp()
+                updateState(session)
+            }
 
             override fun onSessionResumed(
                 session: CastSession,
                 wasSuspended: Boolean,
             ) {
+                Timber.tag("Cast").i("Session resumed (wasSuspended=%s)", wasSuspended)
                 attachQueue(session)
                 updateState(session)
             }
@@ -244,6 +280,7 @@ class DefaultCastPlaybackRepository(
                 session: CastSession,
                 error: Int,
             ) {
+                Timber.tag("Cast").w("Session resume failed: %s", CastStatusCodes.getStatusCodeString(error))
                 localMediaServer.stop()
                 detachQueue()
                 updateState(null)
@@ -252,7 +289,10 @@ class DefaultCastPlaybackRepository(
             override fun onSessionSuspended(
                 session: CastSession,
                 reason: Int,
-            ) = updateState(session)
+            ) {
+                Timber.tag("Cast").w("Session suspended (reason=%d)", reason)
+                updateState(session)
+            }
         }
 
     private fun updateState(session: CastSession?) {
@@ -277,17 +317,50 @@ class DefaultCastPlaybackRepository(
 
 private class SafeCastTransferCallback(
     private val localPlayer: Player,
+    private val feeder: CastQueueFeeder,
 ) : CastPlayer.TransferCallback {
     override fun transferState(
         sourcePlayer: Player,
         targetPlayer: Player,
     ) {
-        val transferState = PlayerTransferState.fromPlayer(sourcePlayer)
+        val fullState = PlayerTransferState.fromPlayer(sourcePlayer)
         if (targetPlayer !== localPlayer) {
-            CastQueueItems.expect(transferState.mediaItems)
-            transferState.setToPlayer(targetPlayer)
+            feeder.cancel()
+            val plan = CastQueuePlan.inPlayOrder(sourcePlayer, fullState.mediaItems, fullState.currentMediaItemIndex)
+            val windowState =
+                fullState
+                    .buildUpon()
+                    .setMediaItems(plan.window)
+                    .setCurrentMediaItemIndex(plan.currentIndex)
+                    .build()
+            CastQueueItems.expect(plan.window)
+            windowState.setToPlayer(targetPlayer)
+            if (plan.window.isNotEmpty()) {
+                feeder.start(targetPlayer, plan) { windowState.setToPlayer(targetPlayer) }
+            }
             return
         }
+
+        val (pendingBefore, pendingAfter) = feeder.drainBacklog()
+        val transferState =
+            if (pendingBefore.isEmpty() && pendingAfter.isEmpty()) {
+                fullState
+            } else {
+                Timber.tag("Cast").i(
+                    "Restoring %d songs the receiver had not received yet",
+                    pendingBefore.size + pendingAfter.size,
+                )
+                fullState
+                    .buildUpon()
+                    .setMediaItems(pendingBefore + fullState.mediaItems + pendingAfter)
+                    .setCurrentMediaItemIndex(fullState.currentMediaItemIndex + pendingBefore.size)
+                    .build()
+            }
+        Timber.tag("Cast").i(
+            "Transfer back to the phone: %d songs, current=%d",
+            transferState.mediaItems.size,
+            transferState.currentMediaItemIndex,
+        )
 
         val localItems = localPlayer.mediaItems()
         val sourceCurrentIndex = transferState.currentMediaItemIndex
@@ -404,12 +477,24 @@ private class GmsCastMediaItemConverter(
 
     private fun MediaItem.resolveForReceiver(): MediaItem {
         val uri = localConfiguration?.uri ?: return this
-        if (uri.isHttpUrl()) return this
+        if (uri.isHttpUrl()) return this.asMusicTrack()
         if (uri.isLocalFileUrl()) {
-            localMediaServer.prepare(this)?.let { return it }
+            localMediaServer.prepare(this)?.let { return it.asMusicTrack() }
         }
-        localMediaServer.prepare(this, mediaItemResolver)?.let { return it }
-        return mediaItemResolver.resolveForCast(this)
+        localMediaServer.prepare(this, mediaItemResolver)?.let { return it.asMusicTrack() }
+        Timber.tag("Cast").w("No local network address for the Cast proxy, %s cannot be cast", mediaId)
+        return this.asMusicTrack()
+    }
+
+    private fun MediaItem.asMusicTrack(): MediaItem {
+        if (mediaMetadata.mediaType != null) return this
+        return buildUpon()
+            .setMediaMetadata(
+                mediaMetadata
+                    .buildUpon()
+                    .setMediaType(androidx.media3.common.MediaMetadata.MEDIA_TYPE_MUSIC)
+                    .build(),
+            ).build()
     }
 
     private fun Uri.isHttpUrl(): Boolean {
@@ -534,6 +619,13 @@ private class LocalCastMediaServer(
     @Volatile private var port: Int = 0
     @Volatile private var hostAddress: String? = null
 
+    fun warmUp() {
+        Thread({
+            runCatching { ensureStarted() }
+                .onFailure { Timber.tag("Cast").w(it, "Unable to warm up the local Cast media server") }
+        }, "CastServerWarmUp").apply { isDaemon = true }.start()
+    }
+
     @Synchronized
     fun prepare(
         mediaItem: MediaItem,
@@ -553,6 +645,7 @@ private class LocalCastMediaServer(
                 uri = uri,
                 mimeType = resolvedMimeType,
                 mediaItemResolver = mediaItemResolver,
+                cacheKey = mediaItem.localConfiguration?.customCacheKey ?: mediaItem.mediaId,
             )
         return mediaItem
             .withReceiverArtwork(host)
@@ -593,14 +686,28 @@ private class LocalCastMediaServer(
                             val token = call.parameters["token"]
                             val item = token?.let(servedItems::get)
                             if (item == null) {
+                                Timber.tag("Cast").w("Receiver asked for an unknown stream %s", token?.take(8))
                                 call.respond(HttpStatusCode.NotFound)
                                 return@get
                             }
-                            val source = openSource(item, call.request.header(HttpHeaders.Range))
+                            val range = call.request.header(HttpHeaders.Range)
+                            val startedAt = SystemClock.elapsedRealtime()
+                            val source = withContext(Dispatchers.IO) { openSource(item, range) }
+                            val elapsed = SystemClock.elapsedRealtime() - startedAt
                             if (source == null) {
+                                Timber.tag("Cast").w("Stream for %s failed to open after %d ms (range=%s)", item.cacheKey, elapsed, range)
                                 call.respond(HttpStatusCode.NotFound)
                                 return@get
                             }
+                            Timber.tag("Cast").i(
+                                "Serving %s to the receiver: %s %s range=%s length=%s in %d ms",
+                                item.cacheKey,
+                                source.status.value,
+                                source.mimeType,
+                                range,
+                                source.length,
+                                elapsed,
+                            )
                             call.respondSource(source)
                         }
                         get("/cast/artwork/{token}") {
@@ -668,12 +775,13 @@ private class LocalCastMediaServer(
         rangeHeader: String?,
     ): OpenSource? {
         val asset = ServedAsset(uri = item.uri, mimeType = item.mimeType)
-        if (item.mediaItemResolver == null) return openSource(asset, rangeHeader)
+        val resolver = item.mediaItemResolver ?: return openSource(asset, rangeHeader)
         val normalizedScheme = item.uri.scheme?.lowercase(Locale.US)
-        return when (normalizedScheme) {
-            "file", "content", "android.resource" -> openSource(asset, rangeHeader)
-            else -> openResolvedRemoteSource(item, rangeHeader)
+        if (normalizedScheme == "file" || normalizedScheme == "content" || normalizedScheme == "android.resource") {
+            return openSource(asset, rangeHeader)
         }
+        val playbackFactory = resolver.castDataSourceFactory() ?: return openResolvedRemoteSource(item, rangeHeader)
+        return openPlaybackSource(item, resolver, playbackFactory, rangeHeader)
     }
 
     private fun openSource(
@@ -807,6 +915,98 @@ private class LocalCastMediaServer(
         }
     }
 
+    private fun openPlaybackSource(
+        item: ServedItem,
+        resolver: CastMediaItemResolver,
+        factory: DataSource.Factory,
+        rangeHeader: String?,
+    ): OpenSource? {
+        val requested = parseRange(rangeHeader, null) as? ParsedRange.Valid
+        val start = requested?.start ?: 0L
+        val dataSource = factory.createDataSource()
+        val dataSpec =
+            DataSpec
+                .Builder()
+                .setUri(item.uri)
+                .setKey(item.cacheKey)
+                .setPosition(start)
+                .build()
+        val opened =
+            try {
+                dataSource.open(dataSpec)
+            } catch (error: Exception) {
+                runCatching { dataSource.close() }
+                if (error is DataSourceException && error.reason == PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE) {
+                    return OpenSource.unsatisfiable(null)
+                }
+                Timber.tag("Cast").w(error, "Unable to open %s for the receiver", item.cacheKey)
+                return null
+            }
+        val total = if (opened == C.LENGTH_UNSET.toLong()) null else start + opened
+        val requestedEnd = requested?.end
+        val end =
+            when {
+                requestedEnd != null && total != null -> min(requestedEnd, total - 1L)
+                requestedEnd != null -> requestedEnd
+                else -> total?.minus(1L)
+            }
+        val contentLength = end?.let { it - start + 1L }
+        val mimeType =
+            item.mimeType
+                ?: dataSource.responseHeaders.headerValue(HttpHeaders.ContentType)
+                    ?.substringBefore(";")
+                    ?.trim()
+                    ?.takeIf { it.startsWith("audio/") || it.startsWith("video/") }
+                ?: resolver.castMimeType(item.mediaItem)
+                ?: FALLBACK_AUDIO_MIME_TYPE
+        val partial = rangeHeader != null && (start > 0L || requestedEnd != null)
+        return OpenSource(
+            input = DataSourceStream(dataSource, contentLength),
+            length = contentLength,
+            mimeType = mimeType,
+            status = if (partial || (rangeHeader != null && total != null)) HttpStatusCode.PartialContent else HttpStatusCode.OK,
+            contentRange =
+                if (rangeHeader != null && end != null) {
+                    "bytes $start-$end/${total ?: "*"}"
+                } else {
+                    null
+                },
+        )
+    }
+
+    private fun Map<String, List<String>>.headerValue(name: String): String? =
+        entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value?.firstOrNull()
+
+    private class DataSourceStream(
+        private val dataSource: DataSource,
+        private var remaining: Long?,
+    ) : InputStream() {
+        private val single = ByteArray(1)
+
+        override fun read(): Int {
+            val read = read(single, 0, 1)
+            return if (read <= 0) -1 else single[0].toInt() and 0xFF
+        }
+
+        override fun read(
+            buffer: ByteArray,
+            offset: Int,
+            length: Int,
+        ): Int {
+            if (length == 0) return 0
+            val bounded = remaining?.let { min(length.toLong(), it).toInt() } ?: length
+            if (bounded <= 0) return -1
+            val read = dataSource.read(buffer, offset, bounded)
+            if (read == C.RESULT_END_OF_INPUT) return -1
+            remaining = remaining?.minus(read)
+            return read
+        }
+
+        override fun close() {
+            runCatching { dataSource.close() }
+        }
+    }
+
     private fun contentLength(uri: Uri): Long? =
         runCatching {
             context.contentResolver.openFileDescriptor(uri, "r")?.use { descriptor ->
@@ -923,6 +1123,7 @@ private class LocalCastMediaServer(
         val uri: Uri,
         val mimeType: String?,
         val mediaItemResolver: CastMediaItemResolver?,
+        val cacheKey: String,
         @Volatile var resolvedMediaItem: MediaItem? = null,
     )
 
