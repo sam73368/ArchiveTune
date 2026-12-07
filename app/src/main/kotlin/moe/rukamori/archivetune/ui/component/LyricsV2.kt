@@ -216,7 +216,6 @@ fun LyricsV2(
     spotifyStyle: Boolean = false,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
-    val player = playerConnection.player
     val context = LocalContext.current
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
@@ -294,7 +293,7 @@ fun LyricsV2(
             parsedEntries = emptyList()
             return@LaunchedEffect
         }
-        val dur = player.duration.takeIf { it > 0L } ?: 0L
+        val dur = playerConnection.player.duration.takeIf { it > 0L } ?: 0L
         parsedEntries =
             withContext(Dispatchers.Default) {
                 val parsed =
@@ -438,9 +437,9 @@ fun LyricsV2(
                 continue
             }
             val sliderPos = latestSliderPositionProvider.value()
-            val pos = sliderPos ?: player.currentPosition
+            val pos = sliderPos ?: playerConnection.player.currentPosition
 
-            val rawPlayerPositionMs = player.currentPosition.coerceAtLeast(0L)
+            val rawPlayerPositionMs = playerConnection.player.currentPosition.coerceAtLeast(0L)
             if (lastRawPositionMs - rawPlayerPositionMs > V2_POSITION_RESET_BACKWARD_THRESHOLD_MS) {
                 playbackResetTick++
             }
@@ -466,7 +465,7 @@ fun LyricsV2(
         remember(playbackResetTick) {
             mutableStateOf(isSynced)
         }
-    LaunchedEffect(awaitingFirstFocus) {
+    LaunchedEffect(playbackResetTick, awaitingFirstFocus) {
         if (!awaitingFirstFocus) return@LaunchedEffect
         delay(V2_FIRST_FOCUS_TIMEOUT_MS)
         awaitingFirstFocus = false
@@ -682,7 +681,7 @@ fun LyricsV2(
                         textColor = textColor,
                         inactiveAlpha = inactiveAlpha,
                         playbackPositionProvider = { playbackPositionMs },
-                        onSeek = { time -> player.seekTo(playerPositionForLyricTime(time)) },
+                        onSeek = { time -> playerConnection.player.seekTo(playerPositionForLyricTime(time)) },
                     )
                     return@itemsIndexed
                 }
@@ -884,7 +883,7 @@ fun LyricsV2(
                                                 }
                                             }
                                         } else if (lyricsClick && isSynced && item.time >= 0) {
-                                            player.seekTo(playerPositionForLyricTime(item.time))
+                                            playerConnection.player.seekTo(playerPositionForLyricTime(item.time))
                                             isManualScrolling = false
                                         }
                                     },

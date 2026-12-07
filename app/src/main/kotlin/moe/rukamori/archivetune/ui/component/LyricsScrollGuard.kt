@@ -15,6 +15,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
@@ -67,7 +68,7 @@ class LyricsScrollGuard(
     fun holdIfIdle() {
         if (isHolding || listState.isScrollInProgress || !holdWanted.value) return
         holdJob =
-            scope.launch {
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
                 try {
                     listState.scroll(MutatePriority.UserInput) { awaitHoldEnd() }
                 } catch (_: CancellationException) {

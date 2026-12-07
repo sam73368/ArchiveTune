@@ -7140,3 +7140,20 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-45
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Immersive player lyrics: tap-to-seek glitches, jump back to the current line while browsing, broken lyrics after a song ends until the page is reopened, lyrics drifting ahead or behind the audio.
+
+Work Log:
+- `LyricsEnhanced`: the position loop read a `player` captured at composition and projected time from the frame clock with a partial drift correction; it now reads `playerConnection.player` each frame (and for line taps), so a crossfade or Cast player swap no longer leaves the lyrics on a stale player. Backward steps of 250 ms or less are ignored while playing.
+- The list state was also keyed by `karaokeGeneration`, so a late romanization build recreated the list mid-read and the first-focus pass threw the reader back to the current line. Removed. A backward jump over 1 s now rebuilds the list already on the sung line instead of hiding it and fading it back in. Lyrics replaced for the same song (translation, synced upgrade) keep the reading position while browsing; the session no longer clears browsing for the same song.
+- Fixed the first-focus timeout effect that could keep writing to an old state (lyrics stayed invisible). `LyricsScrollGuard.holdIfIdle` is undispatched, and the hold starts as soon as a new list exists.
+- `LyricsScreen`: live player for position polling, slider seeks and play/pause; `AppleMusicLyricsPane` keyed by media id (fresh state per song); landscape no longer recreates the lyrics pane when controls auto-hide. `LyricsV2` reads the live player too and its first-focus timeout is keyed by the reset tick.
+- `LyricsDiag` logs: session changes, list rebuilds, resyncs, browsing on/off with the reason.
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.

@@ -125,6 +125,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import moe.rukamori.archivetune.LocalAnimationsDisabled
 import moe.rukamori.archivetune.utils.TvPerformance
+import timber.log.Timber
 import moe.rukamori.archivetune.LocalPlayerConnection
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.ui.player.LocalLyricsScrollListener
@@ -170,8 +171,9 @@ import moe.rukamori.archivetune.utils.reportException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import kotlin.math.roundToLong
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 
@@ -192,9 +194,6 @@ private const val LYRIC_RETURN_SETTLE_MS = 500L
 private const val LYRIC_RETURN_FADE_IN_MS = 180
 private const val LYRIC_ANCHOR_SCREEN_RATIO = 0.11f
 
-private const val SMOOTH_PLAYBACK_MAX_FORWARD_DRIFT_MS = 80L
-private const val SMOOTH_PLAYBACK_MAX_BACKWARD_DRIFT_MS = 180L
-private const val SMOOTH_PLAYBACK_DRIFT_CORRECTION = 0.55f
 
 private const val LYRIC_FIRST_FOCUS_FADE_MS = 200
 
@@ -205,6 +204,8 @@ private const val MIN_KARAOKE_SYLLABLE_DURATION_MS = 1
 private const val LINE_SYNCED_TRAILING_LINE_DURATION_MS = 4_000L
 
 private const val POSITION_RESET_BACKWARD_THRESHOLD_MS = 1000L
+private const val POSITION_JITTER_TOLERANCE_MS = 250L
+private const val LYRICS_DIAG_TAG = "LyricsDiag"
 
 private const val ROMANIZATION_FIRST_BUILD_GRACE_MS = 700L
 
@@ -248,12 +249,10 @@ fun LyricsEnhanced(
     browseMode: Boolean = false,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
-    val player = playerConnection.player
     val context = LocalContext.current
     val animationsDisabled = LocalAnimationsDisabled.current
 
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
-    val playbackParameters by playerConnection.playbackParameters.collectAsStateWithLifecycle()
 
     val (lyricsClick) = rememberPreference(LyricsClickKey, defaultValue = true)
     val (lyricsAutoScroll) = rememberPreference(LyricsScrollKey, defaultValue = true)
@@ -305,7 +304,7 @@ fun LyricsEnhanced(
     var shareDialogData by remember { mutableStateOf<LyricsSharePayload?>(null) }
     var showShareImageDialog by remember { mutableStateOf(false) }
 
-    val currentLyrics by playerConnection.currentLyrics.collectAsStateWithLifecycle(initialValue = null)
+    val currentLyrics by playerConnection.currentLyrics.collectAsStateWithLifecycle()
     val lyrics =
         remember(currentLyrics, mediaMetadata?.id) {
             currentLyrics
@@ -327,12 +326,12 @@ fun LyricsEnhanced(
     LaunchedEffect(mediaMetadata?.id, playbackState) {
         if (playbackState == Player.STATE_READY &&
             lastPlaybackState == Player.STATE_ENDED &&
-            player.currentPosition < 1_000L
+            playerConnection.player.currentPosition < 1_000L
         ) {
             restartTick++
         } else if (playbackState == Player.STATE_READY &&
             lastPlaybackState == Player.STATE_BUFFERING &&
-            player.currentPosition < 500L &&
+            playerConnection.player.currentPosition < 500L &&
             restartTick > 0
         ) {
             restartTick++
@@ -539,10 +538,9 @@ fun LyricsEnhanced(
     val latestSliderPositionProvider = rememberUpdatedState(sliderPositionProvider)
     val latestLyricsSyncOffset = rememberUpdatedState(lyricsSyncOffset)
     val latestLeadMs = rememberUpdatedState(leadMs)
-    val latestPlaybackSpeed = rememberUpdatedState(playbackParameters.speed)
     val playbackPositionMs =
-        remember(player) {
-            mutableLongStateOf(player.currentPosition.coerceAtLeast(0L))
+        remember {
+            mutableLongStateOf(playerConnection.player.currentPosition.coerceAtLeast(0L))
         }
     val playbackSyncPosition: () -> Int =
         remember {
@@ -582,12 +580,48 @@ fun LyricsEnhanced(
     var positionResetCounter by remember { mutableIntStateOf(0) }
     var isManualScrolling by remember { mutableStateOf(false) }
     var lastManualScrollTime by remember { mutableLongStateOf(0L) }
+    var resetAnchor by remember { mutableStateOf<Pair<Any, Int>?>(null) }
+    val resetAnchorIndex =
+        resetAnchor
+            ?.takeIf { it.first == (lyricsSessionKey to positionResetCounter) }
+            ?.second
+            ?: -1
 
-    val listState = key(lyricsSessionKey, positionResetCounter, karaokeGeneration) { rememberLazyListState() }
+    fun endManualScroll(reason: String) {
+        if (isManualScrolling) {
+            Timber.tag(LYRICS_DIAG_TAG).d("manual scroll off: %s", reason)
+            isManualScrolling = false
+        }
+    }
+
+    val sessionSong = lyricsSessionKey.first to lyricsSessionKey.third
+    var lastSessionSong by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val keepBrowsingPlace = isManualScrolling && lastSessionSong == sessionSong && resetAnchorIndex < 0
+    val previousListState = remember { arrayOfNulls<LazyListState>(1) }
+
+    val listState =
+        key(lyricsSessionKey, positionResetCounter) {
+            val initialPosition =
+                remember {
+                    Snapshot.withoutReadObservation {
+                        val carried = previousListState[0]?.takeIf { keepBrowsingPlace }
+                        when {
+                            resetAnchorIndex >= 0 -> resetAnchorIndex to 0
+                            carried != null -> carried.firstVisibleItemIndex to carried.firstVisibleItemScrollOffset
+                            else -> 0 to 0
+                        }
+                    }
+                }
+            rememberLazyListState(
+                initialFirstVisibleItemIndex = initialPosition.first,
+                initialFirstVisibleItemScrollOffset = initialPosition.second,
+            )
+        }
+    SideEffect { previousListState[0] = listState }
 
     var awaitingFirstFocus by
-        remember(lyricsSessionKey, positionResetCounter, karaokeGeneration) {
-            mutableStateOf(isSynced)
+        remember(lyricsSessionKey, positionResetCounter) {
+            mutableStateOf(isSynced && resetAnchorIndex < 0 && !keepBrowsingPlace)
         }
 
     val holdLyricsList =
@@ -606,6 +640,7 @@ fun LyricsEnhanced(
             scrollGuard.release()
             return@LaunchedEffect
         }
+        if (!listState.isScrollInProgress) scrollGuard.holdIfIdle()
         while (isActive) {
             snapshotFlow { listState.isScrollInProgress }.first { !it }
             delay(LYRIC_HOLD_SETTLE_MS)
@@ -617,7 +652,7 @@ fun LyricsEnhanced(
 
     val returnVeil = remember(listState) { Animatable(1f) }
 
-    LaunchedEffect(awaitingFirstFocus) {
+    LaunchedEffect(lyricsSessionKey, positionResetCounter, awaitingFirstFocus) {
         if (!awaitingFirstFocus) return@LaunchedEffect
         delay(LYRIC_FIRST_FOCUS_TIMEOUT_MS)
         awaitingFirstFocus = false
@@ -635,21 +670,30 @@ fun LyricsEnhanced(
         )
 
     LaunchedEffect(lyricsSessionKey) {
-        playbackPositionMs.longValue = player.currentPosition.coerceAtLeast(0L)
-        isManualScrolling = false
-        lastManualScrollTime = 0L
+        playbackPositionMs.longValue = playerConnection.player.currentPosition.coerceAtLeast(0L)
+        val sameSong = lastSessionSong == sessionSong
+        lastSessionSong = sessionSong
+        Timber.tag(LYRICS_DIAG_TAG).d(
+            "session %s synced=%s restart=%d sameSong=%s browsing=%s",
+            lyricsSessionKey.first,
+            isSynced,
+            lyricsSessionKey.third,
+            sameSong,
+            isManualScrolling,
+        )
+        if (!sameSong) {
+            isManualScrolling = false
+            lastManualScrollTime = 0L
+        }
         isSelectionModeActive = false
         selectedLineKeys.clear()
 
         currentLineIndexState.intValue = -1
     }
 
-    LaunchedEffect(player, lyricsSessionKey, animationsDisabled, playbackParameters.speed) {
+    LaunchedEffect(lyricsSessionKey, animationsDisabled) {
         var wasSliderActive = false
-        var anchorPlayerPositionMs = player.currentPosition.coerceAtLeast(0L)
-        var anchorFrameNanos = 0L
-        var lastRawPositionMs = player.currentPosition.coerceAtLeast(0L)
-
+        var lastRawPositionMs = playerConnection.player.currentPosition.coerceAtLeast(0L)
         var lastPublishedPositionMs = playbackPositionMs.longValue
         val publishMinDeltaMs =
             if (TvPerformance.isTelevision) TV_LYRICS_POSITION_PUBLISH_MIN_DELTA_MS else LYRICS_POSITION_PUBLISH_MIN_DELTA_MS
@@ -664,76 +708,60 @@ fun LyricsEnhanced(
             }
         }
 
+        fun lyricTimeFor(positionMs: Long): Long =
+            (positionMs + latestLyricsSyncOffset.value.toLong() + latestLeadMs.value + LYRIC_VISUAL_TUNING_OFFSET_MS)
+                .coerceIn(0L, Int.MAX_VALUE.toLong())
+
         var lastLyricsRef: SyncedLyrics? = null
         var cachedLineIdx = -1
         var cachedCurrentLineStart = Int.MIN_VALUE
         var cachedNextLineStart = Int.MAX_VALUE
         while (isActive) {
+            val activePlayer = playerConnection.player
             val sliderPosition = latestSliderPositionProvider.value()
             val isSliderActive = sliderPosition != null
             if (isSliderActive && !wasSliderActive) {
-                isManualScrolling = false
+                endManualScroll("seek bar")
             }
             wasSliderActive = isSliderActive
 
-            val rawPosition = (sliderPosition ?: player.currentPosition).coerceAtLeast(0L)
-
-            val rawPlayerPosition = player.currentPosition.coerceAtLeast(0L)
+            val rawPlayerPosition = activePlayer.currentPosition.coerceAtLeast(0L)
             if (lastRawPositionMs - rawPlayerPosition > POSITION_RESET_BACKWARD_THRESHOLD_MS) {
+                val lyricsNow = latestSyncedLyrics.value
+                val anchor =
+                    if (lyricsNow.lines.isEmpty()) {
+                        -1
+                    } else {
+                        mainLyricLineIndex(
+                            lyricsNow.lines,
+                            lyricsNow.findLastStartedLineIndex(lyricTimeFor(rawPlayerPosition).toInt()).coerceAtLeast(0),
+                        )
+                    }
+                Timber.tag(LYRICS_DIAG_TAG).d(
+                    "position went back %d -> %d ms, list rebuilt at line %d",
+                    lastRawPositionMs,
+                    rawPlayerPosition,
+                    anchor,
+                )
+                resetAnchor = (lyricsSessionKey to (positionResetCounter + 1)) to anchor
                 positionResetCounter += 1
                 currentLineIndexState.intValue = -1
                 cachedLineIdx = -1
+                lastPublishedPositionMs = -1L
             }
             lastRawPositionMs = rawPlayerPosition
 
-            val effectivePositionMs: Long
-            if (sliderPosition != null || !player.isPlaying || animationsDisabled) {
-                anchorPlayerPositionMs = rawPosition
-                anchorFrameNanos = 0L
-                publishPosition(rawPosition)
-                effectivePositionMs =
-                    (rawPosition + latestLyricsSyncOffset.value.toLong() +
-                        latestLeadMs.value + LYRIC_VISUAL_TUNING_OFFSET_MS)
-                        .coerceIn(0L, Int.MAX_VALUE.toLong())
-                if (sliderPosition == null) {
-                    delay(if (player.isPlaying) idleTickMs else 100L)
-                } else {
-                    withFrameNanos { }
+            val playing = activePlayer.isPlaying
+            val nextPosition =
+                when {
+                    sliderPosition != null -> sliderPosition.coerceAtLeast(0L)
+                    playing &&
+                        rawPlayerPosition < lastPublishedPositionMs &&
+                        lastPublishedPositionMs - rawPlayerPosition <= POSITION_JITTER_TOLERANCE_MS -> lastPublishedPositionMs
+                    else -> rawPlayerPosition
                 }
-            } else {
-                val frameNanos = withFrameNanos { frameTimeNanos -> frameTimeNanos }
-                if (anchorFrameNanos == 0L) {
-                    anchorFrameNanos = frameNanos
-                    anchorPlayerPositionMs = rawPosition
-                }
-
-                val elapsedMs = ((frameNanos - anchorFrameNanos) / 1_000_000f) * latestPlaybackSpeed.value
-                val projectedPosition = anchorPlayerPositionMs + elapsedMs.roundToLong()
-                val driftMs = rawPosition - projectedPosition
-                val nextPosition =
-                    when {
-                        driftMs > SMOOTH_PLAYBACK_MAX_FORWARD_DRIFT_MS ||
-                            driftMs < -SMOOTH_PLAYBACK_MAX_BACKWARD_DRIFT_MS -> {
-                            anchorPlayerPositionMs = rawPosition
-                            anchorFrameNanos = frameNanos
-                            rawPosition
-                        }
-
-                        driftMs != 0L -> {
-                            projectedPosition + (driftMs * SMOOTH_PLAYBACK_DRIFT_CORRECTION).roundToLong()
-                        }
-
-                        else -> {
-                            projectedPosition
-                        }
-                    }.coerceAtLeast(0L)
-
-                publishPosition(nextPosition)
-                effectivePositionMs =
-                    (nextPosition + latestLyricsSyncOffset.value.toLong() +
-                        latestLeadMs.value + LYRIC_VISUAL_TUNING_OFFSET_MS)
-                        .coerceIn(0L, Int.MAX_VALUE.toLong())
-            }
+            publishPosition(nextPosition)
+            val effectivePositionMs = lyricTimeFor(nextPosition)
 
             val syncedLyricsNow = latestSyncedLyrics.value
             if (syncedLyricsNow.lines.isNotEmpty()) {
@@ -758,6 +786,13 @@ fun LyricsEnhanced(
                         currentLineIndexState.intValue = newLineIdx
                     }
                 }
+            }
+
+            when {
+                sliderPosition != null -> withFrameNanos { }
+                playing && !animationsDisabled -> withFrameNanos { }
+                playing -> delay(idleTickMs)
+                else -> delay(100L)
             }
         }
     }
@@ -810,7 +845,7 @@ fun LyricsEnhanced(
     LaunchedEffect(isManualScrolling, lastManualScrollTime, holdManualScroll) {
         if (isManualScrolling && !holdManualScroll) {
             delay(MANUAL_SCROLL_TIMEOUT_MS)
-            isManualScrolling = false
+            endManualScroll("timeout")
         }
     }
 
@@ -823,14 +858,19 @@ fun LyricsEnhanced(
 
     val onLyricsScroll = LocalLyricsScrollListener.current
     LaunchedEffect(isManualScrolling) {
+        if (isManualScrolling) Timber.tag(LYRICS_DIAG_TAG).d("manual scroll on")
         onLyricsScroll(isManualScrolling)
     }
 
     val latestSyncedLyricsForScroll = rememberUpdatedState(syncedLyrics)
     val lyricsAutoScrollState = rememberUpdatedState(lyricsAutoScroll)
 
-    LaunchedEffect(lyricsSessionKey, isSynced, positionResetCounter, karaokeGeneration) {
+    LaunchedEffect(lyricsSessionKey, isSynced, positionResetCounter) {
         if (!isSynced || singleActiveLine || !lyricsAutoScrollState.value) {
+            awaitingFirstFocus = false
+            return@LaunchedEffect
+        }
+        if (isManualScrolling) {
             awaitingFirstFocus = false
             return@LaunchedEffect
         }
@@ -857,7 +897,7 @@ fun LyricsEnhanced(
     var resyncRequests by remember { mutableIntStateOf(0) }
     LaunchedEffect(browseMode) {
         if (!browseMode && isManualScrolling) {
-            isManualScrolling = false
+            endManualScroll("browse mode closed")
             resyncRequests++
         }
     }
@@ -875,6 +915,7 @@ fun LyricsEnhanced(
 
         latestScrollGuard.value.release()
         val lines = latestSyncedLyricsForScroll.value.lines
+        Timber.tag(LYRICS_DIAG_TAG).d("resync requested=%s tapped=%d", requested, resyncTarget)
         val tapped = resyncTarget
         resyncTarget = -1
         val index = if (tapped >= 0) tapped else currentLineIndexState.intValue
@@ -1181,8 +1222,8 @@ fun LyricsEnhanced(
                             showTranslation = showTranslations,
                             onLineClick = { line ->
                                 if (lyricsClick && line.isTimedLyricLine()) {
-                                    player.seekTo(playerPositionForLyricTime(line.start))
-                                    isManualScrolling = false
+                                    playerConnection.player.seekTo(playerPositionForLyricTime(line.start))
+                                    endManualScroll("line tapped")
                                 }
                             },
                             modifier = Modifier.fillMaxSize(),
@@ -1218,12 +1259,12 @@ fun LyricsEnhanced(
                                         if (isSelectionModeActive) {
                                             toggleSelectedLine(line.selectionKey())
                                         } else if (lyricsClick && isSynced && line.isTimedLyricLine()) {
-                                            player.seekTo(playerPositionForLyricTime(line.start))
+                                            playerConnection.player.seekTo(playerPositionForLyricTime(line.start))
                                             if (isManualScrolling) {
                                                 resyncTarget = syncedLyrics.lines.indexOf(line)
                                                 resyncRequests++
                                             }
-                                            isManualScrolling = false
+                                            endManualScroll("line tapped")
                                         }
                                     },
                                     onLinePressed = { line ->
@@ -1259,12 +1300,12 @@ fun LyricsEnhanced(
                                         if (isSelectionModeActive) {
                                             toggleSelectedLine(line.selectionKey())
                                         } else if (lyricsClick && isSynced && line.isTimedLyricLine()) {
-                                            player.seekTo(playerPositionForLyricTime(line.start))
+                                            playerConnection.player.seekTo(playerPositionForLyricTime(line.start))
                                             if (isManualScrolling) {
                                                 resyncTarget = syncedLyrics.lines.indexOf(line)
                                                 resyncRequests++
                                             }
-                                            isManualScrolling = false
+                                            endManualScroll("line tapped")
                                         }
                                     },
                                     onLinePressed = { line ->
@@ -1302,7 +1343,7 @@ fun LyricsEnhanced(
                         visible = isManualScrolling && isSynced && !isSelectionModeActive,
                         direction = resyncDirection,
                         onClick = {
-                            isManualScrolling = false
+                            endManualScroll("resync button")
                             resyncRequests++
                         },
                         modifier =

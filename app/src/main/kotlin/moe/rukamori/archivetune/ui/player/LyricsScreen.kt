@@ -18,8 +18,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -66,6 +68,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -196,7 +199,6 @@ fun LyricsScreen(
     backHandlerEnabled: Boolean = true,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
-    val player = playerConnection.player
     val context = LocalContext.current
     val menuState = LocalMenuState.current
     val database = LocalDatabase.current
@@ -469,11 +471,12 @@ fun LyricsScreen(
         }
     }
 
-    LaunchedEffect(player, playbackState, mediaMetadata.id) {
+    LaunchedEffect(playbackState, mediaMetadata.id) {
         if (playbackState != STATE_READY && playbackState != STATE_BUFFERING) return@LaunchedEffect
         while (isActive) {
-            positionState.longValue = player.currentPosition.coerceAtLeast(0L)
-            durationState.longValue = player.duration
+            val activePlayer = playerConnection.player
+            positionState.longValue = activePlayer.currentPosition.coerceAtLeast(0L)
+            durationState.longValue = activePlayer.duration
             delay(250)
         }
     }
@@ -503,7 +506,7 @@ fun LyricsScreen(
     }
     val onControlsPositionChangeFinished: () -> Unit = {
         sliderPosition?.let { targetPosition ->
-            player.seekTo(targetPosition)
+            playerConnection.player.seekTo(targetPosition)
             positionState.longValue = targetPosition
         }
         sliderPosition = null
@@ -518,7 +521,7 @@ fun LyricsScreen(
     }
     val onControlsPlayPauseClick = {
         hapticClick()
-        player.togglePlayPause()
+        playerConnection.player.togglePlayPause()
     }
     val onControlsNextClick = {
         hapticClick()
@@ -605,42 +608,38 @@ fun LyricsScreen(
                 )
 
                 if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
-                    AnimatedContent(
-                    targetState = controlsVisible,
-                    transitionSpec = {
-                        fadeIn(tween(180)) togetherWith fadeOut(tween(140))
-                    },
-                    label = "lyrics-landscape-controls",
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .fillMaxWidth(),
-                ) { controlsVisible ->
-                    if (controlsVisible) {
-                        Row(
+                    Row(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .padding(horizontal = 36.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AppleMusicLyricsPane(
+                            mediaId = mediaMetadata.id,
+                            lyricsMode = lyricsMode,
+                            foregroundColor = foregroundColor,
+                            sliderPositionProvider = { sliderPosition },
+                            lyricsSyncOffset = lyricsSyncOffset,
                             modifier =
                                 Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 36.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            AppleMusicLyricsPane(
-                                lyricsMode = lyricsMode,
-                                foregroundColor = foregroundColor,
-                                sliderPositionProvider = { sliderPosition },
-                                lyricsSyncOffset = lyricsSyncOffset,
-                                modifier =
-                                    Modifier
-                                        .weight(1.15f)
-                                        .fillMaxHeight()
-                                        .padding(end = 32.dp),
-                            )
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                        )
 
+                        AnimatedVisibility(
+                            visible = controlsVisible,
+                            enter = fadeIn(tween(180)) + expandHorizontally(tween(180)),
+                            exit = fadeOut(tween(140)) + shrinkHorizontally(tween(140)),
+                            label = "lyrics-landscape-controls",
+                        ) {
                             Column(
                                 modifier =
                                     Modifier
-                                        .weight(0.85f)
-                                        .widthIn(max = 420.dp),
+                                        .fillMaxWidth(0.43f)
+                                        .widthIn(max = 452.dp)
+                                        .padding(start = 32.dp),
                                 verticalArrangement = Arrangement.Center,
                             ) {
                                 AppleMusicControls(
@@ -664,21 +663,10 @@ fun LyricsScreen(
                                 )
                             }
                         }
-                    } else {
-                        AppleMusicLyricsPane(
-                            lyricsMode = lyricsMode,
-                            foregroundColor = foregroundColor,
-                            sliderPositionProvider = { sliderPosition },
-                            lyricsSyncOffset = lyricsSyncOffset,
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 36.dp, vertical = 8.dp),
-                        )
                     }
-                }
             } else {
                 AppleMusicLyricsPane(
+                    mediaId = mediaMetadata.id,
                     lyricsMode = lyricsMode,
                     foregroundColor = foregroundColor,
                     sliderPositionProvider = { sliderPosition },
@@ -1236,22 +1224,25 @@ private fun AppleMusicHeaderIconButton(
 
 @Composable
 private fun AppleMusicLyricsPane(
+    mediaId: String,
     lyricsMode: LyricsMode,
     foregroundColor: Color,
     sliderPositionProvider: () -> Long?,
     lyricsSyncOffset: Int,
     modifier: Modifier = Modifier,
 ) {
-    LyricsContent(
-        lyricsMode = lyricsMode,
-        sliderPositionProvider = sliderPositionProvider,
-        lyricsSyncOffset = lyricsSyncOffset,
-        modifier =
-            modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp),
-        textColor = foregroundColor,
-    )
+    key(mediaId) {
+        LyricsContent(
+            lyricsMode = lyricsMode,
+            sliderPositionProvider = sliderPositionProvider,
+            lyricsSyncOffset = lyricsSyncOffset,
+            modifier =
+                modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 24.dp),
+            textColor = foregroundColor,
+        )
+    }
 }
 
 @Composable
