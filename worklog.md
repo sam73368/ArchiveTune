@@ -7172,3 +7172,21 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-47
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Take every part of search to the next level (UI, efficiency, convenience) and fix its bugs; restore tapping a lyric line to seek; investigate a crackle at the start of songs cast to a Google Nest Mini.
+
+Work Log:
+- Search tab: removed the invisible top app bar over the search route (it swallowed taps and wasted the top); new `SearchHomePanel` with recent searches (fill, remove, history icon, no redundant "Recent" label) and an Explore grid of moods and genres; clear button and cursor-at-end behaviour in the field.
+- Live panel: artists ranked by name match, pinned suggestion chips with highlighted completion, shimmer while loading, empty message, 3-minute LRU of live results, cached Plex artist list; loading moved into `loadLiveResults`.
+- History: `recordSearchQuery` (case-insensitive dedupe, 50 entries) replaces three direct inserts (the results view model and MainActivity both inserted every search); single-entry removal.
+- YouTube results: top result card with actions, cross-section dedupe, 5 rows per section with "See all", ranked artist row, type labels on rows, edge-to-edge chips with a music-video toggle chip instead of a full-width switch row, status bar scrim, live suggestions while editing the query, clear button in the bottom field.
+- Lyrics: taps and long presses on a held list are detected in an Initial-pass gesture and routed to the line handlers (they were swallowed because the hold keeps a scroll in progress).
+- Cast: the proxy now serves the stream's real type (sniffed from its first bytes) instead of trusting the stored format or falling back to audio/mp4 for cached audio, and computes range lengths from the real total. Unit tests `CastStreamSnifferTest`.
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.

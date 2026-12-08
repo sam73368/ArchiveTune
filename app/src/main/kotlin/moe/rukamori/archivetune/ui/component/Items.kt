@@ -118,9 +118,11 @@ import moe.rukamori.archivetune.db.entities.Album
 import moe.rukamori.archivetune.db.entities.Artist
 import moe.rukamori.archivetune.db.entities.Playlist
 import moe.rukamori.archivetune.db.entities.Song
+import moe.rukamori.archivetune.extensions.isMusicVideoClip
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.AlbumReleaseType
 import moe.rukamori.archivetune.innertube.models.ArtistItem
 import moe.rukamori.archivetune.innertube.models.EpisodeItem
 import moe.rukamori.archivetune.innertube.models.PlaylistItem
@@ -761,6 +763,28 @@ fun MediaMetadataListItem(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+fun ytItemTypeLabel(item: YTItem): String =
+    when (item) {
+        is SongItem ->
+            stringResource(if (item.isMusicVideoClip()) R.string.search_type_video else R.string.search_type_song)
+
+        is AlbumItem ->
+            stringResource(
+                when (item.releaseType) {
+                    AlbumReleaseType.SINGLE -> R.string.search_type_single
+                    AlbumReleaseType.EP -> R.string.search_type_ep
+                    else -> R.string.search_type_album
+                },
+            )
+
+        is ArtistItem -> stringResource(R.string.search_type_artist)
+        is PlaylistItem -> stringResource(R.string.playlist)
+        is PodcastItem -> stringResource(R.string.podcast)
+        is EpisodeItem -> stringResource(R.string.search_type_episode)
+    }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 fun YouTubeListItem(
     item: YTItem,
     modifier: Modifier = Modifier,
@@ -773,6 +797,7 @@ fun YouTubeListItem(
     swipeContentBackgroundColor: Color? = null,
     showActiveContainer: Boolean = true,
     activeContainerBackdrop: Boolean = false,
+    showTypeLabel: Boolean = false,
     trailingContent: @Composable RowScope.() -> Unit = {},
     badges: @Composable RowScope.() -> Unit = {
         val database = LocalDatabase.current
@@ -819,6 +844,7 @@ fun YouTubeListItem(
             knownCount = songItem?.viewCount,
         )
     val viewCountLabel = fetchedViewCount ?: viewCountText?.takeIf { it.isNotBlank() }
+    val typeLabel = if (showTypeLabel) ytItemTypeLabel(item) else null
 
     val content: @Composable () -> Unit = {
         ListItem(
@@ -827,25 +853,30 @@ fun YouTubeListItem(
                 when (item) {
                     is SongItem ->
                         joinByBullet(
+                            typeLabel?.takeIf { item.isMusicVideoClip() },
                             item.artists.joinToString { it.name }.takeIf { it.isNotBlank() },
                             viewCountLabel,
                         ).takeIf { it.isNotEmpty() }
 
                     is AlbumItem -> {
-                        joinByBullet(item.artists?.joinToString { it.name }, item.year?.toString())
+                        joinByBullet(typeLabel, item.artists?.joinToString { it.name }, item.year?.toString())
                     }
 
                     is ArtistItem -> {
-                        null
+                        if (showTypeLabel) {
+                            joinByBullet(typeLabel, item.subscriberCountText ?: item.monthlyListenerCountText)
+                        } else {
+                            null
+                        }
                     }
 
                     is PlaylistItem -> {
-                        joinByBullet(item.author?.name, item.songCountText)
+                        joinByBullet(typeLabel, item.author?.name, item.songCountText)
                     }
 
-                    is PodcastItem -> item.author?.name
+                    is PodcastItem -> joinByBullet(typeLabel, item.author?.name).takeIf { it.isNotEmpty() }
 
-                    is EpisodeItem -> joinByBullet(item.podcast?.name, item.dateText, item.durationText)
+                    is EpisodeItem -> joinByBullet(typeLabel, item.podcast?.name, item.dateText, item.durationText)
                 },
             badges = badges,
             thumbnailContent = {

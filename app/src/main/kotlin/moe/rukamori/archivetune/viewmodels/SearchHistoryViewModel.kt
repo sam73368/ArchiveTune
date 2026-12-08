@@ -38,4 +38,10 @@ class SearchHistoryViewModel
                 database.query { clearSearchHistory() }
             }
         }
+
+        fun remove(item: SearchHistory) {
+            viewModelScope.launch {
+                database.query { deleteSearchHistoryQuery(item.query) }
+            }
+        }
     }

@@ -22,6 +22,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
@@ -61,6 +62,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -72,6 +74,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -147,6 +152,7 @@ fun BoxScope.SearchResultsBottomOverlay(
     trailing: (@Composable RowScope.() -> Unit)? = null,
     chipsRow: (@Composable () -> Unit)? = null,
     activationTick: Int = 0,
+    onFieldFocusChange: (Boolean) -> Unit = {},
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     var fieldFocused by rememberSaveable { mutableStateOf(false) }
@@ -212,7 +218,10 @@ fun BoxScope.SearchResultsBottomOverlay(
                             keyboardController?.hide()
                         },
                         placeholder = placeholder,
-                        onFocusChanged = { fieldFocused = it },
+                        onFocusChanged = {
+                            fieldFocused = it
+                            onFieldFocusChange(it)
+                        },
                         focusRequester = activationFocusRequester,
                         trailing = trailing,
                         modifier = Modifier.weight(1f),
@@ -307,6 +316,12 @@ private fun SearchInputPill(
                 shape = pillShape,
             )
         }
+    var focused by remember { mutableStateOf(false) }
+    var fieldState by remember { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
+    val fieldValue = if (fieldState.text == query) fieldState else TextFieldValue(query, TextRange(query.length))
+    SideEffect {
+        if (fieldState != fieldValue) fieldState = fieldValue
+    }
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -326,8 +341,11 @@ private fun SearchInputPill(
                     .size(22.dp),
         )
         BasicTextField(
-            value = query,
-            onValueChange = onQueryChange,
+            value = fieldValue,
+            onValueChange = { updated ->
+                fieldState = updated
+                if (updated.text != query) onQueryChange(updated.text)
+            },
             singleLine = true,
             textStyle =
                 MaterialTheme.typography.titleMedium
@@ -347,7 +365,10 @@ private fun SearchInputPill(
                     .let { m ->
                         if (focusRequester != null) m.focusRequester(focusRequester) else m
                     }
-                    .onFocusChanged { onFocusChanged(it.isFocused) },
+                    .onFocusChanged {
+                        focused = it.isFocused
+                        onFocusChanged(it.isFocused)
+                    },
             decorationBox = { innerTextField ->
                 Box(
                     modifier = Modifier.fillMaxWidth(),
@@ -366,6 +387,16 @@ private fun SearchInputPill(
                 }
             },
         )
+        if (focused && query.isNotEmpty()) {
+            IconButton(onClick = { onQueryChange("") }) {
+                Icon(
+                    painter = painterResource(R.drawable.close),
+                    contentDescription = stringResource(R.string.search_clear_text),
+                    tint = placeholderColor,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
         if (trailing != null) {
             trailing()
         }
@@ -435,11 +466,14 @@ fun SearchResultsTopHeader(
     modifier: Modifier = Modifier,
 ) {
     Column(
+        modifier = modifier.fillMaxWidth(),
+    ) {
+      Column(
         modifier =
-            modifier
+            Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp),
-    ) {
+      ) {
         val pillShape = RoundedCornerShape(22.dp)
         val pillModifier =
             Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow, pillShape)
@@ -486,6 +520,7 @@ fun SearchResultsTopHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+      }
 
         if (chipsRow != null) {
             Spacer(Modifier.height(10.dp))
@@ -502,6 +537,8 @@ fun <E> SolidFilterChipsRow(
     currentValue: E,
     onValueUpdate: (E) -> Unit,
     modifier: Modifier = Modifier,
+    edgePadding: Dp = 20.dp,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val selectedContainer = MaterialTheme.colorScheme.primary
     val selectedContent = MaterialTheme.colorScheme.onPrimary
@@ -514,7 +551,7 @@ fun <E> SolidFilterChipsRow(
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
     ) {
-        Spacer(Modifier.width(2.dp))
+        Spacer(Modifier.width(edgePadding))
         chips.forEach { (value, label) ->
             val selected = currentValue == value
             val shape = RoundedCornerShape(18.dp)
@@ -539,5 +576,54 @@ fun <E> SolidFilterChipsRow(
             }
             Spacer(Modifier.width(8.dp))
         }
+        if (trailing != null) {
+            trailing()
+        }
+        Spacer(Modifier.width(edgePadding - 8.dp))
+    }
+}
+
+@Composable
+fun SearchToggleChip(
+    label: String,
+    checked: Boolean,
+    iconRes: Int,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    val shape = RoundedCornerShape(18.dp)
+    val container =
+        if (checked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
+    val content =
+        if (checked) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+        modifier =
+            Modifier
+                .padding(vertical = 2.dp)
+                .background(color = container, shape = shape)
+                .then(
+                    if (checked) {
+                        Modifier
+                    } else {
+                        Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+                    },
+                )
+                .clip(shape)
+                .clickable { onCheckedChange(!checked) }
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+    ) {
+        Icon(
+            painter = painterResource(if (checked) R.drawable.done else iconRes),
+            contentDescription = null,
+            tint = content,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = content,
+            maxLines = 1,
+        )
     }
 }

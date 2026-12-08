@@ -298,7 +298,6 @@ import moe.rukamori.archivetune.constants.UpdateChannelKey
 import moe.rukamori.archivetune.constants.NeverShowUpdatePopupKey
 import moe.rukamori.archivetune.constants.UseSystemFontKey
 import moe.rukamori.archivetune.db.MusicDatabase
-import moe.rukamori.archivetune.db.entities.SearchHistory
 import moe.rukamori.archivetune.extensions.toMediaItem
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.SongItem
@@ -1558,7 +1557,7 @@ class MainActivity : ComponentActivity() {
                             }
                             if (!pauseSearchHistory) {
                                 database.query {
-                                    insert(SearchHistory(query = query))
+                                    recordSearchQuery(query)
                                 }
                             }
                         }
@@ -2532,7 +2531,8 @@ class MainActivity : ComponentActivity() {
                     LaunchedEffect(navBackStackEntry) {
                         shouldShowTopBar =
                             !active && navBackStackEntry?.destination?.route in topLevelScreens &&
-                            navBackStackEntry?.destination?.route != "settings"
+                            navBackStackEntry?.destination?.route != "settings" &&
+                            navBackStackEntry?.destination?.route != Screens.Search.route
                     }
 
                     var sharedSong: SongItem? by remember {
@@ -3649,7 +3649,7 @@ class MainActivity : ComponentActivity() {
                                                                     }
                                                                     if (!pauseSearchHistory) {
                                                                         database.query {
-                                                                            insert(SearchHistory(query = trimmedQuery))
+                                                                            recordSearchQuery(trimmedQuery)
                                                                         }
                                                                     }
                                                                 }

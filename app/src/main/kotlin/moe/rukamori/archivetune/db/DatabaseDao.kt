@@ -80,6 +80,8 @@ private fun <T> List<T>.sortedByCollated(keySelector: (T) -> String): List<T> {
     return sortedWith(compareBy(collator, keySelector))
 }
 
+const val SEARCH_HISTORY_LIMIT = 50
+
 @Dao
 interface DatabaseDao {
     @Transaction
@@ -1558,6 +1560,21 @@ interface DatabaseDao {
     @Transaction
     @Query("DELETE FROM search_history")
     fun clearSearchHistory()
+
+    @Query("DELETE FROM search_history WHERE `query` = :query COLLATE NOCASE")
+    fun deleteSearchHistoryQuery(query: String)
+
+    @Query("DELETE FROM search_history WHERE id NOT IN (SELECT id FROM search_history ORDER BY id DESC LIMIT :keep)")
+    fun trimSearchHistory(keep: Int)
+
+    @Transaction
+    fun recordSearchQuery(query: String) {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
+        deleteSearchHistoryQuery(trimmed)
+        insert(SearchHistory(query = trimmed))
+        trimSearchHistory(SEARCH_HISTORY_LIMIT)
+    }
 
     @Query("UPDATE song SET totalPlayTime = totalPlayTime + :playTime WHERE id = :songId")
     fun incrementTotalPlayTime(

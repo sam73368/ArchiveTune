@@ -84,7 +84,14 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -173,6 +180,14 @@ fun SearchScreen(
     val liveSuggestions = live.suggestions
     val liveArtists = live.artists
     val liveSongs = live.songs
+    val isTvSearch = moe.rukamori.archivetune.ui.tv.LocalTvLayout.current
+    val moodAndGenres =
+        if (isTvSearch) {
+            null
+        } else {
+            val moodsViewModel: moe.rukamori.archivetune.viewmodels.MoodAndGenresViewModel = hiltViewModel()
+            moodsViewModel.moodAndGenres.collectAsStateWithLifecycle().value
+        }
 
     val onSearchSourceSelection: (SearchSource, SearchProvider) -> Unit = { _, provider ->
         searchProvider = provider
@@ -250,9 +265,17 @@ fun SearchScreen(
                     if (isTvLayout) {
                         maxHeight - 40.dp
                     } else {
-                        (maxHeight - LiveChromeReserve - statusBarInset - moe.rukamori.archivetune.constants.AppBarHeight)
+                        (maxHeight - LiveChromeReserve - statusBarInset - 8.dp)
                             .coerceAtLeast(0.dp)
                     }
+                val fillQuery: (String) -> Unit = { picked ->
+                    val trimmed = picked.trim()
+                    searchQuery = if (trimmed.isEmpty()) "" else "$trimmed "
+                    if (!isTvLayout) {
+                        runCatching { focusRequester.requestFocus() }
+                        keyboardController?.show()
+                    }
+                }
 
                 Column(
                     modifier =
@@ -275,14 +298,30 @@ fun SearchScreen(
                                 searchQuery = picked
                                 onSearchQuery(picked)
                             },
+                            query = searchQuery,
+                            loading = live.loading,
+                            onQueryFill = fillQuery,
                         )
                     } else {
-                        RecentSearchesPanel(
+                        SearchHomePanel(
                             recentSearches = recentSearches,
+                            moodAndGenres = moodAndGenres,
                             maxHeight = if (isTvLayout) recentsMaxHeight else liveMaxHeight,
                             fillHeight = !isTvLayout,
                             onClearAll = historyViewModel::clearAll,
                             onPick = onSearchQuery,
+                            onFill = fillQuery,
+                            onRemove = historyViewModel::remove,
+                            onMoodClick = { item ->
+                                val encodedBrowseId = android.net.Uri.encode(item.endpoint.browseId)
+                                val paramsQuery =
+                                    item.endpoint.params
+                                        ?.takeIf { it.isNotBlank() }
+                                        ?.let { "?params=${android.net.Uri.encode(it)}" }
+                                        .orEmpty()
+                                navController.navigate("youtube_browse/$encodedBrowseId$paramsQuery")
+                            },
+                            onSeeAllMoods = { navController.navigate(moe.rukamori.archivetune.ui.screens.Screens.MoodAndGenres.route) },
                         )
                     }
 
@@ -310,106 +349,11 @@ fun SearchScreen(
     }
 }
 
-@Composable
-private fun RecentSearchesPanel(
-    recentSearches: List<SearchHistory>,
-    maxHeight: androidx.compose.ui.unit.Dp,
-    fillHeight: Boolean,
-    onClearAll: () -> Unit,
-    onPick: (String) -> Unit,
-) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .then(if (fillHeight) Modifier.height(maxHeight) else Modifier.heightIn(max = maxHeight))
-                .verticalScroll(rememberScrollState()),
-    ) {
-        if (recentSearches.isEmpty()) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        painter = painterResource(R.drawable.search),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                        modifier = Modifier.size(40.dp),
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = stringResource(R.string.search_no_recent),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        } else {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = SearchHorizontalPadding,
-                            end = SearchHorizontalPadding,
-                            top = 10.dp,
-                            bottom = 6.dp,
-                        ),
-            ) {
-                Text(
-                    text = stringResource(R.string.search_recent_searches),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = stringResource(R.string.clear),
-                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable(onClick = onClearAll)
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
-                )
-            }
-
-            recentSearches.forEachIndexed { index, item ->
-                RecentSearchRow(
-                    history = item,
-                    onClick = { onPick(item.query) },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = SearchHorizontalPadding),
-                )
-                if (index < recentSearches.lastIndex) {
-                    HorizontalDivider(
-                        modifier =
-                            Modifier.padding(
-                                start = SearchHorizontalPadding,
-                                end = SearchHorizontalPadding,
-                            ),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                    )
-                }
-            }
-        }
-    }
-}
-
 internal data class LiveSearchResults(
     val suggestions: SearchSuggestions?,
     val artists: List<ArtistItem>,
     val songs: List<SongItem>,
+    val loading: Boolean = false,
 )
 
 @Composable
@@ -420,6 +364,8 @@ internal fun rememberLiveSearchResults(
     var liveSuggestions by remember { mutableStateOf<SearchSuggestions?>(null) }
     var liveArtists by remember { mutableStateOf<List<ArtistItem>>(emptyList()) }
     var liveSongs by remember { mutableStateOf<List<SongItem>>(emptyList()) }
+    var liveLoading by remember { mutableStateOf(false) }
+    var loadToken by remember { mutableStateOf(0) }
     val (hideExplicit) = rememberPreference(HideExplicitKey, defaultValue = false)
     val (showVideosInSearch) = rememberPreference(ShowVideosInSearchKey, defaultValue = false)
     val hideVideo = !showVideosInSearch
@@ -427,123 +373,172 @@ internal fun rememberLiveSearchResults(
     val currentQuery by rememberUpdatedState(rawQuery)
     LaunchedEffect(rawQuery, provider, hideExplicit, hideVideo) {
         val query = rawQuery.trim()
+        val token = loadToken + 1
+        loadToken = token
         if (query.isEmpty()) {
             liveSuggestions = null
             liveArtists = emptyList()
             liveSongs = emptyList()
+            liveLoading = false
             return@LaunchedEffect
         }
-
-        delay(250)
-        if (currentQuery.trim() != query) return@LaunchedEffect
-
-        val plexArtists = plexArtistsMatching(database, query)
-
-        val suggestionPage = YouTube.searchSuggestions(query).getOrNull()
-        val recommended =
-            suggestionPage
-                ?.recommendedItems
-                .orEmpty()
-                .filterExplicit(hideExplicit)
-                .filterVideo(hideVideo)
-        if (currentQuery.trim() != query) return@LaunchedEffect
-        suggestionPage?.let { page ->
-            liveSuggestions = SearchSuggestions(queries = page.queries, recommendedItems = recommended)
+        val cacheKey = LiveSearchCache.key(query, provider, hideExplicit, hideVideo)
+        val cached = LiveSearchCache.get(cacheKey)
+        if (cached != null) {
+            liveSuggestions = cached.suggestions
+            liveArtists = cached.artists
+            liveSongs = cached.songs
+            liveLoading = false
+            return@LaunchedEffect
         }
-        val recommendedArtists = recommended.filterIsInstance<ArtistItem>().distinctBy { it.id }
-        val recommendedSongs = recommended.filterIsInstance<SongItem>()
-        val isYouTubeSearch = provider == SearchProvider.YOUTUBE
-        if (!isYouTubeSearch) {
-            liveArtists = (plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }
-        } else if (liveArtists.isEmpty()) {
-            liveArtists = recommendedArtists
-        }
-        if (!isYouTubeSearch || liveSongs.isEmpty()) {
-            liveSongs =
-                SongVersions.sortByPopularity(
-                    SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
-                    query,
-                )
-        }
-        if (!isYouTubeSearch) return@LaunchedEffect
-
-        coroutineScope {
-            val completedQuery =
-                suggestionPage
-                    ?.queries
-                    ?.firstOrNull()
-                    ?.trim()
-                    ?.takeIf { it.length > query.length && it.startsWith(query, ignoreCase = true) }
-            val completedArtistsJob =
-                async {
-                    completedQuery
-                        ?.let { YouTube.search(it, YouTube.SearchFilter.FILTER_ARTIST).getOrNull() }
-                        ?.items
-                        ?.filterIsInstance<ArtistItem>()
-                        ?.take(3)
-                        .orEmpty()
-                }
-            val exactArtistsJob =
-                async {
-                    YouTube
-                        .search(query, YouTube.SearchFilter.FILTER_ARTIST)
-                        .getOrNull()
-                        ?.items
-                        ?.filterIsInstance<ArtistItem>()
-                        ?.take(5)
-                        .orEmpty()
-                }
-            val songsJob =
-                async {
-                    YouTube
-                        .search(query, YouTube.SearchFilter.FILTER_SONG)
-                        .getOrNull()
-                        ?.items
-                        ?.filterIsInstance<SongItem>()
-                        ?.filterExplicit(hideExplicit)
-                        ?.filterVideo(hideVideo)
-                        .orEmpty()
-                }
-
-            val artists =
-                (recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await())
-                    .distinctBy { it.id }
-                    .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
-                    .take(LiveArtistLimit)
-            if (currentQuery.trim() != query) return@coroutineScope
-            if (artists.map { it.id } != liveArtists.map { it.id }) liveArtists = artists
-
-            val songs =
-                (songsJob.await() + recommendedSongs)
-                    .map { SongVersions.withKnownAlbumVersion(it) }
-                    .let { SongVersions.mergeSameSongs(it) }
-                    .let { it.dropSingleTwins() }
-            if (currentQuery.trim() != query) return@coroutineScope
-            val ranked = SongVersions.sortByPopularity(songs, query)
-
-            suspend fun refine(): List<SongItem> {
-                val refined =
-                    SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
-                        ranked.drop(LiveSongRefineCount)
-                return SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
+        liveLoading = true
+        try {
+            loadLiveResults(
+                query = query,
+                provider = provider,
+                hideExplicit = hideExplicit,
+                hideVideo = hideVideo,
+                database = database,
+                isCurrent = { currentQuery.trim() == query },
+                currentArtists = { liveArtists },
+                currentSongs = { liveSongs },
+                publishSuggestions = { liveSuggestions = it },
+                publishArtists = { liveArtists = it },
+                publishSongs = { liveSongs = it },
+            )
+            if (currentQuery.trim() == query) {
+                LiveSearchCache.put(cacheKey, LiveSearchResults(liveSuggestions, liveArtists, liveSongs))
             }
-
-            fun publish(result: List<SongItem>) {
-                if (currentQuery.trim() == query && result.map { it.id } != liveSongs.map { it.id }) liveSongs = result
-            }
-
-            val quick = withTimeoutOrNull(LiveRefineWaitMs) { refine() }
-            if (quick != null) {
-                publish(quick)
-            } else {
-                publish(ranked)
-                publish(refine())
-            }
-            Unit
+        } finally {
+            if (loadToken == token) liveLoading = false
         }
     }
 
-    return LiveSearchResults(liveSuggestions, liveArtists, liveSongs)
+    return LiveSearchResults(liveSuggestions, liveArtists, liveSongs, liveLoading)
+}
+
+private suspend fun loadLiveResults(
+    query: String,
+    provider: SearchProvider,
+    hideExplicit: Boolean,
+    hideVideo: Boolean,
+    database: moe.rukamori.archivetune.db.MusicDatabase,
+    isCurrent: () -> Boolean,
+    currentArtists: () -> List<ArtistItem>,
+    currentSongs: () -> List<SongItem>,
+    publishSuggestions: (SearchSuggestions) -> Unit,
+    publishArtists: (List<ArtistItem>) -> Unit,
+    publishSongs: (List<SongItem>) -> Unit,
+) {
+    delay(250)
+    if (!isCurrent()) return
+
+    val plexArtists = plexArtistsMatching(database, query)
+
+    val suggestionPage = YouTube.searchSuggestions(query).getOrNull()
+    val recommended =
+        suggestionPage
+            ?.recommendedItems
+            .orEmpty()
+            .filterExplicit(hideExplicit)
+            .filterVideo(hideVideo)
+    if (!isCurrent()) return
+    suggestionPage?.let { page ->
+        publishSuggestions(SearchSuggestions(queries = page.queries, recommendedItems = recommended))
+    }
+    val recommendedArtists = recommended.filterIsInstance<ArtistItem>().distinctBy { it.id }
+    val recommendedSongs = recommended.filterIsInstance<SongItem>()
+    val isYouTubeSearch = provider == SearchProvider.YOUTUBE
+    if (!isYouTubeSearch) {
+        publishArtists((plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }.rankedForQuery(query))
+    } else if (currentArtists().isEmpty()) {
+        publishArtists(recommendedArtists.rankedForQuery(query))
+    }
+    if (!isYouTubeSearch || currentSongs().isEmpty()) {
+        publishSongs(
+            SongVersions.sortByPopularity(
+                SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
+                query,
+            ),
+        )
+    }
+    if (!isYouTubeSearch) return
+
+    coroutineScope {
+        val completedQuery =
+            suggestionPage
+                ?.queries
+                ?.firstOrNull()
+                ?.trim()
+                ?.takeIf { it.length > query.length && it.startsWith(query, ignoreCase = true) }
+        val completedArtistsJob =
+            async {
+                completedQuery
+                    ?.let { YouTube.search(it, YouTube.SearchFilter.FILTER_ARTIST).getOrNull() }
+                    ?.items
+                    ?.filterIsInstance<ArtistItem>()
+                    ?.take(3)
+                    .orEmpty()
+            }
+        val exactArtistsJob =
+            async {
+                YouTube
+                    .search(query, YouTube.SearchFilter.FILTER_ARTIST)
+                    .getOrNull()
+                    ?.items
+                    ?.filterIsInstance<ArtistItem>()
+                    ?.take(5)
+                    .orEmpty()
+            }
+        val songsJob =
+            async {
+                YouTube
+                    .search(query, YouTube.SearchFilter.FILTER_SONG)
+                    .getOrNull()
+                    ?.items
+                    ?.filterIsInstance<SongItem>()
+                    ?.filterExplicit(hideExplicit)
+                    ?.filterVideo(hideVideo)
+                    .orEmpty()
+            }
+
+        val artists =
+            (recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await())
+                .distinctBy { it.id }
+                .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
+                .rankedForQuery(query)
+                .take(LiveArtistLimit)
+        if (!isCurrent()) return@coroutineScope
+        if (artists.map { it.id } != currentArtists().map { it.id }) publishArtists(artists)
+
+        val songs =
+            (songsJob.await() + recommendedSongs)
+                .map { SongVersions.withKnownAlbumVersion(it) }
+                .let { SongVersions.mergeSameSongs(it) }
+                .let { it.dropSingleTwins() }
+        if (!isCurrent()) return@coroutineScope
+        val ranked = SongVersions.sortByPopularity(songs, query)
+
+        suspend fun refine(): List<SongItem> {
+            val refined =
+                SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
+                    ranked.drop(LiveSongRefineCount)
+            return SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
+        }
+
+        fun publish(result: List<SongItem>) {
+            if (isCurrent() && result.map { it.id } != currentSongs().map { it.id }) publishSongs(result)
+        }
+
+        val quick = withTimeoutOrNull(LiveRefineWaitMs) { refine() }
+        if (quick != null) {
+            publish(quick)
+        } else {
+            publish(ranked)
+            publish(refine())
+        }
+        Unit
+    }
 }
 
 @OptIn(ExperimentalHazeMaterialsApi::class)
@@ -558,202 +553,307 @@ internal fun LiveSearchSuggestionsPanel(
     disableBlur: Boolean,
     onQueryPick: (String) -> Unit,
     onDismiss: () -> Unit = {},
+    query: String = "",
+    loading: Boolean = false,
+    onQueryFill: ((String) -> Unit)? = null,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
     val listState = rememberLazyListState()
+    val tv = moe.rukamori.archivetune.ui.tv.LocalTvLayout.current
 
-    val queries = suggestions?.queries.orEmpty()
+    val queries = remember(suggestions) { suggestions?.queries.orEmpty().map { it.trim() }.filter { it.isNotEmpty() }.distinct() }
+    val pinnedQueries = !tv && queries.isNotEmpty()
 
     if (queries.isEmpty() && artists.isEmpty() && songs.isEmpty()) {
         Box(
+            contentAlignment = Alignment.BottomCenter,
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = maxHeight),
-        )
+        ) {
+            if (loading) {
+                moe.rukamori.archivetune.ui.component.shimmer.ShimmerHost {
+                    repeat(4) {
+                        moe.rukamori.archivetune.ui.component.shimmer.ListItemPlaceHolder()
+                    }
+                }
+            } else if (query.isNotBlank()) {
+                Text(
+                    text = stringResource(R.string.search_no_live_results),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = SearchHorizontalPadding, vertical = 20.dp),
+                )
+            }
+        }
         return
     }
 
-    Box(
+    Column(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .heightIn(max = maxHeight),
     ) {
-        androidx.compose.runtime.CompositionLocalProvider(
-            moe.rukamori.archivetune.utils.LocalViewCountGroupLookup provides false,
-        ) {
-        LazyColumn(
-            state = listState,
+        Box(
             modifier =
                 Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .weight(1f, fill = false),
         ) {
-            if (artists.isNotEmpty()) {
-                item(key = "artists_header", contentType = "header") {
-                    LiveSectionLabel(stringResource(R.string.artists))
-                }
-                item(key = "artists_row", contentType = "artists_row") {
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = SearchHorizontalPadding),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 8.dp),
-                    ) {
+            androidx.compose.runtime.CompositionLocalProvider(
+                moe.rukamori.archivetune.utils.LocalViewCountGroupLookup provides false,
+            ) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    if (artists.isNotEmpty()) {
+                        item(key = "artists_header", contentType = "header") {
+                            LiveSectionLabel(stringResource(R.string.artists))
+                        }
+                        item(key = "artists_row", contentType = "artists_row") {
+                            LazyRow(
+                                contentPadding = PaddingValues(horizontal = SearchHorizontalPadding),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(bottom = 8.dp),
+                            ) {
+                                items(
+                                    items = artists,
+                                    key = { artist -> "artist_${artist.id}" },
+                                ) { artist ->
+                                    SearchArtistChip(
+                                        artist = artist,
+                                        onClick = {
+                                            navController.navigate("artist/${artist.id}")
+                                            onDismiss()
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (songs.isNotEmpty()) {
+                        item(key = "songs_header", contentType = "header") {
+                            LiveSectionLabel(stringResource(R.string.songs))
+                        }
+                    }
+
+                    items(
+                        items = songs,
+                        key = { item -> "song_${item.id}" },
+                        contentType = { 2 },
+                    ) { item ->
+                        SuggestedResultRow(
+                            item = item,
+                            currentMediaId = mediaMetadata?.id,
+                            currentAlbumId = mediaMetadata?.album?.id,
+                            isPlaying = isPlaying,
+                            navController = navController,
+                            playerConnection = playerConnection,
+                            haptic = haptic,
+                            onDismiss = onDismiss,
+                        )
+                    }
+
+                    if (!pinnedQueries && queries.isNotEmpty()) {
+                        item(key = "queries_header", contentType = "header") {
+                            LiveSectionLabel(stringResource(R.string.suggestions))
+                        }
                         items(
-                            items = artists,
-                            key = { artist -> "artist_${artist.id}" },
-                        ) { artist ->
-                            SearchArtistChip(
-                                artist = artist,
-                                onClick = {
-                                    navController.navigate("artist/${artist.id}")
-                                    onDismiss()
-                                },
-                            )
+                            count = queries.size,
+                            key = { index -> "query_$index" },
+                            contentType = { 1 },
+                        ) { index ->
+                            val suggestion = queries[index]
+                            val queryFocus = moe.rukamori.archivetune.ui.tv.rememberTvFocusState()
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .then(
+                                            if (tv) {
+                                                Modifier
+                                                    .tvFocusTracker(queryFocus)
+                                                    .background(
+                                                        if (queryFocus.focused) {
+                                                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                                                        } else {
+                                                            Color.Transparent
+                                                        },
+                                                    )
+                                            } else {
+                                                Modifier
+                                            },
+                                        )
+                                        .combinedClickable(
+                                            onClick = { onQueryPick(suggestion) },
+                                            onLongClick = { onQueryFill?.invoke(suggestion) },
+                                        )
+                                        .padding(horizontal = SearchHorizontalPadding, vertical = 10.dp),
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.search),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Text(
+                                    text = highlightedSuggestion(suggestion, query),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            if (songs.isNotEmpty()) {
-                item(key = "songs_header", contentType = "header") {
-                    LiveSectionLabel(stringResource(R.string.songs))
+            if (hazeState != null && !disableBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val scrolledAway by remember {
+                    derivedStateOf {
+                        listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+                    }
                 }
-            }
-
-            items(
-                items = songs,
-                key = { item -> "song_${item.id}" },
-                contentType = { 2 },
-            ) { item ->
-                SuggestedResultRow(
-                    item = item,
-                    currentMediaId = mediaMetadata?.id,
-                    currentAlbumId = mediaMetadata?.album?.id,
-                    isPlaying = isPlaying,
-                    navController = navController,
-                    playerConnection = playerConnection,
-                    haptic = haptic,
-                    onDismiss = onDismiss,
+                val fadeAlpha by animateFloatAsState(
+                    targetValue = if (scrolledAway) 1f else 0f,
+                    animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+                    label = "searchSuggestionsHaze",
                 )
-            }
-
-            if (queries.isNotEmpty()) {
-                item(key = "queries_header", contentType = "header") {
-                    LiveSectionLabel(stringResource(R.string.suggestions))
-                }
-            }
-
-            items(
-                count = queries.size,
-                key = { index -> "query_$index" },
-                contentType = { 1 },
-            ) { index ->
-                val query = queries[index]
-                val tv = moe.rukamori.archivetune.ui.tv.LocalTvLayout.current
-                val queryFocus = moe.rukamori.archivetune.ui.tv.rememberTvFocusState()
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .then(
-                                if (tv) {
-                                    Modifier
-                                        .tvFocusTracker(queryFocus)
-                                        .background(
-                                            if (queryFocus.focused) {
-                                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-                                            } else {
-                                                Color.Transparent
-                                            },
+                if (fadeAlpha > 0.01f) {
+                    val pageColor = MaterialTheme.colorScheme.surface
+                    Box(
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopCenter)
+                                .fillMaxWidth()
+                                .height(28.dp)
+                                .graphicsLayer { alpha = fadeAlpha }
+                                .hazeEffect(
+                                    state = hazeState,
+                                    style = HazeMaterials.ultraThin(pageColor),
+                                ) {
+                                    progressive =
+                                        HazeProgressive.verticalGradient(
+                                            easing = EaseOutCubic,
+                                            startIntensity = 0.75f,
+                                            endIntensity = 0f,
                                         )
-                                } else {
-                                    Modifier
+                                    noiseFactor = 0f
                                 },
-                            )
-                            .combinedClickable(
-                                onClick = { onQueryPick(query) },
-                                onLongClick = {},
-                            )
-                            .padding(horizontal = SearchHorizontalPadding, vertical = 10.dp),
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.search),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
                     )
-                    Spacer(Modifier.width(12.dp))
-                    Text(
-                        text = query,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-
-        }
-
-        if (hazeState != null && !disableBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scrolledAway by remember {
-                derivedStateOf {
-                    listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
-                }
-            }
-            val fadeAlpha by animateFloatAsState(
-                targetValue = if (scrolledAway) 1f else 0f,
-                animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
-                label = "searchSuggestionsHaze",
-            )
-            if (fadeAlpha > 0.01f) {
-                val pageColor = MaterialTheme.colorScheme.surface
-                Box(
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .height(28.dp)
-                            .graphicsLayer { alpha = fadeAlpha }
-                            .hazeEffect(
-                                state = hazeState,
-                                style = HazeMaterials.ultraThin(pageColor),
-                            ) {
-                                progressive =
-                                    HazeProgressive.verticalGradient(
-                                        easing = EaseOutCubic,
-                                        startIntensity = 0.75f,
-                                        endIntensity = 0f,
-                                    )
-                                noiseFactor = 0f
-                            },
-                )
-                Box(
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .height(28.dp)
-                            .graphicsLayer { alpha = fadeAlpha }
-                            .background(
-                                Brush.verticalGradient(
-                                    colorStops =
-                                        Array(4) { i ->
-                                            val t = i / 3f
-                                            t to pageColor.copy(alpha = 0.30f * (1f - t))
-                                        },
+                    Box(
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopCenter)
+                                .fillMaxWidth()
+                                .height(28.dp)
+                                .graphicsLayer { alpha = fadeAlpha }
+                                .background(
+                                    Brush.verticalGradient(
+                                        colorStops =
+                                            Array(4) { i ->
+                                                val t = i / 3f
+                                                t to pageColor.copy(alpha = 0.30f * (1f - t))
+                                            },
+                                    ),
                                 ),
-                            ),
+                    )
+                }
+            }
+        }
+
+        if (pinnedQueries) {
+            LiveQueryChipsRow(
+                queries = queries,
+                typed = query,
+                onPick = onQueryPick,
+                onFill = onQueryFill,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LiveQueryChipsRow(
+    queries: List<String>,
+    typed: String,
+    onPick: (String) -> Unit,
+    onFill: ((String) -> Unit)?,
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp),
+    ) {
+        items(
+            items = queries,
+            key = { suggestion -> "chip_$suggestion" },
+        ) { suggestion ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .combinedClickable(
+                            onClick = { onPick(suggestion) },
+                            onLongClick = { onFill?.invoke(suggestion) },
+                        )
+                        .padding(start = 12.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.search),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp),
                 )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = highlightedSuggestion(suggestion, typed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun highlightedSuggestion(
+    suggestion: String,
+    typed: String,
+): AnnotatedString {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val strong = MaterialTheme.colorScheme.onSurface
+    return remember(suggestion, typed, muted, strong) {
+        val prefix = typed.trim()
+        buildAnnotatedString {
+            if (prefix.isNotEmpty() && prefix.length < suggestion.length && suggestion.startsWith(prefix, ignoreCase = true)) {
+                withStyle(SpanStyle(color = muted)) { append(suggestion.substring(0, prefix.length)) }
+                withStyle(SpanStyle(color = strong, fontWeight = FontWeight.SemiBold)) {
+                    append(suggestion.substring(prefix.length))
+                }
+            } else {
+                withStyle(SpanStyle(color = strong)) { append(suggestion) }
             }
         }
     }
@@ -778,8 +878,8 @@ internal suspend fun plexArtistsMatching(
             .split(' ')
             .filter { it.isNotBlank() }
     if (words.isEmpty()) return emptyList()
-    return runCatching { database.plexArtists() }
-        .getOrDefault(emptyList())
+    return PlexArtistListCache
+        .artists(database)
         .filter { artist ->
             val name = moe.rukamori.archivetune.utils.AlbumKindCatalog.normalizeArtist(artist.name)
             words.all { word -> name.split(' ').any { it.startsWith(word) } }
@@ -949,6 +1049,11 @@ private fun SearchTabBottomChrome(
     val keyboardController = LocalSoftwareKeyboardController.current
     val backdrop = barState.backdrop
     val glassContentColor = if (backdrop != null) liquidGlassContentColor() else MaterialTheme.colorScheme.onSurface
+    var fieldState by remember { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
+    val fieldValue = if (fieldState.text == query) fieldState else TextFieldValue(query, TextRange(query.length))
+    SideEffect {
+        if (fieldState != fieldValue) fieldState = fieldValue
+    }
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -1021,8 +1126,11 @@ private fun SearchTabBottomChrome(
                         .size(22.dp),
             )
             BasicTextField(
-                value = query,
-                onValueChange = onQueryChange,
+                value = fieldValue,
+                onValueChange = { updated ->
+                    fieldState = updated
+                    if (updated.text != query) onQueryChange(updated.text)
+                },
                 singleLine = true,
                 textStyle =
                     MaterialTheme.typography.titleMedium
@@ -1073,10 +1181,24 @@ private fun SearchTabBottomChrome(
                     }
                 },
             )
+            if (query.isNotEmpty()) {
+                IconButton(
+                    onClick = {
+                        onQueryChange("")
+                        runCatching { focusRequester.requestFocus() }
+                    },
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.close),
+                        contentDescription = stringResource(R.string.search_clear_text),
+                        tint = glassContentColor.copy(alpha = 0.72f),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
             IconButton(
                 onClick = onVoiceSearch,
-
-                modifier = Modifier.padding(start = 10.dp, end = 4.dp),
+                modifier = Modifier.padding(end = 2.dp),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.mic),
@@ -1097,42 +1219,3 @@ private fun SearchTabBottomChrome(
         }
     }
 }
-
-@Composable
-private fun RecentSearchRow(
-    history: SearchHistory,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .combinedClickable(onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = 12.dp),
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = history.query,
-                style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = stringResource(R.string.search_recent_label),
-                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Icon(
-            painter = painterResource(R.drawable.arrow_forward),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(20.dp),
-        )
-    }
-}
-

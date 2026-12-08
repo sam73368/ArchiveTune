@@ -54,7 +54,6 @@ import moe.rukamori.archivetune.ui.screens.search.decodeOnlineSearchQuery
 import moe.rukamori.archivetune.extensions.toEnum
 import moe.rukamori.archivetune.constants.PauseSearchHistoryKey
 import moe.rukamori.archivetune.db.MusicDatabase
-import moe.rukamori.archivetune.db.entities.SearchHistory
 import moe.rukamori.archivetune.utils.ExplicitDuplicates.dropCleanTwins
 import moe.rukamori.archivetune.utils.SongVersions
 import moe.rukamori.archivetune.utils.SongVersions.dropSingleTwins
@@ -133,7 +132,7 @@ class OnlineSearchViewModel
             if (historyQuery.isNotEmpty()) {
                 viewModelScope.launch {
                     if (!context.dataStore.get(PauseSearchHistoryKey, false)) {
-                        database.query { insert(SearchHistory(query = historyQuery)) }
+                        database.query { recordSearchQuery(historyQuery) }
                     }
                 }
             }

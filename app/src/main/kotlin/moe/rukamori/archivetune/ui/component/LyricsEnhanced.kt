@@ -88,6 +88,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -206,6 +212,29 @@ private const val LINE_SYNCED_TRAILING_LINE_DURATION_MS = 4_000L
 private const val POSITION_RESET_BACKWARD_THRESHOLD_MS = 1000L
 private const val POSITION_JITTER_TOLERANCE_MS = 250L
 private const val LYRICS_DIAG_TAG = "LyricsDiag"
+private val LYRIC_KEEP_ALIVE_ZONE = 8.dp
+
+private enum class HeldListTap { TAP, LONG_PRESS, CANCELLED }
+
+private suspend fun AwaitPointerEventScope.awaitHeldListTap(
+    down: PointerInputChange,
+    touchSlop: Float,
+    longPressTimeoutMillis: Long,
+): HeldListTap =
+    withTimeoutOrNull(longPressTimeoutMillis) { awaitHeldListRelease(down, touchSlop) } ?: HeldListTap.LONG_PRESS
+
+private suspend fun AwaitPointerEventScope.awaitHeldListRelease(
+    down: PointerInputChange,
+    touchSlop: Float,
+): HeldListTap {
+    while (true) {
+        val event = awaitPointerEvent(PointerEventPass.Initial)
+        if (event.changes.size > 1) return HeldListTap.CANCELLED
+        val change = event.changes.firstOrNull { it.id == down.id } ?: return HeldListTap.CANCELLED
+        if ((change.position - down.position).getDistance() > touchSlop) return HeldListTap.CANCELLED
+        if (!change.pressed) return HeldListTap.TAP
+    }
+}
 
 private const val ROMANIZATION_FIRST_BUILD_GRACE_MS = 700L
 
@@ -1246,6 +1275,32 @@ fun LyricsEnhanced(
                             if (proportional > 112.dp) proportional else 112.dp
                         }
 
+                    val onSyncedLineClicked: (ISyncedLine) -> Unit = { line ->
+                        if (isSelectionModeActive) {
+                            toggleSelectedLine(line.selectionKey())
+                        } else if (lyricsClick && isSynced && line.isTimedLyricLine()) {
+                            playerConnection.player.seekTo(playerPositionForLyricTime(line.start))
+                            if (isManualScrolling) {
+                                resyncTarget = syncedLyrics.lines.indexOf(line)
+                                resyncRequests++
+                            }
+                            endManualScroll("line tapped")
+                        }
+                    }
+                    val onSyncedLinePressed: (ISyncedLine) -> Unit = { line ->
+                        val lineKey = line.selectionKey()
+                        if (!isSelectionModeActive) {
+                            isSelectionModeActive = true
+                            if (!selectedLineKeys.contains(lineKey)) {
+                                selectedLineKeys.add(lineKey)
+                            }
+                        } else if (!selectedLineKeys.contains(lineKey)) {
+                            toggleSelectedLine(lineKey)
+                        }
+                    }
+                    val latestLineClicked = rememberUpdatedState(onSyncedLineClicked)
+                    val latestLinePressed = rememberUpdatedState(onSyncedLinePressed)
+
                     key(lyricsSessionKey, positionResetCounter, karaokeGeneration) {
                         androidx.compose.runtime.CompositionLocalProvider(
                             androidx.compose.material3.LocalTextStyle provides phoneticTextStyle,
@@ -1292,33 +1347,51 @@ fun LyricsEnhanced(
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             } else {
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .pointerInput(scrollGuard, listState) {
+                                                awaitEachGesture {
+                                                    val down =
+                                                        awaitFirstDown(
+                                                            requireUnconsumed = false,
+                                                            pass = PointerEventPass.Initial,
+                                                        )
+                                                    if (!scrollGuard.isHoldingIdle) return@awaitEachGesture
+                                                    val result =
+                                                        awaitHeldListTap(
+                                                            down = down,
+                                                            touchSlop = viewConfiguration.touchSlop,
+                                                            longPressTimeoutMillis = viewConfiguration.longPressTimeoutMillis,
+                                                        )
+                                                    if (result == HeldListTap.CANCELLED) return@awaitEachGesture
+                                                    val layout = listState.layoutInfo
+                                                    val listY = down.position.y + LYRIC_KEEP_ALIVE_ZONE.toPx()
+                                                    val hitIndex =
+                                                        layout.visibleItemsInfo
+                                                            .firstOrNull { item ->
+                                                                val top = item.offset - layout.viewportStartOffset
+                                                                listY >= top && listY < top + item.size
+                                                            }?.index ?: return@awaitEachGesture
+                                                    val line =
+                                                        latestSyncedLyricsForScroll.value.lines.getOrNull(hitIndex)
+                                                            ?: return@awaitEachGesture
+                                                    Timber.tag(LYRICS_DIAG_TAG).d("held list %s on line %d", result, hitIndex)
+                                                    if (result == HeldListTap.TAP) {
+                                                        latestLineClicked.value(line)
+                                                    } else {
+                                                        latestLinePressed.value(line)
+                                                    }
+                                                }
+                                            },
+                                ) {
                                 KaraokeLyricsView(
                                     listState = listState,
                                     lyrics = syncedLyrics,
                                     currentPosition = playbackSyncPosition,
-                                    onLineClicked = { line ->
-                                        if (isSelectionModeActive) {
-                                            toggleSelectedLine(line.selectionKey())
-                                        } else if (lyricsClick && isSynced && line.isTimedLyricLine()) {
-                                            playerConnection.player.seekTo(playerPositionForLyricTime(line.start))
-                                            if (isManualScrolling) {
-                                                resyncTarget = syncedLyrics.lines.indexOf(line)
-                                                resyncRequests++
-                                            }
-                                            endManualScroll("line tapped")
-                                        }
-                                    },
-                                    onLinePressed = { line ->
-                                        val lineKey = line.selectionKey()
-                                        if (!isSelectionModeActive) {
-                                            isSelectionModeActive = true
-                                            if (!selectedLineKeys.contains(lineKey)) {
-                                                selectedLineKeys.add(lineKey)
-                                            }
-                                        } else if (!selectedLineKeys.contains(lineKey)) {
-                                            toggleSelectedLine(lineKey)
-                                        }
-                                    },
+                                    onLineClicked = onSyncedLineClicked,
+                                    onLinePressed = onSyncedLinePressed,
                                     textColor = textColor,
                                     normalLineTextStyle = normalTextStyle,
                                     accompanimentLineTextStyle = accompanimentTextStyle,
@@ -1331,9 +1404,10 @@ fun LyricsEnhanced(
                                     showPhonetic = showPhoneticLines,
                                     offset = lyricsViewportOffset,
 
-                                    keepAliveZone = 8.dp,
+                                    keepAliveZone = LYRIC_KEEP_ALIVE_ZONE,
                                     modifier = Modifier.fillMaxSize(),
                                 )
+                                }
                             }
                         }
                     }

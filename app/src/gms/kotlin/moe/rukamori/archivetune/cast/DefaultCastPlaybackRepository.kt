@@ -55,6 +55,7 @@ import io.ktor.server.routing.routing
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
+import java.io.PushbackInputStream
 import java.net.HttpURLConnection
 import java.net.Inet4Address
 import java.net.NetworkInterface
@@ -69,6 +70,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
+import moe.rukamori.archivetune.playback.CastStreamSniffer
 import timber.log.Timber
 import com.google.android.gms.cast.MediaMetadata as CastMetadata
 
@@ -921,7 +923,7 @@ private class LocalCastMediaServer(
         factory: DataSource.Factory,
         rangeHeader: String?,
     ): OpenSource? {
-        val requested = parseRange(rangeHeader, null) as? ParsedRange.Valid
+        val requested = parseRange(rangeHeader, item.totalLength) as? ParsedRange.Valid
         val start = requested?.start ?: 0L
         val dataSource = factory.createDataSource()
         val dataSpec =
@@ -942,7 +944,21 @@ private class LocalCastMediaServer(
                 Timber.tag("Cast").w(error, "Unable to open %s for the receiver", item.cacheKey)
                 return null
             }
-        val total = if (opened == C.LENGTH_UNSET.toLong()) null else start + opened
+        val upstreamTotal =
+            dataSource.responseHeaders
+                .headerValue(HttpHeaders.ContentRange)
+                ?.substringAfterLast('/')
+                ?.trim()
+                ?.toLongOrNull()
+        val knownTotal = item.totalLength ?: upstreamTotal
+        val available =
+            when {
+                opened == C.LENGTH_UNSET.toLong() -> knownTotal?.minus(start)
+                knownTotal != null -> min(opened, knownTotal - start)
+                else -> opened
+            }?.takeIf { it >= 0L }
+        val total = knownTotal ?: available?.let { start + it }
+        if (start == 0L && total != null) item.totalLength = total
         val requestedEnd = requested?.end
         val end =
             when {
@@ -951,17 +967,37 @@ private class LocalCastMediaServer(
                 else -> total?.minus(1L)
             }
         val contentLength = end?.let { it - start + 1L }
+        val input = PushbackInputStream(DataSourceStream(dataSource, contentLength), CastStreamSniffer.PEEK_BYTES)
+        if (start == 0L) {
+            val head = ByteArray(CastStreamSniffer.PEEK_BYTES)
+            var peeked = 0
+            runCatching {
+                while (peeked < head.size) {
+                    val read = input.read(head, peeked, head.size - peeked)
+                    if (read <= 0) break
+                    peeked += read
+                }
+            }.onFailure { Timber.tag("Cast").w(it, "Unable to read the start of %s", item.cacheKey) }
+            if (peeked > 0) input.unread(head, 0, peeked)
+            CastStreamSniffer.mimeTypeOf(head, peeked)?.let { sniffed ->
+                if (item.mimeType != null && item.mimeType != sniffed) {
+                    Timber.tag("Cast").w("%s was announced to the receiver as %s but the stream is %s", item.cacheKey, item.mimeType, sniffed)
+                }
+                item.sniffedMimeType = sniffed
+            }
+        }
         val mimeType =
-            item.mimeType
+            item.sniffedMimeType
                 ?: dataSource.responseHeaders.headerValue(HttpHeaders.ContentType)
                     ?.substringBefore(";")
                     ?.trim()
                     ?.takeIf { it.startsWith("audio/") || it.startsWith("video/") }
+                ?: item.mimeType
                 ?: resolver.castMimeType(item.mediaItem)
                 ?: FALLBACK_AUDIO_MIME_TYPE
         val partial = rangeHeader != null && (start > 0L || requestedEnd != null)
         return OpenSource(
-            input = DataSourceStream(dataSource, contentLength),
+            input = input,
             length = contentLength,
             mimeType = mimeType,
             status = if (partial || (rangeHeader != null && total != null)) HttpStatusCode.PartialContent else HttpStatusCode.OK,
@@ -1125,6 +1161,8 @@ private class LocalCastMediaServer(
         val mediaItemResolver: CastMediaItemResolver?,
         val cacheKey: String,
         @Volatile var resolvedMediaItem: MediaItem? = null,
+        @Volatile var sniffedMimeType: String? = null,
+        @Volatile var totalLength: Long? = null,
     )
 
     private data class ServedAsset(

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_explore">Explore</string>
+    <string name="search_fill_query">Edit this search</string>
+    <string name="search_clear_text">Clear text</string>
+    <string name="search_no_live_results">No suggestions. Press search to look further.</string>
+    <string name="search_type_song">Song</string>
+    <string name="search_type_video">Video</string>
+    <string name="search_type_album">Album</string>
+    <string name="search_type_single">Single</string>
+    <string name="search_type_ep">EP</string>
+    <string name="search_type_artist">Artist</string>
+    <string name="search_type_episode">Episode</string>
+    <string name="search_radio">Radio</string>
+    <string name="search_pause">Pause</string>
+</resources>

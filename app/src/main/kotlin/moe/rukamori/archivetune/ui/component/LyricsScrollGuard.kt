@@ -47,6 +47,11 @@ class LyricsScrollGuard(
     val isHolding: Boolean
         get() = holdJob?.isActive == true
 
+    private var flinging = false
+
+    val isHoldingIdle: Boolean
+        get() = isHolding && !flinging
+
     /** @return true when the fling was taken over (the caller then consumes it). */
     fun flingAndHold(velocity: Float): Boolean {
         val behavior = flingBehavior ?: return false
@@ -55,7 +60,12 @@ class LyricsScrollGuard(
             scope.launch {
                 try {
                     listState.scroll(MutatePriority.UserInput) {
-                        with(behavior) { performFling(velocity) }
+                        flinging = true
+                        try {
+                            with(behavior) { performFling(velocity) }
+                        } finally {
+                            flinging = false
+                        }
                         awaitHoldEnd()
                     }
                 } catch (_: CancellationException) {
