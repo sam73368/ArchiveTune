@@ -127,6 +127,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -402,6 +404,9 @@ import moe.rukamori.archivetune.models.MediaMetadata
 import moe.rukamori.archivetune.models.PersistPlayerState
 import moe.rukamori.archivetune.spotify.SpotifyLibraryRepository
 import moe.rukamori.archivetune.models.PersistQueue
+import moe.rukamori.archivetune.models.ResumeQueueEntry
+import moe.rukamori.archivetune.models.ResumeQueueHistory
+import moe.rukamori.archivetune.models.ResumeQueueHistoryPolicy
 import moe.rukamori.archivetune.models.toMediaMetadata
 import moe.rukamori.archivetune.playback.queues.EmptyQueue
 import moe.rukamori.archivetune.playback.queues.ListQueue
@@ -831,7 +836,7 @@ class MusicService :
 
     val currentMediaMetadata = MutableStateFlow<moe.rukamori.archivetune.models.MediaMetadata?>(null)
     val queueRestoreCompleted = MutableStateFlow(false)
-    val resumeQueue = MutableStateFlow<PersistQueue?>(null)
+    val resumeQueues = MutableStateFlow<List<ResumeQueueEntry>>(emptyList())
     val infiniteQueueLoading = MutableStateFlow(false)
     private val playerInitialized = MutableStateFlow(false)
     private val currentSong =
@@ -2399,8 +2404,10 @@ class MusicService :
         scope.launch(Dispatchers.IO) {
             runCatching {
                 if (dataStore.get(PersistentQueueKey, true)) {
-                    resumeQueue.value =
-                        readPersistentObject<PersistQueue>(PERSISTENT_RESUME_FILE)?.takeIf { it.items.isNotEmpty() }
+                    val loadedResumeQueues = loadResumeHistory()
+                    val mergedResumeQueues = resumeQueues.updateAndGet { ResumeQueueHistoryPolicy.merge(it, loadedResumeQueues) }
+                    resumeHistoryLoaded = true
+                    if (mergedResumeQueues != loadedResumeQueues) writeResumeHistory()
                     playerInitialized.first { it }
                     val persistedQueue = readPersistentObject<PersistQueue>(PERSISTENT_QUEUE_FILE)
                     val persistedPlayerState = readPersistentObject<PersistPlayerState>(PERSISTENT_PLAYER_STATE_FILE)
@@ -2430,6 +2437,7 @@ class MusicService :
                 rescuePersistedQueueForResume()
                 clearPersistedQueueFiles()
             }
+            resumeHistoryLoaded = true
             withContext(Dispatchers.Main) {
                 offerLastQueueIfLost()
                 queueRestoreCompleted.value = true
@@ -6344,19 +6352,61 @@ class MusicService :
             }
     }
 
-    private fun writeResumeFile(snapshot: PersistQueue) {
+    @Volatile
+    private var resumeHistoryLoaded = false
+
+    private fun writeResumeHistory() {
+        if (!resumeHistoryLoaded) return
         if (!dataStore.get(PersistentQueueKey, true)) return
-        writePersistentObject(PERSISTENT_RESUME_FILE, snapshot)
+        val entries = resumeQueues.value
+        if (entries.isEmpty()) {
+            deleteResumeFiles()
+            return
+        }
+        writePersistentObject(PERSISTENT_RESUME_HISTORY_FILE, ResumeQueueHistory(ArrayList(entries)))
     }
 
-    private fun deleteResumeFile() {
+    private fun deleteResumeFiles() {
         synchronized(persistentStateLock) {
             runCatching {
-                filesDir.resolve(PERSISTENT_RESUME_FILE).delete()
-                filesDir.resolve("$PERSISTENT_RESUME_FILE.tmp").delete()
+                listOf(PERSISTENT_RESUME_HISTORY_FILE, PERSISTENT_RESUME_FILE).forEach { fileName ->
+                    filesDir.resolve(fileName).delete()
+                    filesDir.resolve("$fileName.tmp").delete()
+                }
             }
         }
     }
+
+    private fun loadResumeHistory(): List<ResumeQueueEntry> {
+        readPersistentObject<ResumeQueueHistory>(PERSISTENT_RESUME_HISTORY_FILE)?.let { return it.entries }
+        val legacyFile = filesDir.resolve(PERSISTENT_RESUME_FILE)
+        val legacy = readPersistentObject<PersistQueue>(PERSISTENT_RESUME_FILE) ?: return emptyList()
+        val savedAt = legacyFile.lastModified().takeIf { it > 0L } ?: System.currentTimeMillis()
+        val entries =
+            listOf(ResumeQueueEntry(id = UUID.randomUUID().toString(), queue = legacy, savedAt = savedAt))
+                .filter { ResumeQueueHistoryPolicy.isResumable(it.queue) }
+        if (entries.isNotEmpty()) {
+            writePersistentObject(PERSISTENT_RESUME_HISTORY_FILE, ResumeQueueHistory(ArrayList(entries)))
+        }
+        synchronized(persistentStateLock) {
+            runCatching {
+                legacyFile.delete()
+                filesDir.resolve("$PERSISTENT_RESUME_FILE.tmp").delete()
+            }
+        }
+        return entries
+    }
+
+    private fun addResumeQueue(
+        queue: PersistQueue,
+        savedAt: Long = System.currentTimeMillis(),
+    ) {
+        val entry = ResumeQueueEntry(id = UUID.randomUUID().toString(), queue = queue, savedAt = savedAt)
+        resumeQueues.update { ResumeQueueHistoryPolicy.merge(listOf(entry), it) }
+    }
+
+    private fun PersistQueue.currentSongDurationMs(): Long? =
+        items.getOrNull(mediaItemIndex)?.duration?.takeIf { it > 0 }?.times(1000L)
 
     private fun stashCurrentQueueForResume(blocking: Boolean = false) {
         if (player.mediaItemCount < 2) return
@@ -6373,8 +6423,10 @@ class MusicService :
                 mediaItemIndex = player.currentMediaItemIndex.coerceIn(0, items.lastIndex),
                 position = player.currentPosition.coerceAtLeast(0L),
             )
-        resumeQueue.value = snapshot
-        submitResumeFileOp(blocking) { writeResumeFile(snapshot) }
+        val durationMs = player.duration.takeIf { it != C.TIME_UNSET && it > 0L } ?: snapshot.currentSongDurationMs()
+        if (ResumeQueueHistoryPolicy.isFinished(snapshot, durationMs, player.playbackState == Player.STATE_ENDED)) return
+        addResumeQueue(snapshot)
+        submitResumeFileOp(blocking) { writeResumeHistory() }
     }
 
     private var lastQueueMirror: PersistQueue? = null
@@ -6389,27 +6441,29 @@ class MusicService :
         val mirrorSongId = mirror.items[mirror.mediaItemIndex].id
         val liveIds = player.mediaItems.mapTo(HashSet()) { it.mediaId }
         if (mirrorSongId in liveIds) return
-        val stashed = resumeQueue.value
-        if (stashed != null && stashed.items.map { it.id } == mirror.items.map { it.id } && stashed.mediaItemIndex == mirror.mediaItemIndex) return
-        resumeQueue.value = mirror
-        submitResumeFileOp { writeResumeFile(mirror) }
+        if (resumeQueues.value.any { ResumeQueueHistoryPolicy.sameQueue(it.queue, mirror) }) return
+        if (ResumeQueueHistoryPolicy.isFinished(mirror, mirror.currentSongDurationMs(), ended = false)) return
+        val savedAt =
+            filesDir.resolve(PERSISTENT_LAST_QUEUE_FILE).lastModified().takeIf { it > 0L } ?: System.currentTimeMillis()
+        addResumeQueue(mirror, savedAt)
+        submitResumeFileOp { writeResumeHistory() }
     }
 
     private fun rescuePersistedQueueForResume() {
         runCatching {
             val saved = readPersistentObject<PersistQueue>(PERSISTENT_QUEUE_FILE) ?: return
-            if (saved.items.size < 2) return
-            writeResumeFile(saved)
-            resumeQueue.value = saved
+            if (!ResumeQueueHistoryPolicy.isResumable(saved)) return
+            addResumeQueue(saved)
+            writeResumeHistory()
         }
     }
 
-    fun discardResumeQueue() {
-        val discarded = resumeQueue.value
-        resumeQueue.value = null
-        submitResumeFileOp { deleteResumeFile() }
+    fun discardResumeQueue(id: String) {
+        val discarded = resumeQueues.value.firstOrNull { it.id == id }?.queue ?: return
+        resumeQueues.update { ResumeQueueHistoryPolicy.remove(it, id) }
+        submitResumeFileOp { writeResumeHistory() }
         val mirror = lastQueueMirror
-        if (discarded != null && mirror != null && mirror.items.map { it.id } == discarded.items.map { it.id }) {
+        if (mirror != null && ResumeQueueHistoryPolicy.sameQueue(mirror, discarded)) {
             lastQueueMirror = null
             submitResumeFileOp { deleteLastQueueFile() }
         }
@@ -6424,10 +6478,10 @@ class MusicService :
         }
     }
 
-    fun resumeStashedQueue() {
-        val saved = resumeQueue.value ?: return
-        resumeQueue.value = null
-        submitResumeFileOp(blocking = true) { deleteResumeFile() }
+    fun resumeStashedQueue(id: String) {
+        val saved = resumeQueues.value.firstOrNull { it.id == id }?.queue ?: return
+        resumeQueues.update { ResumeQueueHistoryPolicy.remove(it, id) }
+        submitResumeFileOp { writeResumeHistory() }
         playQueue(
             queue =
                 ListQueue(
@@ -14109,6 +14163,7 @@ class MusicService :
         const val PERSISTENT_AUTOMIX_FILE = "persistent_automix.data"
         const val PERSISTENT_PLAYER_STATE_FILE = "persistent_player_state.data"
         const val PERSISTENT_RESUME_FILE = "persistent_resume_queue.data"
+        const val PERSISTENT_RESUME_HISTORY_FILE = "persistent_resume_queues.data"
         const val PERSISTENT_LAST_QUEUE_FILE = "persistent_last_queue.data"
 
         private val PERSISTENT_POSITION_SAVE_INTERVAL = 30.seconds

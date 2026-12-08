@@ -7157,3 +7157,18 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-46
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Keep up to 5 unfinished queues to resume instead of one, newest first, shown behind an arrow on the home "Resume" card.
+
+Work Log:
+- New `models/ResumeQueueHistory.kt`: `ResumeQueueEntry` (id, saved queue, time saved), `ResumeQueueHistory` (file payload) and `ResumeQueueHistoryPolicy` (cap 5, newest first, same song list replaced by the newer save, finished and single-song queues skipped). Unit test `ResumeQueueHistoryPolicyTest`.
+- `MusicService`: `resumeQueue` became `resumeQueues`; stash, lost-queue mirror and restore rescue all add to the history; resume and dismiss take an entry id; history file `persistent_resume_queues.data` with a one-time migration of the old single file; writes held until the startup load is merged. R8 keep rules added for the two new classes.
+- `ResumeQueuesSection` (replaces `ResumeQueueCard`): the newest queue as before, plus a "See all n" / "Show less" arrow that shows every saved queue in a row with when it was saved, its place (song n/total) and a progress bar for the song.
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.

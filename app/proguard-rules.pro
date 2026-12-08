@@ -110,6 +110,8 @@
 # Keep queue-related classes to prevent serialization issues in release builds
 -keep class moe.rukamori.archivetune.models.PersistQueue { *; }
 -keep class moe.rukamori.archivetune.models.PersistPlayerState { *; }
+-keep class moe.rukamori.archivetune.models.ResumeQueueEntry { *; }
+-keep class moe.rukamori.archivetune.models.ResumeQueueHistory { *; }
 -keep class moe.rukamori.archivetune.models.QueueData { *; }
 -keep class moe.rukamori.archivetune.models.QueueType { *; }
 -keep class moe.rukamori.archivetune.playback.queues.** { *; }

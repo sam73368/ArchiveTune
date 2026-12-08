@@ -366,15 +366,19 @@ private fun HomeContent(
             ?.remoteQuickPicks
     val context = androidx.compose.ui.platform.LocalContext.current
     val isTvLayout = moe.rukamori.archivetune.ui.tv.LocalTvLayout.current
-    val resumeQueueFlow =
+    val resumeQueuesFlow =
         remember(playerConnection) {
-            playerConnection?.resumeQueue
-                ?: kotlinx.coroutines.flow.MutableStateFlow<moe.rukamori.archivetune.models.PersistQueue?>(null)
+            playerConnection?.resumeQueues
+                ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList<moe.rukamori.archivetune.models.ResumeQueueEntry>())
         }
-    val resumeQueue by resumeQueueFlow.collectAsStateWithLifecycle()
-    val visibleResumeQueue =
-        resumeQueue?.takeIf { saved ->
-            saved.items.isNotEmpty() && saved.items.getOrNull(saved.mediaItemIndex)?.id != mediaMetadata?.id
+    val resumeQueues by resumeQueuesFlow.collectAsStateWithLifecycle()
+    val playingSongId = mediaMetadata?.id
+    val visibleResumeQueues =
+        remember(resumeQueues, playingSongId) {
+            resumeQueues.filter { saved ->
+                saved.queue.items.isNotEmpty() &&
+                    saved.queue.items.getOrNull(saved.queue.mediaItemIndex)?.id != playingSongId
+            }
         }
     Box(modifier = modifier.fillMaxSize()) {
         val pullState = rememberPullToRefreshState()
@@ -483,15 +487,15 @@ private fun HomeContent(
                         }
                     }
 
-                    visibleResumeQueue?.let { saved ->
+                    if (visibleResumeQueues.isNotEmpty()) {
                         item(
                             key = "home_resume_queue",
                             contentType = "resume_queue",
                         ) {
-                            ResumeQueueCard(
-                                queue = saved,
-                                onResume = { playerConnection?.resumeStashedQueue() },
-                                onDismiss = { playerConnection?.discardResumeQueue() },
+                            ResumeQueuesSection(
+                                entries = visibleResumeQueues,
+                                onResume = { id -> playerConnection?.resumeStashedQueue(id) },
+                                onDismiss = { id -> playerConnection?.discardResumeQueue(id) },
                                 modifier = Modifier.animateItem(),
                             )
                         }

@@ -457,7 +457,7 @@ class PlayerConnection(
         service.playQueue(queue)
     }
 
-    val resumeQueue = service.resumeQueue
+    val resumeQueues = service.resumeQueues
 
     fun playSongKeepingQueue(
         item: MediaItem,
@@ -482,12 +482,12 @@ class PlayerConnection(
         service.playQueue(ListQueue(title = title, items = items, keepMusicVideos = keepMusicVideos))
     }
 
-    fun resumeStashedQueue() {
-        service.resumeStashedQueue()
+    fun resumeStashedQueue(id: String) {
+        service.resumeStashedQueue(id)
     }
 
-    fun discardResumeQueue() {
-        service.discardResumeQueue()
+    fun discardResumeQueue(id: String) {
+        service.discardResumeQueue(id)
     }
 
     fun clearQueueKeepingCurrent() {
