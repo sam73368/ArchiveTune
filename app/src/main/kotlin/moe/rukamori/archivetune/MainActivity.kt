@@ -681,7 +681,14 @@ class MainActivity : ComponentActivity() {
             ambientDismissKeyCode = null
             return true
         }
-        return super.dispatchKeyEvent(event)
+        if (!moe.rukamori.archivetune.utils.TvPerformance.isTelevision || event.action != android.view.KeyEvent.ACTION_DOWN) {
+            return super.dispatchKeyEvent(event)
+        }
+        val startNanos = System.nanoTime()
+        val handled = super.dispatchKeyEvent(event)
+        val micros = (System.nanoTime() - startNanos) / 1_000L
+        android.util.Log.d("TvPerf", "key=${event.keyCode} us=$micros")
+        return handled
     }
 
     override fun onStop() {
