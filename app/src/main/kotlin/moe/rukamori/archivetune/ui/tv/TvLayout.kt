@@ -7,7 +7,7 @@
 
 package moe.rukamori.archivetune.ui.tv
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -18,9 +18,13 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +38,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.constrainWidth
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -81,12 +88,33 @@ fun Modifier.tvFocusScale(
     state: TvFocusState,
     focusedScale: Float = TvTokens.FocusScale,
 ): Modifier {
-    val scale by animateFloatAsState(if (state.focused) focusedScale else 1f, tween(150), label = "tvFocusScale")
+    val scale =
+        remember(state) {
+            Animatable(if (Snapshot.withoutReadObservation { state.focused }) focusedScale else 1f)
+        }
+    LaunchedEffect(state, focusedScale) {
+        snapshotFlow { state.focused }.collectLatest { focused ->
+            scale.animateTo(if (focused) focusedScale else 1f, tween(150))
+        }
+    }
     return graphicsLayer {
-        scaleX = scale
-        scaleY = scale
+        scaleX = scale.value
+        scaleY = scale.value
     }
 }
+
+fun Modifier.tvLerpWidth(
+    from: Dp,
+    to: Dp,
+    fraction: () -> Float,
+): Modifier =
+    layout { measurable, constraints ->
+        val start = from.toPx()
+        val target = (start + (to.toPx() - start) * fraction()).roundToInt().coerceAtLeast(0)
+        val width = constraints.constrainWidth(target)
+        val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+        layout(width, placeable.height) { placeable.place(0, 0) }
+    }
 
 fun Modifier.tvFocusRing(
     state: TvFocusState,

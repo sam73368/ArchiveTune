@@ -7190,3 +7190,21 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-48
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: The TV app on a Fire TV Stick 4K plays audio fine but navigating the interface is choppy with long delays. Find the causes and make D-pad navigation as smooth as possible.
+
+Work Log:
+- Found the main per-key cost: `TvFocusFallback` took full semantics snapshots (every node, `boundsInRoot` for every node, twice for focusable ones) two to four times per D-pad press, plus once more on the key down and key up of Up/Down from the root preview handler, all on the main thread. Added a focused-node `probe` for the normal path; full snapshots now run only when a fallback needs candidates, and they compute bounds once per node and skip non-focusable leaves. The preview handler checks for a text field on key down only.
+- `tvFocusScale` animates with an `Animatable` driven by `snapshotFlow`, so focusing a card no longer recomposes it.
+- Rail: expansion width through `tvLerpWidth` (layout phase), background, scale and label alpha in draw/graphics layers; the now-playing card only recomposes when it switches between narrow and wide, and its time labels live in their own small composable (the whole card used to recompose every 500 ms).
+- NavHost on TV: short plain fade instead of fade + scale with a delay.
+- Home backdrop: 480 px image, 320 ms settle, crossfade starts once the new image has loaded, alpha applied with `ModulateAlpha` instead of the nested alpha layers of `Crossfade`.
+- `TvPerf` key dispatch timing log; emulator harness `scripts/tv_perf.py` + `tv-perf.yml` (gfxinfo frame percentiles and key times per scenario: home, library, settings, tab switches, opening a page).
+- Nothing compiled locally; not run on a device.
+
+Stage Summary:
+- Pending CI.

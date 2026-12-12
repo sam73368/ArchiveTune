@@ -40,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.Text
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Alignment
@@ -48,7 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import moe.rukamori.archivetune.ui.tv.tvLerpWidth
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -79,7 +79,7 @@ fun TvNavigationRail(
     contentFocusRequester: FocusRequester? = null,
     settingsSelected: Boolean = false,
     onSettingsClick: (() -> Unit)? = null,
-    nowPlaying: (@Composable (FocusRequester?, Float) -> Unit)? = null,
+    nowPlaying: (@Composable (FocusRequester?, () -> Float) -> Unit)? = null,
     onItemClick: (Screens) -> Unit,
 ) {
     LaunchedEffect(firstItemFocusRequester) {
@@ -94,12 +94,13 @@ fun TvNavigationRail(
         }
 
     var railFocused by remember { mutableStateOf(false) }
-    val expand by animateFloatAsState(
-        targetValue = if (railFocused) 1f else 0f,
-        animationSpec = tween(180),
-        label = "tvRailExpand",
-    )
-    val panelWidth = TvTokens.RailWidth + (TvTokens.RailExpandedWidth - TvTokens.RailWidth) * expand
+    val expandState =
+        animateFloatAsState(
+            targetValue = if (railFocused) 1f else 0f,
+            animationSpec = tween(180),
+            label = "tvRailExpand",
+        )
+    val expand: () -> Float = remember(expandState) { { expandState.value } }
 
     Box(
         modifier =
@@ -114,10 +115,11 @@ fun TvNavigationRail(
                 Modifier
                     .fillMaxHeight()
                     .wrapContentWidth(Alignment.Start, unbounded = true)
-                    .width(panelWidth)
+                    .tvLerpWidth(TvTokens.RailWidth, TvTokens.RailExpandedWidth, expand)
                     .drawBehind {
+                        val expanded = expand()
                         val solidEnd = TvTokens.RailWidth.toPx().coerceAtMost(size.width)
-                        val fadeStart = (size.width - 72.dp.toPx() * expand).coerceAtLeast(solidEnd)
+                        val fadeStart = (size.width - 72.dp.toPx() * expanded).coerceAtLeast(solidEnd)
                         drawRect(
                             brush =
                                 Brush.horizontalGradient(
@@ -125,13 +127,13 @@ fun TvNavigationRail(
                                         arrayOf(
                                             0f to TvTokens.RailBackground,
                                             (fadeStart / size.width) to TvTokens.RailBackground,
-                                            1f to TvTokens.RailBackground.copy(alpha = if (expand > 0f) 0.12f else 1f),
+                                            1f to TvTokens.RailBackground.copy(alpha = if (expanded > 0f) 0.12f else 1f),
                                         ),
                                     startX = 0f,
                                     endX = size.width,
                                 ),
                         )
-                        if (expand <= 0f) {
+                        if (expanded <= 0f) {
                             drawLine(
                                 color = Color.White.copy(alpha = 0.06f),
                                 start = Offset(size.width, 0f),
@@ -210,31 +212,33 @@ private fun TvNavigationRailItem(
     iconRes: Int,
     label: String,
     selected: Boolean,
-    expand: Float,
+    expand: () -> Float,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val accent = MaterialTheme.colorScheme.primary
     val interactionSource = remember { MutableInteractionSource() }
     val focused = interactionSource.collectIsFocusedAsState().value
-    val scale by animateFloatAsState(
-        targetValue = if (focused) 1.1f else 1f,
-        animationSpec =
-            spring(
-                dampingRatio = Spring.DampingRatioLowBouncy,
-                stiffness = Spring.StiffnessMediumLow,
-            ),
-        label = "tvRailScale",
-    )
-    val containerColor by animateColorAsState(
-        targetValue =
-            when {
-                focused -> TvTokens.OnSurface
-                selected -> accent.copy(alpha = 0.16f)
-                else -> Color.Transparent
-            },
-        label = "tvRailBg",
-    )
+    val scale =
+        animateFloatAsState(
+            targetValue = if (focused) 1.1f else 1f,
+            animationSpec =
+                spring(
+                    dampingRatio = Spring.DampingRatioLowBouncy,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            label = "tvRailScale",
+        )
+    val containerColor =
+        animateColorAsState(
+            targetValue =
+                when {
+                    focused -> TvTokens.OnSurface
+                    selected -> accent.copy(alpha = 0.16f)
+                    else -> Color.Transparent
+                },
+            label = "tvRailBg",
+        )
     val contentColor by animateColorAsState(
         targetValue =
             when {
@@ -245,18 +249,19 @@ private fun TvNavigationRailItem(
         label = "tvRailFg",
     )
 
-    val itemWidth = 36.dp + (TvTokens.RailExpandedWidth - 30.dp - 16.dp - 36.dp) * expand
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .wrapContentWidth(Alignment.Start, unbounded = true)
                 .padding(start = 30.dp)
-                .scale(scale)
-                .width(itemWidth)
+                .graphicsLayer {
+                    scaleX = scale.value
+                    scaleY = scale.value
+                }.tvLerpWidth(36.dp, TvTokens.RailExpandedWidth - 30.dp - 16.dp, expand)
                 .height(36.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(containerColor)
+                .drawBehind { drawRect(containerColor.value) }
                 .onKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
                     when (event.key) {
@@ -295,7 +300,11 @@ private fun TvNavigationRailItem(
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Clip,
-            modifier = Modifier.padding(start = 4.dp, end = 12.dp).alpha(expand),
+            modifier =
+                Modifier.padding(start = 4.dp, end = 12.dp).graphicsLayer {
+                    alpha = expand()
+                    clip = true
+                },
         )
     }
 }

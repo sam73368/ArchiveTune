@@ -7,7 +7,7 @@
 
 package moe.rukamori.archivetune.ui.tv
 
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -51,17 +53,43 @@ fun Modifier.tvPreviewOnFocus(artworkUrl: String?): Modifier {
     return onFocusChanged { if (it.hasFocus && artworkUrl != null) preview.artworkUrl = artworkUrl }
 }
 
+private const val TvBackdropSettleMs = 320L
+
+private const val TvBackdropFadeMs = 320
+
+private const val TvBackdropAlpha = 0.42f
+
+private const val TvBackdropImagePx = 480
+
 @OptIn(kotlinx.coroutines.FlowPreview::class)
 @Composable
 fun BoxScope.TvHomeBackdrop(
     preview: TvFocusedPreview,
     fallbackArtworkUrl: String?,
 ) {
-    var shown by androidx.compose.runtime.remember { mutableStateOf(preview.artworkUrl ?: fallbackArtworkUrl) }
+    var shown by remember { mutableStateOf(preview.artworkUrl ?: fallbackArtworkUrl) }
+    var incoming by remember { mutableStateOf<String?>(null) }
+    var incomingReady by remember { mutableStateOf(false) }
+    val fade = remember { Animatable(0f) }
     LaunchedEffect(preview, fallbackArtworkUrl) {
         snapshotFlow { preview.artworkUrl ?: fallbackArtworkUrl }
-            .debounce(220)
-            .collect { shown = it }
+            .debounce(TvBackdropSettleMs)
+            .collect { url ->
+                if (url == incoming) return@collect
+                if (incoming != null && fade.value >= 0.5f) shown = incoming
+                incoming = url.takeIf { it != shown }
+                incomingReady = false
+                fade.snapTo(0f)
+            }
+    }
+    LaunchedEffect(incoming, incomingReady) {
+        val next = incoming ?: return@LaunchedEffect
+        if (!incomingReady) return@LaunchedEffect
+        fade.animateTo(1f, tween(TvBackdropFadeMs))
+        shown = next
+        incoming = null
+        incomingReady = false
+        fade.snapTo(0f)
     }
     Box(
         modifier =
@@ -82,13 +110,30 @@ fun BoxScope.TvHomeBackdrop(
                     )
                 },
     ) {
-        Crossfade(targetState = shown, animationSpec = tween(600), label = "tvHomeBackdrop") { url ->
-            if (url != null) {
+        for (url in listOfNotNull(shown, incoming).distinct()) {
+            key(url) {
                 AsyncImage(
-                    model = url.resize(720, 720, ytimgResizePolicy = YtimgResizePolicy.PreserveOriginal),
+                    model = url.resize(TvBackdropImagePx, TvBackdropImagePx, ytimgResizePolicy = YtimgResizePolicy.PreserveOriginal),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.42f },
+                    onSuccess = { if (url == incoming) incomingReady = true },
+                    onError = {
+                        if (url == incoming) {
+                            incoming = null
+                            incomingReady = false
+                        }
+                    },
+                    modifier =
+                        Modifier.fillMaxSize().graphicsLayer {
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
+                            val pending = incoming
+                            alpha =
+                                when {
+                                    pending == null -> TvBackdropAlpha
+                                    url == pending -> TvBackdropAlpha * fade.value
+                                    else -> TvBackdropAlpha * (1f - fade.value)
+                                }
+                        },
                 )
             }
         }

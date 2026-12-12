@@ -195,7 +195,7 @@ object TvFocusFallback {
     }
 
     fun focusedIsTextField(view: View): Boolean =
-        runCatching { snapshot(view) }
+        runCatching { probe(view) }
             .getOrNull()
             ?.focused
             ?.node
@@ -203,7 +203,7 @@ object TvFocusFallback {
             ?.getOrNull(SemanticsActions.SetText) != null
 
     fun focusedTextField(view: View): TvTextFieldTarget? {
-        val node = runCatching { snapshot(view) }.getOrNull()?.focused?.node ?: return null
+        val node = runCatching { probe(view) }.getOrNull()?.focused?.node ?: return null
         val config = node.config
         val setText = config.getOrNull(SemanticsActions.SetText)?.action ?: return null
         return TvTextFieldTarget(
@@ -246,11 +246,11 @@ object TvFocusFallback {
                 }
             }
             val verticalMove = direction == FocusDirection.Up || direction == FocusDirection.Down
-            val preMove = if (verticalMove) runCatching { snapshot(view) }.getOrNull() else null
+            val preMove = if (verticalMove) runCatching { probe(view) }.getOrNull() else null
             if (focusManager.moveFocus(direction)) {
                 if (preMove != null) {
                     val start = preMove.focused
-                    val post = runCatching { snapshot(view) }.getOrNull()
+                    val post = runCatching { probe(view) }.getOrNull()
                     val landed = post?.focused
                     if (start != null && landed != null && post != null &&
                         !start.excluded && !landed.excluded &&
@@ -265,7 +265,7 @@ object TvFocusFallback {
                     }
                 }
                 if (direction == FocusDirection.Right && railFocusCount > 0) {
-                    val after = runCatching { snapshot(view) }.getOrNull()
+                    val after = runCatching { probe(view) }.getOrNull()
                     if (after != null && after.focused == null && focusContentEntry(view)) return true
                 }
                 return true
@@ -286,18 +286,19 @@ object TvFocusFallback {
             val alternative = bestCandidate(from, stuck.scopeCandidates, direction) ?: return false
             return requestFocus(alternative)
         }
-        val before = runCatching { snapshot(view) }.getOrNull()
+        val before = runCatching { probe(view) }.getOrNull()
         if (before != null && before.focusedInScope && direction == FocusDirection.Down) {
             val origin = before.focused
             if (origin != null && before.rootHeight > 0f && origin.rect.bottom <= before.rootHeight * TopBandFraction) {
-                val below = bestCandidate(origin, before.scopeCandidates, direction)
+                val candidates = runCatching { snapshot(view) }.getOrNull()?.scopeCandidates.orEmpty()
+                val below = bestCandidate(origin, candidates, direction)
                 if (below != null && requestFocus(below)) return true
             }
         }
         val moved = focusManager.moveFocus(direction)
         if (before == null || !before.focusedInScope) return moved
         val start = before.focused ?: return moved
-        val after = if (moved) runCatching { snapshot(view) }.getOrNull() else null
+        val after = if (moved) runCatching { probe(view) }.getOrNull() else null
         val landed = after?.focused
         val landedScoped = landed != null && after?.focusedInScope == true
         val landedRailed = landed != null && after?.focusedInRail == true
@@ -312,7 +313,7 @@ object TvFocusFallback {
         }
         if (moved && landedInContent && !sameSpot) return true
         if (moved && landed != null && !landedScoped && !landedRailed) return true
-        val pool = after?.scopeCandidates ?: before.scopeCandidates
+        val pool = runCatching { snapshot(view) }.getOrNull()?.scopeCandidates.orEmpty()
         val alternative = bestCandidate(start, pool, direction)
         if (alternative != null && requestFocus(alternative)) return true
         if (moved && !landedInContent && railFocusCount > 0) {
@@ -328,25 +329,27 @@ object TvFocusFallback {
         focusManager: FocusManager,
     ): Boolean? {
         if (playerPaneCount <= 0) return null
-        val before = runCatching { snapshot(view) }.getOrNull() ?: return null
+        val before =
+            runCatching { if (direction == FocusDirection.Left) snapshot(view) else probe(view) }.getOrNull() ?: return null
         val origin = before.focused
         Log.d("TvFocus", "pane $direction origin=${origin?.rect} rail=${before.focusedInRail} player=${before.focusedInPlayer} scope=${before.focusedInScope}")
         if (origin == null) return null
         if (before.focusedInRail) {
-            if (direction != FocusDirection.Right || before.playerCandidates.isEmpty()) return null
-            val railNeighbour = bestCandidate(origin, before.railCandidates, direction)
+            if (direction != FocusDirection.Right) return null
+            val full = runCatching { snapshot(view) }.getOrNull() ?: return null
+            if (full.playerCandidates.isEmpty()) return null
+            val railNeighbour = bestCandidate(origin, full.railCandidates, direction)
             if (railNeighbour != null) return if (requestFocus(railNeighbour)) true else null
-            val target = nearestInRow(origin, before.playerCandidates, direction)
-            Log.d("TvFocus", "rail->player from ${origin.rect} candidates=${before.playerCandidates.size} target=${target?.rect}")
+            val target = nearestInRow(origin, full.playerCandidates, direction)
+            Log.d("TvFocus", "rail->player from ${origin.rect} candidates=${full.playerCandidates.size} target=${target?.rect}")
             if (target == null) return null
             val ok = requestFocus(target)
-            val landedAt = runCatching { snapshot(view) }.getOrNull()?.focused?.rect
-            Log.d("TvFocus", "rail->player requestFocus=$ok landed=$landedAt")
+            Log.d("TvFocus", "rail->player requestFocus=$ok")
             return if (ok) true else null
         }
         if (!before.focusedInPlayer) return null
         val moved = focusManager.moveFocus(direction)
-        val after = if (moved) runCatching { snapshot(view) }.getOrNull() else null
+        val after = if (moved) runCatching { probe(view) }.getOrNull() else null
         if (moved && after?.focusedInPlayer == true) {
             val landed = after?.focused
             val vertical = direction == FocusDirection.Up || direction == FocusDirection.Down
@@ -364,7 +367,7 @@ object TvFocusFallback {
             if (moved && after?.focusedInRail == true) return true
         }
         if (!moved) return false
-        val pool = after?.playerCandidates ?: before.playerCandidates
+        val pool = runCatching { snapshot(view) }.getOrNull()?.playerCandidates ?: before.playerCandidates
         val alternative = bestCandidate(origin, pool, direction)
         if (alternative == null || !requestFocus(alternative)) requestFocus(origin)
         return true
@@ -429,10 +432,13 @@ object TvFocusFallback {
                 ?.invoke() == true
         }.getOrDefault(false)
 
+    private fun probe(view: View): FocusSnapshot? = snapshot(view, focusedOnly = true)
+
     private fun snapshot(
         view: View,
         includeAllContent: Boolean = false,
         includeOffscreen: Boolean = false,
+        focusedOnly: Boolean = false,
     ): FocusSnapshot? {
         val owner = (view as? ViewRootForTest)?.semanticsOwner ?: return null
         val rootNode = owner.unmergedRootSemanticsNode
@@ -441,6 +447,7 @@ object TvFocusFallback {
         var focusedInScope = false
         var focusedInRail = false
         var focusedInPlayer = false
+        var focusSeen = false
         val candidates = ArrayList<FocusCandidate>()
         val playerCandidates = ArrayList<FocusCandidate>()
         val railCandidates = ArrayList<FocusCandidate>()
@@ -452,16 +459,35 @@ object TvFocusFallback {
             inPlayer: Boolean,
             inExcluded: Boolean,
         ) {
-            if (node.config.getOrNull(TvFocusBlockedKey) == true) return
-            val scoped = inScope || node.config.getOrNull(TvFocusScopeKey) == true
-            val railed = inRail || node.config.getOrNull(TvFocusRailKey) == true
-            val played = inPlayer || node.config.getOrNull(TvPlayerPaneKey) == true
-            val excluded = inExcluded || node.config.getOrNull(TvFocusExcludedKey) == true
+            if (focusSeen) return
             val config = node.config
-            if (config.getOrNull(SemanticsActions.RequestFocus) != null &&
-                config.getOrNull(SemanticsProperties.Disabled) == null
-            ) {
+            if (config.getOrNull(TvFocusBlockedKey) == true) return
+            val scoped = inScope || config.getOrNull(TvFocusScopeKey) == true
+            val railed = inRail || config.getOrNull(TvFocusRailKey) == true
+            val played = inPlayer || config.getOrNull(TvPlayerPaneKey) == true
+            val excluded = inExcluded || config.getOrNull(TvFocusExcludedKey) == true
+            val focusable =
+                config.getOrNull(SemanticsActions.RequestFocus) != null &&
+                    config.getOrNull(SemanticsProperties.Disabled) == null
+            if (focusedOnly) {
+                if (focusable && config.getOrNull(SemanticsProperties.Focused) == true) {
+                    focusSeen = true
+                    val rect = node.boundsInRoot
+                    if (rect.width > 1f && rect.height > 1f && (includeOffscreen || rect.overlaps(rootBounds))) {
+                        focused = FocusCandidate(node, rect, excluded)
+                        focusedInScope = scoped
+                        focusedInRail = railed
+                        focusedInPlayer = played
+                    }
+                    return
+                }
+                node.children.forEach { walk(it, scoped, railed, played, excluded) }
+                return
+            }
+            var bounds: Rect? = null
+            if (focusable) {
                 val rect = node.boundsInRoot
+                bounds = rect
                 if (rect.width > 1f && rect.height > 1f) {
                     val candidate = FocusCandidate(node, rect, excluded)
                     if (config.getOrNull(SemanticsProperties.Focused) == true) {
@@ -476,9 +502,10 @@ object TvFocusFallback {
                     }
                 }
             }
-            val nodeBounds = node.boundsInRoot
-            if (!includeOffscreen && node !== rootNode && !nodeBounds.overlaps(rootBounds)) return
-            node.children.forEach { walk(it, scoped, railed, played, excluded) }
+            val children = node.children
+            if (children.isEmpty()) return
+            if (!includeOffscreen && node !== rootNode && !(bounds ?: node.boundsInRoot).overlaps(rootBounds)) return
+            children.forEach { walk(it, scoped, railed, played, excluded) }
         }
         walk(rootNode, false, false, false, false)
         return FocusSnapshot(focused, focusedInScope, focusedInRail, candidates, focusedInPlayer, playerCandidates, railCandidates, rootBounds.height)

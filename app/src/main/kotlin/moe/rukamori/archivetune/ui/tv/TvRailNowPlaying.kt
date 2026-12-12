@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -72,7 +73,7 @@ fun TvRailNowPlaying(
     onOpenPlayer: () -> Unit,
     modifier: Modifier = Modifier,
     rightTarget: FocusRequester? = null,
-    expand: Float = 0f,
+    expand: () -> Float = { 0f },
 ) {
     val rightModifier =
         if (rightTarget != null) {
@@ -85,8 +86,7 @@ fun TvRailNowPlaying(
     val isPlaying by playerConnection.isPlaying.collectAsState()
     val shuffleEnabled by playerConnection.shuffleModeEnabled.collectAsState()
     val current = metadata ?: return
-    val wide = expand > 0.5f
-    val panelWidth = 88.dp + (TvTokens.RailExpandedWidth - 16.dp - 88.dp) * expand
+    val wide by remember(expand) { derivedStateOf { expand() > 0.5f } }
     val accent = MaterialTheme.colorScheme.primary
     var progress by remember { mutableFloatStateOf(0f) }
     var positionMs by remember { mutableLongStateOf(0L) }
@@ -108,7 +108,7 @@ fun TvRailNowPlaying(
         Column(
             modifier =
                 Modifier
-                    .width(panelWidth)
+                    .tvLerpWidth(88.dp, TvTokens.RailExpandedWidth - 16.dp, expand)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White.copy(alpha = 0.06f))
                     .padding(vertical = 8.dp, horizontal = 4.dp),
@@ -199,15 +199,7 @@ fun TvRailNowPlaying(
                             .drawBehind { drawRect(accent, size = size.copy(width = size.width * progress)) },
                 )
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(makeTimeString(positionMs), style = TvTokens.Caption, color = TvTokens.OnSurfaceMuted, maxLines = 1)
-                Text(
-                    if (durationMs > 0L) makeTimeString(durationMs) else "",
-                    style = TvTokens.Caption,
-                    color = TvTokens.OnSurfaceMuted,
-                    maxLines = 1,
-                )
-            }
+            TvRailTimes(positionMs = { positionMs }, durationMs = { durationMs })
             val buttonSize = if (wide) 32.dp else 24.dp
             val iconSize = if (wide) 18.dp else 14.dp
             Row(
@@ -402,6 +394,23 @@ private fun TvRailUpNextPopup(onDismiss: () -> Unit) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun TvRailTimes(
+    positionMs: () -> Long,
+    durationMs: () -> Long,
+) {
+    val duration = durationMs()
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(makeTimeString(positionMs()), style = TvTokens.Caption, color = TvTokens.OnSurfaceMuted, maxLines = 1)
+        Text(
+            if (duration > 0L) makeTimeString(duration) else "",
+            style = TvTokens.Caption,
+            color = TvTokens.OnSurfaceMuted,
+            maxLines = 1,
+        )
     }
 }
 

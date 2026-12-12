@@ -2746,6 +2746,7 @@ class MainActivity : ComponentActivity() {
                                                       return@onPreviewKeyEvent true
                                                   }
                                                   if (
+                                                      keyDown &&
                                                       (event.key == Key.DirectionUp || event.key == Key.DirectionDown) &&
                                                       moe.rukamori.archivetune.ui.tv.TvFocusFallback.focusInScope &&
                                                       moe.rukamori.archivetune.ui.tv.TvFocusFallback.focusedIsTextField(tvRootView)
@@ -3965,6 +3966,8 @@ class MainActivity : ComponentActivity() {
                                     enterTransition = {
                                         if (disableAnimations) {
                                             fadeIn(tween(0))
+                                        } else if (isTvDevice) {
+                                            fadeIn(tween(160, easing = LinearOutSlowInEasing))
                                         } else if (
                                             backAnimationStylePref == BackAnimationStyle.PREDICTIVE &&
                                             targetState.destination.route !in topLevelScreens
@@ -3984,6 +3987,8 @@ class MainActivity : ComponentActivity() {
                                     exitTransition = {
                                         if (disableAnimations) {
                                             fadeOut(tween(0))
+                                        } else if (isTvDevice) {
+                                            fadeOut(tween(90, easing = LinearOutSlowInEasing))
                                         } else if (
                                             backAnimationStylePref == BackAnimationStyle.PREDICTIVE &&
                                             targetState.destination.route !in topLevelScreens
@@ -3999,6 +4004,8 @@ class MainActivity : ComponentActivity() {
                                     popEnterTransition = {
                                         if (disableAnimations) {
                                             fadeIn(tween(0))
+                                        } else if (isTvDevice) {
+                                            fadeIn(tween(160, easing = LinearOutSlowInEasing))
                                         } else if (backAnimationStylePref == BackAnimationStyle.PREDICTIVE) {
                                             slideInHorizontally(
                                                 animationSpec = tween(360, easing = FastOutSlowInEasing),
@@ -4015,6 +4022,8 @@ class MainActivity : ComponentActivity() {
                                     popExitTransition = {
                                         if (disableAnimations) {
                                             fadeOut(tween(0))
+                                        } else if (isTvDevice) {
+                                            fadeOut(tween(90, easing = LinearOutSlowInEasing))
                                         } else if (
                                             backAnimationStylePref == BackAnimationStyle.PREDICTIVE &&
                                             initialState.destination.route !in topLevelScreens
