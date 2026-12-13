@@ -562,6 +562,8 @@ fun AlbumListItem(
     modifier = modifier,
 )
 
+private fun Modifier.gridTitleMarquee(): Modifier = if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) this else basicMarquee()
+
 @Composable
 fun AlbumGridItem(
     album: Album,
@@ -606,7 +608,7 @@ fun AlbumGridItem(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.basicMarquee().fillMaxWidth(),
+            modifier = Modifier.gridTitleMarquee().fillMaxWidth(),
         )
     },
     subtitle = {
@@ -986,7 +988,7 @@ fun YouTubeGridItem(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = if (item is ArtistItem) TextAlign.Center else TextAlign.Start,
-                modifier = Modifier.basicMarquee().fillMaxWidth(),
+                modifier = Modifier.gridTitleMarquee().fillMaxWidth(),
             )
         },
         subtitle = {

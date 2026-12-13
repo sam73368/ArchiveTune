@@ -492,41 +492,46 @@ fun OnlineSearchResult(
             ?.items
             ?.firstOrNull()
             ?.takeIf { it.canBeTopResultCard() }
+    val topResultId = topResultItem?.id
     val rowArtists =
-        if (searchFilter == null) {
-            (
-                (if (isAllModeLoaded) plexRowArtists.notIn(youTubeRowArtists) else emptyList()) +
-                    youTubeRowArtists
-            ).distinctBy { it.id }
-                .filterNot { it.id == topResultItem?.id }
-                .rankedForQuery(viewModel.query)
-        } else {
-            emptyList()
+        remember(searchFilter, isAllModeLoaded, plexRowArtists, youTubeRowArtists, topResultId, viewModel.query) {
+            if (searchFilter == null) {
+                (
+                    (if (isAllModeLoaded) plexRowArtists.notIn(youTubeRowArtists) else emptyList()) +
+                        youTubeRowArtists
+                ).distinctBy { it.id }
+                    .filterNot { it.id == topResultId }
+                    .rankedForQuery(viewModel.query)
+            } else {
+                emptyList()
+            }
         }
     val listedSections =
-        if (searchFilter == null) {
-            val rowArtistIds = rowArtists.mapTo(HashSet()) { it.id }
-            val seenIds = HashSet<String>()
-            allModeSections.mapNotNull { section ->
-                val ordered =
-                    if (section.isTopResults) {
-                        section.summary.items
+        remember(searchFilter, allModeSections, rowArtists, topResultId, searchSort) {
+            if (searchFilter == null) {
+                val rowArtistIds = rowArtists.mapTo(HashSet()) { it.id }
+                val seenIds = HashSet<String>()
+                allModeSections.mapNotNull { section ->
+                    val ordered =
+                        if (section.isTopResults) {
+                            section.summary.items
+                        } else {
+                            viewModel.sortedItems(section.summary.items, searchSort)
+                        }
+                    val items =
+                        ordered.filterIndexed { itemIndex, item ->
+                            val isHero = section.isTopResults && itemIndex == 0 && item.id == topResultId
+                            (isHero || item.id !in rowArtistIds) && seenIds.add(item.id)
+                        }
+                    if (items.isEmpty()) {
+                        null
                     } else {
-                        viewModel.sortedItems(section.summary.items, searchSort)
+                        section.copy(summary = section.summary.copy(items = items))
                     }
-                val items =
-                    ordered.filterIndexed { itemIndex, item ->
-                        val isHero = section.isTopResults && itemIndex == 0 && item.id == topResultItem?.id
-                        (isHero || item.id !in rowArtistIds) && seenIds.add(item.id)
-                    }
-                if (items.isEmpty()) {
-                    null
-                } else {
-                    section.copy(summary = section.summary.copy(items = items))
                 }
+            } else {
+                emptyList()
             }
-        } else {
-            emptyList()
         }
 
     val barState = rememberSearchResultsBarState()

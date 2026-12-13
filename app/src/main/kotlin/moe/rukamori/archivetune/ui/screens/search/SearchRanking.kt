@@ -17,9 +17,12 @@ internal object SearchRanking {
     fun artistMatchTier(
         artistName: String,
         query: String,
+    ): Int = normalizedMatchTier(AlbumKindCatalog.normalizeArtist(artistName).trim(), AlbumKindCatalog.normalizeArtist(query).trim())
+
+    private fun normalizedMatchTier(
+        name: String,
+        wanted: String,
     ): Int {
-        val name = AlbumKindCatalog.normalizeArtist(artistName).trim()
-        val wanted = AlbumKindCatalog.normalizeArtist(query).trim()
         if (wanted.isEmpty() || name.isEmpty()) return 4
         return when {
             name == wanted -> 0
@@ -36,10 +39,11 @@ internal object SearchRanking {
         nameOf: (T) -> String,
     ): List<T> {
         if (items.size < 2 || query.isBlank()) return items
+        val wanted = AlbumKindCatalog.normalizeArtist(query).trim()
         return items
-            .withIndex()
-            .sortedWith(compareBy<IndexedValue<T>>({ artistMatchTier(nameOf(it.value), query) }, { it.index }))
-            .map { it.value }
+            .mapIndexed { index, item -> Triple(normalizedMatchTier(AlbumKindCatalog.normalizeArtist(nameOf(item)).trim(), wanted), index, item) }
+            .sortedWith(compareBy<Triple<Int, Int, T>>({ it.first }, { it.second }))
+            .map { it.third }
     }
 }
 

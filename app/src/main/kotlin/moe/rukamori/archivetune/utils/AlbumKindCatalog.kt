@@ -21,6 +21,10 @@ import java.util.Locale
 import kotlin.math.abs
 
 object AlbumKindCatalog {
+    private val combiningMarks = Regex("""\p{Mn}+""")
+    private val nonWordRuns = Regex("""[^\p{L}\p{N}]+""")
+    private val bracketGroups = Regex("""\([^)]*\)|\[[^]]*]""")
+
     @Serializable
     data class Entry(
         val title: String,
@@ -47,11 +51,11 @@ object AlbumKindCatalog {
     fun normalizeTitle(raw: String): String =
         Normalizer
             .normalize(raw, Normalizer.Form.NFD)
-            .replace(Regex("""\p{Mn}+"""), "")
+            .replace(combiningMarks, "")
             .lowercase(Locale.ROOT)
-            .replace(Regex("""\([^)]*\)|\[[^]]*]"""), " ")
+            .replace(bracketGroups, " ")
             .replace("&", " and ")
-            .replace(Regex("""[^\p{L}\p{N}]+"""), " ")
+            .replace(nonWordRuns, " ")
             .split(' ')
             .filter { it.isNotBlank() && it !in noiseWords }
             .joinToString(" ")
@@ -59,10 +63,10 @@ object AlbumKindCatalog {
     fun normalizeArtist(raw: String): String =
         Normalizer
             .normalize(raw, Normalizer.Form.NFD)
-            .replace(Regex("""\p{Mn}+"""), "")
+            .replace(combiningMarks, "")
             .lowercase(Locale.ROOT)
             .replace("&", " and ")
-            .replace(Regex("""[^\p{L}\p{N}]+"""), " ")
+            .replace(nonWordRuns, " ")
             .trim()
 
     fun kindFor(

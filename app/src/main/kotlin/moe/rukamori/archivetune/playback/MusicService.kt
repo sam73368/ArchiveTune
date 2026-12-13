@@ -1846,6 +1846,20 @@ class MusicService :
                             providerName = lyricsResult.providerName,
                         )
                     }
+                    if (lyricsResult.lyrics != LyricsEntity.LYRICS_NOT_FOUND &&
+                        !moe.rukamori.archivetune.lyrics.LyricsRanking.isSynced(lyricsResult.lyrics)
+                    ) {
+                        lyricsHelper.findSyncedUpgrade(mediaMetadata)?.let { upgrade ->
+                            database.query {
+                                upgradeRemoteLyrics(
+                                    id = mediaMetadata.id,
+                                    previousLyrics = lyricsResult.lyrics,
+                                    lyrics = upgrade.lyrics,
+                                    providerName = upgrade.providerName,
+                                )
+                            }
+                        }
+                    }
                 } else if (
                     stored != null &&
                     stored.source == LyricsEntity.Source.REMOTE.value &&
@@ -14103,7 +14117,7 @@ class MusicService :
         private const val CAST_MIME_LOOKUP_TIMEOUT_MS = 1_500L
         private const val TIDAL_CACHE_KEY_PREFIX = "tidal:"
         private const val ALTERNATE_UPLOAD_CACHE_KEY_PREFIX = "ytalt:"
-        private const val UNSYNCED_LYRICS_RETRY_MS = 12L * 60 * 60 * 1000
+        private const val UNSYNCED_LYRICS_RETRY_MS = 30L * 60 * 1000
         private const val ALTERNATE_SEARCH_TIMEOUT_MS = 8_000L
 
         private const val PLAYBACK_RESOLVE_TIMEOUT_MS = 90_000L

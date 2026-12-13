@@ -25,7 +25,9 @@ import moe.rukamori.archivetune.ui.utils.backToMain
 import moe.rukamori.archivetune.ui.component.liquidGlassContentColor
 import moe.rukamori.archivetune.ui.component.liquidGlass
 import moe.rukamori.archivetune.ui.component.glassSource
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
@@ -450,16 +452,22 @@ private suspend fun loadLiveResults(
     val recommendedSongs = recommended.filterIsInstance<SongItem>()
     val isYouTubeSearch = provider == SearchProvider.YOUTUBE
     if (!isYouTubeSearch) {
-        publishArtists((plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }.rankedForQuery(query))
+        publishArtists(
+            withContext(Dispatchers.Default) {
+                (plexArtists.notIn(recommendedArtists) + recommendedArtists).distinctBy { it.id }.rankedForQuery(query)
+            },
+        )
     } else if (currentArtists().isEmpty()) {
-        publishArtists(recommendedArtists.rankedForQuery(query))
+        publishArtists(withContext(Dispatchers.Default) { recommendedArtists.rankedForQuery(query) })
     }
     if (!isYouTubeSearch || currentSongs().isEmpty()) {
         publishSongs(
-            SongVersions.sortByPopularity(
-                SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
-                query,
-            ),
+            withContext(Dispatchers.Default) {
+                SongVersions.sortByPopularity(
+                    SongVersions.mergeSameSongs(recommendedSongs.map { SongVersions.withKnownAlbumVersion(it) }),
+                    query,
+                )
+            },
         )
     }
     if (!isYouTubeSearch) return
@@ -502,29 +510,36 @@ private suspend fun loadLiveResults(
                     .orEmpty()
             }
 
+        val foundArtists = recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await()
         val artists =
-            (recommendedArtists + completedArtistsJob.await() + exactArtistsJob.await())
-                .distinctBy { it.id }
-                .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
-                .rankedForQuery(query)
-                .take(LiveArtistLimit)
+            withContext(Dispatchers.Default) {
+                foundArtists
+                    .distinctBy { it.id }
+                    .let { youTubeArtists -> plexArtists.notIn(youTubeArtists) + youTubeArtists }
+                    .rankedForQuery(query)
+                    .take(LiveArtistLimit)
+            }
         if (!isCurrent()) return@coroutineScope
         if (artists.map { it.id } != currentArtists().map { it.id }) publishArtists(artists)
 
-        val songs =
-            (songsJob.await() + recommendedSongs)
-                .map { SongVersions.withKnownAlbumVersion(it) }
-                .let { SongVersions.mergeSameSongs(it) }
-                .let { it.dropSingleTwins() }
+        val foundSongs = songsJob.await() + recommendedSongs
         if (!isCurrent()) return@coroutineScope
-        val ranked = SongVersions.sortByPopularity(songs, query)
+        val ranked =
+            withContext(Dispatchers.Default) {
+                foundSongs
+                    .map { SongVersions.withKnownAlbumVersion(it) }
+                    .let { SongVersions.mergeSameSongs(it) }
+                    .let { it.dropSingleTwins() }
+                    .let { SongVersions.sortByPopularity(it, query) }
+            }
 
-        suspend fun refine(): List<SongItem> {
-            val refined =
-                SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
-                    ranked.drop(LiveSongRefineCount)
-            return SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
-        }
+        suspend fun refine(): List<SongItem> =
+            withContext(Dispatchers.Default) {
+                val refined =
+                    SongVersions.preferAlbumVersions(ranked.take(LiveSongRefineCount), maxLookups = LiveSongRefineCount) +
+                        ranked.drop(LiveSongRefineCount)
+                SongVersions.sortByPopularity(SongVersions.mergeSameSongs(refined).dropSingleTwins(), query)
+            }
 
         fun publish(result: List<SongItem>) {
             if (isCurrent() && result.map { it.id } != currentSongs().map { it.id }) publishSongs(result)

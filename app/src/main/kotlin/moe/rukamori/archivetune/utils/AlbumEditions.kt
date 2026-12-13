@@ -14,6 +14,13 @@ import java.util.Locale
 import kotlin.math.abs
 
 object AlbumEditions {
+    private val combiningMarks = Regex("""\p{Mn}+""")
+    private val nonWordRuns = Regex("""[^\p{L}\p{N}]+""")
+    private val bracketGroups = Regex("""\([^)]*\)|\[[^]]*]""")
+    private val capturedBracketGroups = Regex("""\(([^)]*)\)|\[([^]]*)]""")
+    private val dashSuffix = Regex("""\s[-–]\s.*$""")
+    private val featuringSuffix = Regex("""\b(feat|ft|featuring)\b.*$""")
+
     const val MAX_UPDATE_YEAR_GAP = 2
     private const val MIN_TRACK_OVERLAP = 0.5
 
@@ -59,17 +66,17 @@ object AlbumEditions {
     private fun fold(raw: String): String =
         Normalizer
             .normalize(raw, Normalizer.Form.NFD)
-            .replace(Regex("""\p{Mn}+"""), "")
+            .replace(combiningMarks, "")
             .lowercase(Locale.ROOT)
             .replace("&", " and ")
 
     private fun words(raw: String): List<String> =
-        fold(raw).replace(Regex("""[^\p{L}\p{N}]+"""), " ").split(' ').filter { it.isNotBlank() }
+        fold(raw).replace(nonWordRuns, " ").split(' ').filter { it.isNotBlank() }
 
     fun familyKey(title: String): String =
         fold(title)
-            .replace(Regex("""\([^)]*\)|\[[^]]*]"""), " ")
-            .replace(Regex("""[^\p{L}\p{N}]+"""), " ")
+            .replace(bracketGroups, " ")
+            .replace(nonWordRuns, " ")
             .split(' ')
             .filter { it.isNotBlank() && it !in familyNoiseWords }
             .joinToString(" ")
@@ -134,9 +141,9 @@ object AlbumEditions {
 
     fun isStudioLike(trackTitle: String): Boolean {
         val folded = fold(trackTitle).replace(" \u2013 ", " - ")
-        val bracketText = Regex("""\(([^)]*)\)|\[([^]]*)]""").findAll(folded).joinToString(" ") { it.value }
+        val bracketText = capturedBracketGroups.findAll(folded).joinToString(" ") { it.value }
         val dashText = folded.substringAfter(" - ", "").substringAfter(" – ", "")
-        val suffix = " " + (bracketText + " " + dashText).replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim() + " "
+        val suffix = " " + (bracketText + " " + dashText).replace(nonWordRuns, " ").trim() + " "
         if (nonStudioMarkers.any { " $it " in suffix }) return false
         val head = words(trackTitle).take(2).joinToString(" ")
         return !(head == "live at" || head == "live in" || head == "live from" || head == "demo of")
@@ -144,13 +151,13 @@ object AlbumEditions {
 
     fun trackKey(trackTitle: String): String =
         fold(trackTitle)
-            .replace(Regex("""\([^)]*\)|\[[^]]*]"""), " ")
-            .replace(Regex("""\s[-–]\s.*$"""), " ")
-            .replace(Regex("""\b(feat|ft|featuring)\b.*$"""), " ")
-            .replace(Regex("""[^\p{L}\p{N}]+"""), " ")
+            .replace(bracketGroups, " ")
+            .replace(dashSuffix, " ")
+            .replace(featuringSuffix, " ")
+            .replace(nonWordRuns, " ")
             .trim()
 
-    private fun rawKey(trackTitle: String): String = fold(trackTitle).replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim()
+    private fun rawKey(trackTitle: String): String = fold(trackTitle).replace(nonWordRuns, " ").trim()
 
     fun families(albums: List<AlbumItem>): List<List<AlbumItem>> {
         val items = albums.distinctBy { it.id }

@@ -13,6 +13,9 @@ import java.text.Normalizer
 import java.util.Locale
 
 object ArtistAlbumGrouping {
+    private val combiningMarks = Regex("""\p{Mn}+""")
+    private val nonWordRuns = Regex("""[^\p{L}\p{N}]+""")
+
     enum class Kind { ALBUMS, LIVE, COMPILATIONS, EPS, SINGLES }
 
     data class Override(
@@ -33,9 +36,9 @@ object ArtistAlbumGrouping {
             " " +
                 Normalizer
                     .normalize(title, Normalizer.Form.NFD)
-                    .replace(Regex("""\p{Mn}+"""), "")
+                    .replace(combiningMarks, "")
                     .lowercase(Locale.ROOT)
-                    .replace(Regex("""[^\p{L}\p{N}]+"""), " ")
+                    .replace(nonWordRuns, " ")
                     .trim() +
                 " "
         return liveWords.any { " $it " in text }

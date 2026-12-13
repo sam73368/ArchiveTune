@@ -31,6 +31,8 @@ object SongVersions {
     const val DEFAULT_MAX_LOOKUPS = MAX_LOOKUPS
     private const val DISPLAY_LOOKUPS = 8
     private const val DISPLAY_TIMEOUT_MS = 2_500L
+    private const val GROUP_KEY_CACHE_LIMIT = 4_096
+    private const val NO_GROUP_KEY = ""
 
     private val albumNoiseWords =
         setOf(
@@ -41,17 +43,31 @@ object SongVersions {
         )
 
     private val albumVersionCache = ConcurrentHashMap<String, SongItem>()
+    private val groupKeyCache = ConcurrentHashMap<String, String>()
+    private val capturedBracketGroups = Regex("""\(([^)]*)\)|\[([^]]*)]""")
     private val lookupPermits = Semaphore(4)
 
     private fun fold(raw: String): String = AlbumKindCatalog.normalizeArtist(raw)
 
     private fun variantKey(title: String): String {
-        val bracketText = Regex("""\(([^)]*)\)|\[([^]]*)]""").findAll(title).joinToString(" ") { it.value }
+        val bracketText = capturedBracketGroups.findAll(title).joinToString(" ") { it.value }
         val dashText = title.substringAfter(" - ", "")
         return fold("$bracketText $dashText")
     }
 
     fun groupKeyOf(
+        title: String,
+        artist: String?,
+    ): String? {
+        val cacheKey = title + '\u0001' + artist.orEmpty()
+        groupKeyCache[cacheKey]?.let { return it.takeIf { key -> key != NO_GROUP_KEY } }
+        val computed = computeGroupKey(title, artist)
+        if (groupKeyCache.size >= GROUP_KEY_CACHE_LIMIT) groupKeyCache.clear()
+        groupKeyCache[cacheKey] = computed ?: NO_GROUP_KEY
+        return computed
+    }
+
+    private fun computeGroupKey(
         title: String,
         artist: String?,
     ): String? {
@@ -286,11 +302,18 @@ object SongVersions {
             }
         }
         return songs
-            .withIndex()
+            .mapIndexed { index, song -> RankedSong(song, tier(song), popularityOf(song), index) }
             .sortedWith(
-                compareBy<IndexedValue<SongItem>> { tier(it.value) }
-                    .thenByDescending { popularityOf(it.value) }
+                compareBy<RankedSong> { it.tier }
+                    .thenByDescending { it.popularity }
                     .thenBy { it.index },
-            ).map { it.value }
+            ).map { it.song }
     }
+
+    private class RankedSong(
+        val song: SongItem,
+        val tier: Int,
+        val popularity: Long,
+        val index: Int,
+    )
 }

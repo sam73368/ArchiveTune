@@ -7328,3 +7328,20 @@ Work Log:
 Stage Summary:
 - Expected: Echo/NewPipe extraction works again on Android 12 and older; Samy's next log should no longer contain that `NoSuchMethodError`.
 
+---
+Task ID: LITE-56
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Samy (Fire TV): "better", but with a song playing the search bar and search results stutter and freeze. Also asked to prioritise lyrics that scroll on their own: a Michael Jackson song showed plain lyrics.
+
+Work Log:
+- Diagnostic of 16:53 (LITE-55 build): Echo now resolves streams on the Fire TV (no more `NoSuchMethodError`). Search: stalls of 0.8-1.4 s on the search page and 230-600 ms after almost every key on the results page (`anim` 270-350 ms per frame). Every stack sample is `Pattern.compile`: `AlbumEditions`/`AlbumKindCatalog` compiled their regexes at every call, and those calls sit inside sort comparators (`SongVersions.sortByPopularity`, `SearchRanking.rankByName`), in `loadLiveResults` on the main thread and in the results screen's composition.
+- Regexes compiled once (`AlbumEditions`, `AlbumKindCatalog`, `ArtistAlbumGrouping`, `SongVersions`); `groupKeyOf` memoised; sorts compute their keys once per item; live search ranking moved to `Dispatchers.Default`; the results screen remembers its ranked artist row and sections.
+- Artist items page: about 3 s of continuous GPU-bound frames after each scroll; grid item titles used `basicMarquee()`, which scrolls every long title on its own. No marquee on TV.
+- Lyrics: the service only retried stored plain lyrics after 12 h, so a song that once got plain lyrics kept them. Now a fresh plain result is followed by one synced upgrade attempt, and stored plain lyrics are retried after 30 minutes. On TV, word-synced lyrics are already shown line by line (`TvLineLyrics`).
+- Not changed, noted: startup freezes (WebView provider load for the BotGuard pre-warm, 8.6 s at 14 s; MusicService creation; the first Equalizer effect, about 1 s).
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Expected: no more regex stalls while typing or moving in search results, no marquee redraws on grids, and synced lyrics replacing plain ones when a provider has them.
+
