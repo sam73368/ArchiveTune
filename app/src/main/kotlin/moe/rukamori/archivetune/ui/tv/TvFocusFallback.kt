@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.toSize
 import kotlinx.coroutines.delay
 import moe.rukamori.archivetune.utils.isTelevision
 
@@ -146,6 +147,14 @@ private class FocusCandidate(
     val excluded: Boolean = false,
 )
 
+private class FocusRaw(
+    val node: SemanticsNode,
+    val rect: Rect,
+    val inScope: Boolean,
+    val inRail: Boolean,
+    val excluded: Boolean,
+)
+
 private class FocusSnapshot(
     val focused: FocusCandidate?,
     val focusedInScope: Boolean,
@@ -155,6 +164,7 @@ private class FocusSnapshot(
     val playerCandidates: List<FocusCandidate> = emptyList(),
     val railCandidates: List<FocusCandidate> = emptyList(),
     val rootHeight: Float = 0f,
+    val raw: FocusRaw? = null,
 )
 
 private const val TopBandFraction = 0.17f
@@ -279,7 +289,25 @@ object TvFocusFallback {
         }
         val vertical = direction == FocusDirection.Up || direction == FocusDirection.Down
         if (!vertical) {
-            if (focusManager.moveFocus(direction)) return true
+            val before = runCatching { probe(view) }.getOrNull()
+            if (focusManager.moveFocus(direction)) {
+                val origin = before?.focused
+                val originRaw = before?.raw
+                if (before != null && origin != null && originRaw != null && before.focusedInScope && !origin.excluded) {
+                    val after = runCatching { probe(view) }.getOrNull()
+                    val landedRaw = after?.raw
+                    if (after != null && landedRaw != null && after.focused == null &&
+                        landedRaw.inScope && !landedRaw.inRail && !landedRaw.excluded &&
+                        landedRaw.node.id != originRaw.node.id &&
+                        !overlapsVertically(originRaw.rect, landedRaw.rect)
+                    ) {
+                        Log.d("TvFocus", "row exit $direction ${originRaw.rect} -> ${landedRaw.rect}")
+                        requestFocus(origin)
+                        return true
+                    }
+                }
+                return true
+            }
             val stuck = runCatching { snapshot(view) }.getOrNull() ?: return false
             if (!stuck.focusedInScope) return false
             val from = stuck.focused ?: return false
@@ -448,6 +476,7 @@ object TvFocusFallback {
         var focusedInRail = false
         var focusedInPlayer = false
         var focusSeen = false
+        var raw: FocusRaw? = null
         val candidates = ArrayList<FocusCandidate>()
         val playerCandidates = ArrayList<FocusCandidate>()
         val railCandidates = ArrayList<FocusCandidate>()
@@ -472,6 +501,7 @@ object TvFocusFallback {
             if (focusedOnly) {
                 if (focusable && config.getOrNull(SemanticsProperties.Focused) == true) {
                     focusSeen = true
+                    raw = FocusRaw(node, Rect(node.positionInRoot, node.size.toSize()), scoped, railed, excluded)
                     val rect = node.boundsInRoot
                     if (rect.width > 1f && rect.height > 1f && (includeOffscreen || rect.overlaps(rootBounds))) {
                         focused = FocusCandidate(node, rect, excluded)
@@ -508,8 +538,13 @@ object TvFocusFallback {
             children.forEach { walk(it, scoped, railed, played, excluded) }
         }
         walk(rootNode, false, false, false, false)
-        return FocusSnapshot(focused, focusedInScope, focusedInRail, candidates, focusedInPlayer, playerCandidates, railCandidates, rootBounds.height)
+        return FocusSnapshot(focused, focusedInScope, focusedInRail, candidates, focusedInPlayer, playerCandidates, railCandidates, rootBounds.height, raw)
     }
+
+    private fun overlapsVertically(
+        a: Rect,
+        b: Rect,
+    ): Boolean = b.top < a.bottom && b.bottom > a.top
 
     private fun bestCandidate(
         from: FocusCandidate,

@@ -16,6 +16,7 @@ import coil3.toBitmap
 import moe.rukamori.archivetune.ui.theme.extractThemeColor
 import moe.rukamori.archivetune.ui.tv.tvTextEntry
 import moe.rukamori.archivetune.ui.component.TvFocusIndication
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.foundation.LocalIndication
 import android.Manifest
@@ -3083,10 +3084,12 @@ class MainActivity : ComponentActivity() {
                                             animationSpec = tween(240),
                                             label = "homeChromeSlide",
                                         )
-                                        val homeChromeHideModifier = Modifier.graphicsLayer {
-                                            alpha = homeChromeAlpha
-                                            translationY = -homeChromeSlide * 44.dp.toPx()
-                                        }
+                                        val homeChromeHideModifier =
+                                            Modifier
+                                                .graphicsLayer {
+                                                    alpha = homeChromeAlpha
+                                                    translationY = -homeChromeSlide * 44.dp.toPx()
+                                                }.focusProperties { canFocus = !homeChromeHidden }
 
                                         var headerHeightPx by remember { mutableIntStateOf(0) }
                                         LaunchedEffect(currentScrollBehavior, headerHeightPx) {
