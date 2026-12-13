@@ -33,11 +33,15 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          sed -i 's#^    </application>#        <profileable android:shell="true" />\n    </application>#' app/src/main/AndroidManifest.xml
+          grep -n "profileable" app/src/main/AndroidManifest.xml
           ./gradlew --console=plain assembleGmsTvX86Debug --warning-mode summary 2>&1 | tee build.log || {
             grep -E "^e: |What went wrong" -A2 build.log | head -40 | while IFS= read -r line; do echo "::error::${line}"; done
             exit 1
           }
           cp "$(find app/build/outputs/apk -name '*.apk' -path '*ebug*' | head -n 1)" perf.apk
+          mapping="$(find app/build/outputs/mapping -name mapping.txt | head -n 1)"
+          if [ -n "$mapping" ]; then cp "$mapping" perf-mapping.txt; fi
           mkdir -p perf-out
           unzip -l perf.apk | grep -i dexopt > perf-out/apk_dexopt.txt || echo "no dexopt profile in the APK" > perf-out/apk_dexopt.txt
           while IFS= read -r line; do echo "::notice::${line}"; done < perf-out/apk_dexopt.txt
@@ -90,12 +94,13 @@ jobs:
             if [ -f base.dm ]; then cp perf.apk base.apk; adb install-multiple -r -g base.apk base.dm || true; else adb install -r -g perf.apk; fi
             adb shell pm list packages | grep -q archivetune || adb install -r -g perf.apk
             python3 scripts/tv_perf.py || true
-            if [ -f base.dm ]; then adb uninstall moe.rukamori.archivetune.debug; adb install -r -g perf.apk && PERF_OUT=perf-out/plain python3 scripts/tv_perf.py; fi || true
+            if [ -f base.dm ]; then adb uninstall moe.rukamori.archivetune.debug; adb install -r -g perf.apk && PERF_OUT=perf-out/plain PERF_PROFILE=0 python3 scripts/tv_perf.py; fi || true
 
       - name: Summarize traces
         if: always()
         continue-on-error: true
         run: |
+          python3 scripts/tv_perf_retrace.py perf-mapping.txt perf-out || true
           pip install --quiet perfetto
           python3 scripts/tv_perf_trace.py perf-out
 
@@ -105,6 +110,7 @@ jobs:
         run: |
           mkdir -p /tmp/results && cp -r perf-out/. /tmp/results/ 2>/dev/null || true
           mkdir -p /tmp/traces && mv /tmp/results/*.pftrace /tmp/traces/ 2>/dev/null || true
+          mv /tmp/results/*.data /tmp/traces/ 2>/dev/null || true
           while IFS= read -r line; do echo "::notice::${line:0:1000}"; done < <(head -n 20 /tmp/results/report.txt 2>/dev/null)
           git config user.name "tv-perf"
           git config user.email "tv-perf@users.noreply.github.com"

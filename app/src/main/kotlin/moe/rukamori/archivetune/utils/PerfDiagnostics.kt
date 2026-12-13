@@ -39,6 +39,7 @@ object PerfDiagnostics {
     private const val SLOW_FRAME_LIMIT = 200
     private const val LONG_MESSAGE_LIMIT = 150
     private const val KEY_LIMIT = 300
+    private const val ROUTE_LIMIT = 100
     private const val LOGCAT_LINES = 4000
 
     private val frameBucketsMs = doubleArrayOf(16.7, 33.4, 50.0, 100.0, 200.0, 500.0)
@@ -48,6 +49,10 @@ object PerfDiagnostics {
     private val slowFrames = ArrayDeque<String>()
     private val longMessages = ArrayDeque<String>()
     private val keys = ArrayDeque<String>()
+    private val routes = ArrayDeque<String>()
+
+    @Volatile
+    private var currentRoute = "-"
     private var frameCount = 0L
     private var frameTotalMs = 0.0
     private var delayedStartFrames = 0L
@@ -127,6 +132,24 @@ object PerfDiagnostics {
         }
     }
 
+    fun recordRoute(route: String?) {
+        val name = route?.substringBefore('?') ?: "-"
+        if (name == currentRoute) return
+        currentRoute = name
+        val now = SystemClock.elapsedRealtime()
+        synchronized(lock) {
+            routes.addLast("${seconds(now)} $name")
+            while (routes.size > ROUTE_LIMIT) routes.removeFirst()
+        }
+        android.util.Log.i("TvPerf", "route=$name ${allocationStats()}")
+    }
+
+    fun allocationStats(): String {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return ""
+        val allocated = Debug.getRuntimeStat("art.gc.bytes-allocated")?.toLongOrNull() ?: return ""
+        return "alloc_kb=${allocated / 1024} gc=${Debug.getRuntimeStat("art.gc.gc-count")}"
+    }
+
     @RequiresApi(Build.VERSION_CODES.N)
     private fun createFrameListener(): Window.OnFrameMetricsAvailableListener =
         Window.OnFrameMetricsAvailableListener { _, metrics, dropped ->
@@ -163,7 +186,7 @@ object PerfDiagnostics {
             " layout=${ms(FrameMetrics.LAYOUT_MEASURE_DURATION)} draw=${ms(FrameMetrics.DRAW_DURATION)}" +
             " sync=${ms(FrameMetrics.SYNC_DURATION)} gl=${ms(FrameMetrics.COMMAND_ISSUE_DURATION)}" +
             " swap=${ms(FrameMetrics.SWAP_BUFFERS_DURATION)}$gpu first=${metrics.getMetric(FrameMetrics.FIRST_DRAW_FRAME)}" +
-            " dropped=$dropped ($sinceKey)"
+            " dropped=$dropped ($sinceKey) route=$currentRoute"
     }
 
     private fun recordLongMessage(
@@ -175,14 +198,14 @@ object PerfDiagnostics {
         synchronized(lock) {
             longMessageCount++
             if (isFrame) longFrameMessageCount++
-            longMessages.addLast("${seconds(now)} ${durationMs}ms ${line.removePrefix(">>>>> Dispatching to ").take(180)}")
+            longMessages.addLast("${seconds(now)} ${durationMs}ms route=$currentRoute ${line.removePrefix(">>>>> Dispatching to ").take(180)}")
             while (longMessages.size > LONG_MESSAGE_LIMIT) longMessages.removeFirst()
         }
     }
 
     private fun seconds(now: Long): String = "%.1fs".format(Locale.US, (now - startedAt) / 1000.0)
 
-    suspend fun buildReport(context: Context): String =
+    suspend fun buildSummary(context: Context): String =
         withContext(Dispatchers.IO) {
             buildString {
                 appendLine("ArchiveTune diagnostic ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())}")
@@ -192,6 +215,13 @@ object PerfDiagnostics {
                 appendCompilation(context)
                 appendLine()
                 appendRecording()
+            }
+        }
+
+    suspend fun buildReport(context: Context): String =
+        withContext(Dispatchers.IO) {
+            buildString {
+                append(buildSummary(context))
                 appendLine()
                 appendLine("== Logcat (this process, last $LOGCAT_LINES lines) ==")
                 append(readOwnLogcat())
@@ -237,7 +267,14 @@ object PerfDiagnostics {
         )
         if (Build.VERSION.SDK_INT >= 23) {
             val gc =
-                listOf("art.gc.gc-count", "art.gc.gc-time", "art.gc.blocking-gc-count", "art.gc.blocking-gc-time")
+                listOf(
+                    "art.gc.gc-count",
+                    "art.gc.gc-time",
+                    "art.gc.blocking-gc-count",
+                    "art.gc.blocking-gc-time",
+                    "art.gc.bytes-allocated",
+                    "art.gc.bytes-freed",
+                )
                     .joinToString { key -> "${key.removePrefix("art.gc.")}=${Debug.getRuntimeStat(key)}" }
             appendLine("GC: $gc")
         }
@@ -307,6 +344,9 @@ object PerfDiagnostics {
             appendLine("== Long main thread messages (>= ${LONG_MESSAGE_MS}ms, last $LONG_MESSAGE_LIMIT) ==")
             appendLine("Total: $longMessageCount, of which frames: $longFrameMessageCount")
             longMessages.forEach { appendLine(it) }
+            appendLine()
+            appendLine("== Screens (last $ROUTE_LIMIT) ==")
+            routes.forEach { appendLine(it) }
         }
     }
 

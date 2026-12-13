@@ -689,7 +689,10 @@ class MainActivity : ComponentActivity() {
         val handled = super.dispatchKeyEvent(event)
         val micros = (System.nanoTime() - startNanos) / 1_000L
         val focusName = currentFocus?.javaClass?.simpleName
-        android.util.Log.i("TvPerf", "key=${event.keyCode} us=$micros handled=$handled focus=$focusName")
+        android.util.Log.i(
+            "TvPerf",
+            "key=${event.keyCode} us=$micros handled=$handled focus=$focusName ${moe.rukamori.archivetune.utils.PerfDiagnostics.allocationStats()}",
+        )
         moe.rukamori.archivetune.utils.PerfDiagnostics.recordKey(event.keyCode, micros, handled, focusName)
         return handled
     }
@@ -1333,6 +1336,16 @@ class MainActivity : ComponentActivity() {
                 customFontUri = customFontUri,
             ) {
                 val navController = rememberNavController()
+                if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) {
+                    DisposableEffect(navController) {
+                        val routeListener =
+                            androidx.navigation.NavController.OnDestinationChangedListener { _, destination, _ ->
+                                moe.rukamori.archivetune.utils.PerfDiagnostics.recordRoute(destination.route)
+                            }
+                        navController.addOnDestinationChangedListener(routeListener)
+                        onDispose { navController.removeOnDestinationChangedListener(routeListener) }
+                    }
+                }
                 val homeListState = rememberLazyListState()
                 val onboardingViewModel: OnboardingViewModel = hiltViewModel()
                 val onboardingState by onboardingViewModel.screenState.collectAsStateWithLifecycle()

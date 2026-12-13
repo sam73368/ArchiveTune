@@ -310,10 +310,13 @@ class LogcatViewModel
                 val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
                 val result =
                     runCatching {
+                        val summary =
+                            runCatching { moe.rukamori.archivetune.utils.PerfDiagnostics.buildSummary(appContext) }
+                                .getOrElse { error -> "Diagnostic unavailable: ${error.message}\n" }
                         moe.rukamori.archivetune.utils.PublicDownloads.saveText(
                             appContext,
                             "ArchiveTune-logs-$stamp.txt",
-                            formatLogcat(entries),
+                            summary + "\n== Logs (as shown) ==\n" + formatLogcat(entries),
                         )
                     }
                 val effect: LogcatEffect =

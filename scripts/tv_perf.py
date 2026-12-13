@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 PKG = os.environ.get("PROBE_PKG", "moe.rukamori.archivetune.debug")
 OUT = os.environ.get("PERF_OUT", "perf-out")
 GAP = os.environ.get("PERF_KEY_GAP", "0.12")
+PROFILE = os.environ.get("PERF_PROFILE", "1") == "1"
 os.makedirs(OUT, exist_ok=True)
 report = open(os.path.join(OUT, "report.txt"), "w")
 results = {}
@@ -136,7 +137,17 @@ def key_times(text):
         return {}
     focus_views = sorted(set(re.findall(r"focus=(\S+)", text)))
     unhandled = len(re.findall(r"handled=false", text))
+    alloc = [int(m) for m in re.findall(r"alloc_kb=(\d+)", text)]
+    gcs = [int(m) for m in re.findall(r" gc=(\d+)", text)]
+    memory = {}
+    if len(alloc) > 1:
+        memory = {
+            "alloc_mb": round((alloc[-1] - alloc[0]) / 1024, 1),
+            "alloc_kb_per_key": round((alloc[-1] - alloc[0]) / (len(alloc) - 1)),
+            "gc": gcs[-1] - gcs[0] if len(gcs) > 1 else None,
+        }
     return {
+        **memory,
         "focus_views": focus_views,
         "unhandled": unhandled,
         "count": len(values),
@@ -390,6 +401,57 @@ go_rail(2)
 press("KEYCODE_DPAD_RIGHT")
 time.sleep(3)
 scenario("library_idle_playing", lambda: time.sleep(6))
+
+def profile(name, action, seconds):
+    pid = (sh(f"pidof {PKG}").split() or [""])[0]
+    if not pid:
+        log(f"[simpleperf {name}] app not running")
+        return
+    data = f"/data/local/tmp/{name}.data"
+    recorder = subprocess.Popen(
+        ["adb", "shell", f"simpleperf record --app {PKG} -e cpu-clock -f 400 --call-graph dwarf,16384 --duration {seconds} -o {data}"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    time.sleep(3)
+    action()
+    try:
+        recorded = recorder.communicate(timeout=seconds + 120)[0]
+    except Exception:
+        recorder.kill()
+        recorded = "timeout"
+    log(f"[simpleperf {name}] {' '.join(recorded.split())[:400]}")
+    for kind, extra in (("self", ""), ("children", "--children")):
+        text = sh(f"simpleperf report -i {data} --tids {pid} {extra} --sort symbol -n --percent-limit 0.3", timeout=600)
+        open(os.path.join(OUT, f"profile_{name}_{kind}.txt"), "w").write(text)
+        log(f"[simpleperf {name} {kind}] {len(text.splitlines())} lines")
+    threads = sh(f"simpleperf report -i {data} --sort tid,comm -n --percent-limit 1", timeout=300)
+    open(os.path.join(OUT, f"profile_{name}_threads.txt"), "w").write(threads)
+    adb("pull", data, os.path.join(OUT, f"{name}.data"), timeout=300)
+
+
+if PROFILE:
+    go_rail(0)
+    press("KEYCODE_DPAD_RIGHT")
+    time.sleep(3)
+    profile("home_nav", lambda: (press("KEYCODE_DPAD_DOWN", 10, "0.4"), press("KEYCODE_DPAD_UP", 10, "0.4")), 16)
+    go_rail(0)
+    press("KEYCODE_DPAD_RIGHT")
+    time.sleep(1)
+    press("KEYCODE_DPAD_DOWN", 2)
+    time.sleep(1)
+
+    def open_pages():
+        for _ in range(3):
+            press("KEYCODE_DPAD_CENTER")
+            time.sleep(4)
+            press("KEYCODE_BACK")
+            time.sleep(3)
+            press("KEYCODE_DPAD_RIGHT")
+            time.sleep(1)
+
+    profile("open_page", open_pages, 30)
 
 apk_dir = os.path.dirname(sh(f"pm path {PKG}").strip().replace("package:", "", 1))
 odex = sh(f"ls -l {apk_dir}/oat/*/")

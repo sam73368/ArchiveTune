@@ -7258,3 +7258,18 @@ Stage Summary:
 - Builds green. On the emulator, Android reports `[status=speed-profile] [reason=install-dm]` with the profile and `[reason=install]` without it, so the `.dm` is used.
 - Same emulator, with versus without the profile: no measurable change (UI phase p50 home_down 26.7 vs 27.3 ms, settings 17.2 vs 14.8 ms, tab switch 11.7 vs 10.0 ms). The x86 JIT warms up within the first key presses there, and the emulator's numbers are dominated by software rendering. An earlier cross-run comparison that looked like a 2x gain came from a faster runner (render time halved too). The expected gain is on the Fire TV, where the log shows the JIT compiling `MainActivity`'s composable twice in 20 s (code cache churn) and screens taking about 1.8 s to open; this needs the device's diagnostic file to confirm.
 
+---
+Task ID: LITE-52
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Samy sent a second log file from the Fire TV (logs screen again, after the LITE-51 update). Find what still makes navigation choppy.
+
+Work Log:
+- The log: keys 2-17 ms; no JIT compile of `MainActivity`'s main composable in 46 s of navigation (in the first log it came 10 s in), but the player composable is still JIT-compiled. "Skipped 30 frames" about 1.5 s after an OK press that opened a screen, and screens still take 1.5-2 s to open. GC runs every few seconds while navigating (young GCs of 250-450 ms total, two "NativeAlloc" GCs 1.5 s apart, each freeing about 10 MB of large objects), so the collector and its read barriers share the four A53 cores with the UI.
+- The logs export now starts with the diagnostic summary, because Samy sends that file: device, compilation (odex size and filter), frame histogram, slow frames, long messages, keys and the screens visited. Slow frames and long messages name the screen they happened on, and every `TvPerf` line carries the allocation counters.
+- Perf harness: allocation per scenario from those counters, and `simpleperf` CPU profiles of the main thread during home navigation and page opening on a profileable build, retraced with the R8 mapping.
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Pending CI and the profiles.
+
