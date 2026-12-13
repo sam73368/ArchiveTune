@@ -87,7 +87,8 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           emulator-boot-timeout: 900
           script: |
-            if [ -f base.dm ]; then adb install-multiple -r -g perf.apk base.dm; else adb install -r -g perf.apk; fi
+            if [ -f base.dm ]; then cp perf.apk base.apk; adb install-multiple -r -g base.apk base.dm || true; else adb install -r -g perf.apk; fi
+            adb shell pm list packages | grep -q archivetune || adb install -r -g perf.apk
             python3 scripts/tv_perf.py || true
 
       - name: Summarize traces
