@@ -115,6 +115,7 @@ here must preserve the invariants below.
 ## Dependency gotchas
 
 - `settings.gradle.kts` declares a GCS mirror of Maven Central **before** `mavenCentral()` — do not reorder (Maven Central 429-rate-limits CI).
+- Core library desugaring with the **nio** spec (`coreLibraryDesugaring(libs.desugar.jdk.libs.nio)`, `isCoreLibraryDesugaringEnabled`) is required by NewPipeExtractor below API 33: it calls `URLDecoder.decode(String, Charset)`/`URLEncoder.encode(String, Charset)` (Android 13 APIs), which threw `NoSuchMethodError` on Android 12 and older (every Echo/NewPipe extraction failed on the Fire TV, Android 11). Only the nio spec covers those two classes; never drop it or downgrade it to the default/minimal spec, and keep it when resolving upstream conflicts in `app/build.gradle.kts`.
 - JitPack is scoped via `exclusiveContent` to an allow-list of `com.github.*` groups (TeamNewPipe, tdlibx, PRDownloader, jaudiotagger, MetrolistGroup…). A new `com.github.*` dependency fails until its group is added.
 - The embedded Python/yt-dlp layer (Chaquopy) was removed on 2026-08-26: YouTube stream resolution is native-only via the compiled InnerTube core (`NativeStreamRepository` + BotGuard/QuickJS PO tokens). Upstream still carries Chaquopy — expect merge conflicts in `app/build.gradle.kts`, `gradle/libs.versions.toml`, and `playback/stream/*` on sync; resolve them by keeping the fork's native-only shape.
 

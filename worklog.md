@@ -7314,3 +7314,17 @@ Work Log:
 Stage Summary:
 - Expected on the Fire TV: between two lyric lines the player page produces about one frame per second (seek bar and rail), and each frame no longer draws the page behind the player. To confirm with Samy's next logs file.
 
+---
+Task ID: LITE-55
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Fix the Echo/NewPipe extraction failure seen in Samy's Fire TV log (`NoSuchMethodError: URLDecoder.decode(String, Charset)` at every song).
+
+Work Log:
+- The stack goes `StreamInfo.getInfo` -> `YoutubeStreamLinkHandlerFactory.getId` -> `Utils.getQueryValue` -> `Utils.decodeUrlUtf8` -> `URLDecoder.decode(String, Charset)`, an API Android only has from 13 (API 33). Every NewPipe extraction with a query string fails on Android 12 and older (the Fire TV is Android 11, the lite flavor targets Android 9); the error is not an `Exception`, so Echo's catch does not see it and the whole Echo resolution fails before the local chain takes over.
+- NewPipeExtractor documents that apps below API 33 need core library desugaring with `desugar_jdk_libs_nio`, the only spec whose tables list `URLDecoder`/`URLEncoder` with the `Charset` overloads. The app now enables `isCoreLibraryDesugaringEnabled` with `desugar_jdk_libs_nio` 2.1.5 (catalog entry `desugar-jdk-libs-nio`).
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Expected: Echo/NewPipe extraction works again on Android 12 and older; Samy's next log should no longer contain that `NoSuchMethodError`.
+
