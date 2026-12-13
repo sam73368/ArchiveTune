@@ -27,6 +27,7 @@ jobs:
         uses: ./.github/actions/setup-build
         with:
           variant-key: tv-perf-x86
+          cache-read-only: 'true'
 
       - name: Build optimized TV x86 APK
         shell: bash
@@ -69,11 +70,19 @@ jobs:
             adb install -r -g perf.apk
             python3 scripts/tv_perf.py || true
 
+      - name: Summarize traces
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install --quiet perfetto
+          python3 scripts/tv_perf_trace.py perf-out
+
       - name: Publish results
         if: always()
         shell: bash
         run: |
           mkdir -p /tmp/results && cp -r perf-out/. /tmp/results/ 2>/dev/null || true
+          mkdir -p /tmp/traces && mv /tmp/results/*.pftrace /tmp/traces/ 2>/dev/null || true
           while IFS= read -r line; do echo "::notice::${line:0:1000}"; done < <(head -n 20 /tmp/results/report.txt 2>/dev/null)
           git config user.name "tv-perf"
           git config user.email "tv-perf@users.noreply.github.com"
@@ -84,3 +93,12 @@ jobs:
           git add -A
           git commit -m "perf ${GITHUB_SHA}" || true
           git push -f origin "HEAD:refs/heads/results-${GITHUB_REF_NAME}"
+
+      - name: Upload traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tv-perf-traces-${{ github.ref_name }}
+          path: /tmp/traces
+          retention-days: 7
+          if-no-files-found: ignore
