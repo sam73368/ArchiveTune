@@ -163,13 +163,50 @@ def focused_node():
     return None
 
 
+TRACE_CONFIG = """
+buffers { size_kb: 131072 fill_policy: RING_BUFFER }
+data_sources {
+  config {
+    name: "linux.ftrace"
+    ftrace_config {
+      ftrace_events: "sched/sched_switch"
+      ftrace_events: "sched/sched_wakeup"
+      ftrace_events: "power/cpu_frequency"
+      atrace_categories: "gfx"
+      atrace_categories: "view"
+      atrace_categories: "input"
+      atrace_categories: "am"
+      atrace_categories: "dalvik"
+      atrace_apps: "%s"
+      buffer_size_kb: 8192
+      drain_period_ms: 500
+    }
+  }
+}
+data_sources {
+  config {
+    name: "linux.process_stats"
+    process_stats_config { scan_all_processes_on_start: true }
+  }
+}
+duration_ms: 120000
+""" % PKG
+
+
 def start_trace(name):
-    out = sh(
-        f"perfetto --background -o /data/misc/perfetto-traces/{name}.pftrace -b 160mb -t 120s "
-        f"sched freq gfx view input am wm dalvik -a {PKG} 2>&1"
-    )
-    log(f"[trace {name}] {(out or '').strip()[:300]}")
-    match = re.search(r"^\s*(\d+)\s*$", out or "", re.M)
+    try:
+        result = subprocess.run(
+            ["adb", "shell", "perfetto", "--background", "--txt", "-c", "-", "-o", f"/data/misc/perfetto-traces/{name}.pftrace"],
+            input=TRACE_CONFIG,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        out = (result.stdout or "") + "\n" + (result.stderr or "")
+    except Exception as error:
+        out = str(error)
+    log(f"[trace {name}] {out.strip()[:300]}")
+    match = re.search(r"^\s*(\d+)\s*$", out, re.M)
     return match.group(1) if match else None
 
 
