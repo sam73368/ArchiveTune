@@ -45,6 +45,23 @@ jobs:
           PULL_REQUEST: "true"
           FORK_OPTIMIZED_BUILD: "true"
 
+      - name: Build the install-time profile
+        if: ${{ !contains(github.ref_name, 'nodm') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain :app:testGmsTvX86DebugUnitTest --tests "moe.rukamori.archivetune.utils.DexMetadataProfileTest" --warning-mode summary 2>&1 | tail -40
+          ls -la base.dm base.dm.txt
+          mkdir -p perf-out
+          cp base.dm.txt perf-out/dm_summary.txt
+          while IFS= read -r line; do echo "::notice::${line}"; done < base.dm.txt
+        env:
+          PULL_REQUEST: "true"
+          FORK_OPTIMIZED_BUILD: "true"
+          DM_APK: ${{ github.workspace }}/perf.apk
+          DM_OUT: ${{ github.workspace }}/base.dm
+
       - name: Free disk space
         run: |
           ./gradlew --stop || true
@@ -70,7 +87,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           emulator-boot-timeout: 900
           script: |
-            adb install -r -g perf.apk
+            if [ -f base.dm ]; then adb install-multiple -r -g perf.apk base.dm; else adb install -r -g perf.apk; fi
             python3 scripts/tv_perf.py || true
 
       - name: Summarize traces

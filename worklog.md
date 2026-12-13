@@ -7241,3 +7241,18 @@ Work Log:
 Stage Summary:
 - Pending CI.
 
+---
+Task ID: LITE-51
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Samy sent the logs saved from the Fire TV. Use them to find why navigation is still choppy.
+
+Work Log:
+- The logs: Android 11 (Fire OS 8), key handling 2-12 ms (rarely 45-55 ms), focus always inside Compose, so the per-key fixes hold. ART was JIT-compiling `MainActivity`'s main composable a minute into the session ("Compiler allocated 13MB to compile ... MainActivity.F"), i.e. the app ran uncompiled. Opening a page gave a 774 ms frame (384 ms waiting, 314 ms of composition). The heap kept climbing to its 115 MB limit (young GCs freeing 12-19 MB every few seconds, one full GC of 590 ms).
+- Decoded the shipped `assets/dexopt/baseline.prof`: 26.6k of 202k methods; R8's repackaging into `r8.*` leaves the package wildcards of `baseline-prof.txt` matching almost nothing outside the kept classes. Each canary update also throws away any compilation done by the device.
+- `DexMetadataProfile` builds a dex metadata file for the update session on Android 9-11, so Android compiles the UI code (about 100k methods) when the update is installed, with retries without it on any failure. Unit test on a synthetic APK; the perf workflow generates the `.dm` from the built APK and installs it the same way.
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Pending CI.
+

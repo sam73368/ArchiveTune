@@ -26,6 +26,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.BuildConfig
 import okhttp3.ConnectionPool
+import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.util.Locale
@@ -233,6 +234,7 @@ object AppUpdateInstaller {
     fun installApk(
         context: Context,
         apkFile: File,
+        withProfile: Boolean = true,
     ) {
         val appContext = context.applicationContext
         if (!appContext.packageManager.canRequestPackageInstalls()) {
@@ -248,7 +250,11 @@ object AppUpdateInstaller {
             return
         }
         Thread {
-            val committed = runCatching { commitInstallSession(appContext, apkFile) }.isSuccess
+            val useProfile = withProfile && DexMetadataProfile.isSupported(Build.VERSION.SDK_INT)
+            val committed =
+                runCatching { commitInstallSession(appContext, apkFile, useProfile) }
+                    .recoverCatching { error -> if (useProfile) commitInstallSession(appContext, apkFile, false) else throw error }
+                    .isSuccess
             if (!committed) {
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
                     runCatching { installApkWithViewIntent(appContext, apkFile) }
@@ -260,7 +266,19 @@ object AppUpdateInstaller {
     private fun commitInstallSession(
         context: Context,
         apkFile: File,
+        withProfile: Boolean,
     ) {
+        val dexMetadata =
+            if (withProfile) {
+                runCatching { DexMetadataProfile.buildDexMetadata(apkFile) }
+                    .onFailure { Timber.tag("UpdateInstall").w(it, "Install-time profile not built") }
+                    .getOrNull()
+            } else {
+                null
+            }
+        dexMetadata?.second?.let { summary ->
+            Timber.tag("UpdateInstall").i("Install-time profile: %d dex, %d of %d methods", summary.dexCount, summary.hotMethods, summary.totalMethods)
+        }
         val installer = context.packageManager.packageInstaller
         val params =
             PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
@@ -273,14 +291,22 @@ object AppUpdateInstaller {
         try {
             installer.openSession(sessionId).use { session ->
                 apkFile.inputStream().use { input ->
-                    session.openWrite("archivetune-update", 0, apkFile.length()).use { output ->
+                    session.openWrite("base.apk", 0, apkFile.length()).use { output ->
                         input.copyTo(output, STREAM_BUFFER_SIZE)
+                        session.fsync(output)
+                    }
+                }
+                dexMetadata?.first?.let { bytes ->
+                    session.openWrite("base.dm", 0, bytes.size.toLong()).use { output ->
+                        output.write(bytes)
                         session.fsync(output)
                     }
                 }
                 val resultIntent =
                     Intent(context, UpdateInstallResultReceiver::class.java)
                         .setAction(UpdateInstallResultReceiver.ACTION_INSTALL_RESULT)
+                        .putExtra(UpdateInstallResultReceiver.EXTRA_APK_PATH, apkFile.absolutePath)
+                        .putExtra(UpdateInstallResultReceiver.EXTRA_WITH_PROFILE, dexMetadata != null)
                 val pendingIntent =
                     PendingIntent.getBroadcast(
                         context,

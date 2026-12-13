@@ -55,6 +55,18 @@ class UpdateInstallResultReceiver : BroadcastReceiver() {
                 val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
                 Timber.tag("UpdateInstall").w("Update install did not complete: status=%d message=%s", status, message)
                 NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+                val apkPath = intent.getStringExtra(EXTRA_APK_PATH)
+                val retryWithoutProfile =
+                    intent.getBooleanExtra(EXTRA_WITH_PROFILE, false) &&
+                        apkPath != null &&
+                        (status == PackageInstaller.STATUS_FAILURE || status == PackageInstaller.STATUS_FAILURE_INVALID)
+                if (retryWithoutProfile) {
+                    val apkFile = java.io.File(apkPath!!)
+                    if (apkFile.isFile) {
+                        Timber.tag("UpdateInstall").w("Retrying the update without the install-time profile")
+                        AppUpdateInstaller.installApk(context, apkFile, withProfile = false)
+                    }
+                }
             }
         }
     }
@@ -97,6 +109,8 @@ class UpdateInstallResultReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_INSTALL_RESULT = "moe.rukamori.archivetune.action.UPDATE_INSTALL_RESULT"
+        const val EXTRA_APK_PATH = "moe.rukamori.archivetune.extra.UPDATE_APK_PATH"
+        const val EXTRA_WITH_PROFILE = "moe.rukamori.archivetune.extra.UPDATE_WITH_PROFILE"
         private const val CHANNEL_ID = "update_install_channel"
         private const val NOTIFICATION_ID = 9998
     }
