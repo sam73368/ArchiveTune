@@ -7293,5 +7293,6 @@ Work Log:
 - Nothing compiled locally; not run on a Fire TV.
 
 Stage Summary:
-- Pending CI for the second round.
+- Builds green (`48eddb0`, `87d89e7`); the nightly carries every change and the TV mapping artifact is published.
+- Expected on the Fire TV: no main-thread JSON decoding when pages open, no continuous redraw while albums load, less work at each song start, and diagnostics that no longer slow the main thread and show the code of every stall. To confirm with Samy's next logs file.
 
