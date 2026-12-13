@@ -7208,3 +7208,20 @@ Work Log:
 
 Stage Summary:
 - Pending CI.
+
+---
+Task ID: LITE-49
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Continue the Fire TV navigation work: measure before/after on an Android TV emulator and fix what the measurements show.
+
+Work Log:
+- Harness: Perfetto traces through a text config on stdin (the `-a` light option is not supported on API 30), trace summaries with the trace processor, focused node and window after each scenario, `TvPerf` key log at info level with the handled flag and the focused view, new scenarios (end of a row, rail open/close).
+- Emulator results (same scenarios, optimized vs. baseline): home navigation median frame 125 ms → 61-69 ms, key dispatch median 3.0 → 1.5 ms, library 30 → 18 ms, settings 53 → 31 ms, tab switches 57 → 34 ms. The traces show the RenderThread doing almost all the work (software rendering), the main thread under 0.5 s over a 14 s scenario.
+- Found a focus bug: Right at the end of a home row moved focus to the top-bar Settings button, invisible while scrolled (alpha 0), so focus seemed to disappear and Up did nothing. The hidden pills are no longer focusable, and horizontal moves that land on a non-visible element outside the row put focus back.
+- Coil crossfades off on TV (fewer animation frames while images arrive).
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Pending CI.
+

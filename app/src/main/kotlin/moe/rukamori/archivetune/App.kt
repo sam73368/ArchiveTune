@@ -547,7 +547,7 @@ class App :
                     add(coil3.gif.GifDecoder.Factory())
                 }
             }
-            .crossfade(!lowRam)
+            .crossfade(!lowRam && !moe.rukamori.archivetune.utils.TvPerformance.isTelevision)
             .allowHardware(moe.rukamori.archivetune.utils.LiteMode.hardwareBitmapsAllowed)
             .memoryCache {
                 MemoryCache
