@@ -7271,5 +7271,7 @@ Work Log:
 - Nothing compiled locally; not run on a Fire TV.
 
 Stage Summary:
-- Pending CI and the profiles.
+- Builds green; the nightly carries the new logs export.
+- Emulator (same build, profile run): the main thread uses about 23 ms of CPU per D-pad press on home (20 presses: 0.46 s) and about 240 ms per page open and back; the RenderThread (software GPU) uses 18 times more, so the emulator stays useless for absolute timing. On the main thread, home navigation splits into composition of the rows coming into view (about a third), lazy prefetch (about 14 %), layout and draw (about 17 %) and key handling (under 3 %). R8's class merging makes the retraced names ambiguous; the retrace now keeps the real owner of merged methods and lists at most 4 candidates.
+- Allocation per key press on the emulator: home down 2.0 MB (includes loading more sections), home up 1.1 MB, home right 0.6 MB, settings 0.9 MB, rail 0.3 MB. Samy's log gives about 1.6 MB per press on the Fire TV (90 MB in 46 s), and about 10 MB for one screen opening. Next step needs the Fire TV's frame breakdown per screen, which the logs export now contains.
 

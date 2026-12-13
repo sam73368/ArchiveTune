@@ -26,8 +26,8 @@ def load_mapping(path):
             match = METHOD_LINE.match(line)
             if match:
                 original = match.group(1)
-                if "." in original:
-                    original = original.rsplit(".", 1)[1]
+                if "." not in original:
+                    original = f"{current['name']}.{original}"
                 current["methods"].setdefault(match.group(2), set()).add(original)
     return classes
 
@@ -42,7 +42,10 @@ def retrace_token(token, classes):
     if entry is None:
         return token
     names = sorted(entry["methods"].get(member, []))
-    return f"{entry['name']}.{'|'.join(names) if names else member}"
+    if not names:
+        return f"{entry['name']}.{member}"
+    shown = " | ".join(names[:4])
+    return shown if len(names) <= 4 else f"{shown} (+{len(names) - 4})"
 
 
 def main():
