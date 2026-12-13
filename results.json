@@ -1,0 +1,851 @@
+{
+  "home_down": {
+    "seconds": 14.9,
+    "summary": {
+      "frames": 151,
+      "janky": 151,
+      "p50": 85,
+      "p90": 150,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 70,
+      "slow_draw": 151,
+      "frame_deadline_missed": 151
+    },
+    "phases": {
+      "ui": {
+        "p50": 34.62,
+        "p90": 66.29,
+        "max": 125.52
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.32,
+        "p90": 4.35,
+        "max": 43.91
+      },
+      "traversal": {
+        "p50": 0.13,
+        "p90": 0.62,
+        "max": 18.41
+      },
+      "render": {
+        "p50": 57.38,
+        "p90": 71.16,
+        "max": 88.13
+      },
+      "total": {
+        "p50": 128.27,
+        "p90": 202.52,
+        "max": 225.57
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 27.0,
+      "alloc_kb_per_key": 1978,
+      "gc": 1,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 15,
+      "p50": 0.84,
+      "p90": 1.43,
+      "max": 6.17,
+      "total": 19.5
+    },
+    "focus": {
+      "bounds": "[214,621][482,1028]",
+      "label": "Feel Better Live More podcast",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "home_right": {
+    "seconds": 12.1,
+    "summary": {
+      "frames": 169,
+      "janky": 169,
+      "p50": 77,
+      "p90": 129,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 82,
+      "slow_draw": 169,
+      "frame_deadline_missed": 169
+    },
+    "phases": {
+      "ui": {
+        "p50": 35.0,
+        "p90": 66.71,
+        "max": 135.71
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.37,
+        "p90": 1.03,
+        "max": 42.16
+      },
+      "traversal": {
+        "p50": 0.16,
+        "p90": 0.38,
+        "max": 2.82
+      },
+      "render": {
+        "p50": 49.16,
+        "p90": 71.54,
+        "max": 102.21
+      },
+      "total": {
+        "p50": 123.03,
+        "p90": 202.34,
+        "max": 247.4
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 5.5,
+      "alloc_kb_per_key": 631,
+      "gc": 0,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 10,
+      "p50": 0.54,
+      "p90": 0.64,
+      "max": 0.66,
+      "total": 5.5
+    },
+    "focus": {
+      "bounds": "[694,621][962,1028]",
+      "label": "Radiolab Podcast | Full Episodes",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "home_up": {
+    "seconds": 15.1,
+    "summary": {
+      "frames": 173,
+      "janky": 173,
+      "p50": 77,
+      "p90": 133,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 88,
+      "slow_draw": 173,
+      "frame_deadline_missed": 173
+    },
+    "phases": {
+      "ui": {
+        "p50": 34.67,
+        "p90": 71.88,
+        "max": 116.55
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.01
+      },
+      "animation": {
+        "p50": 0.47,
+        "p90": 4.71,
+        "max": 47.4
+      },
+      "traversal": {
+        "p50": 0.19,
+        "p90": 0.5,
+        "max": 3.31
+      },
+      "render": {
+        "p50": 49.61,
+        "p90": 73.25,
+        "max": 99.46
+      },
+      "total": {
+        "p50": 118.65,
+        "p90": 196.59,
+        "max": 232.17
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 12.7,
+      "alloc_kb_per_key": 1001,
+      "gc": 1,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 14,
+      "p50": 1.07,
+      "p90": 1.63,
+      "max": 2.46,
+      "total": 17.5
+    },
+    "focus": {
+      "bounds": "[694,324][962,731]",
+      "label": "I Don't Usually Like Country, But...",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "home_row_end": {
+    "seconds": 22.6,
+    "summary": {
+      "frames": 137,
+      "janky": 137,
+      "p50": 85,
+      "p90": 121,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 70,
+      "slow_draw": 137,
+      "frame_deadline_missed": 137
+    },
+    "phases": {
+      "ui": {
+        "p50": 38.61,
+        "p90": 62.74,
+        "max": 93.67
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.32,
+        "p90": 1.56,
+        "max": 41.34
+      },
+      "traversal": {
+        "p50": 0.13,
+        "p90": 0.4,
+        "max": 4.34
+      },
+      "render": {
+        "p50": 50.65,
+        "p90": 67.98,
+        "max": 90.22
+      },
+      "total": {
+        "p50": 124.49,
+        "p90": 188.15,
+        "max": 223.25
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 5.7,
+      "alloc_kb_per_key": 200,
+      "gc": 0,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 22,
+      "count": 30,
+      "p50": 0.25,
+      "p90": 0.59,
+      "max": 1.48,
+      "total": 11.4
+    },
+    "focus": {
+      "bounds": "[1780,64][1876,160]",
+      "label": "Settings",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "home_after_row_end": {
+    "seconds": 3.8,
+    "summary": {
+      "frames": 0,
+      "janky": 0,
+      "p50": 4950,
+      "p90": 4950,
+      "p95": 4950,
+      "p99": 4950,
+      "slow_ui": 0,
+      "slow_draw": 0,
+      "frame_deadline_missed": 0
+    },
+    "phases": {
+      "sampled_frames": 0
+    },
+    "keys": {
+      "alloc_mb": 0.1,
+      "alloc_kb_per_key": 64,
+      "gc": 0,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 2,
+      "count": 2,
+      "p50": 0.48,
+      "p90": 0.53,
+      "max": 0.53,
+      "total": 1.0
+    },
+    "focus": {
+      "bounds": "[1780,64][1876,160]",
+      "label": "Settings",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "rail_toggle": {
+    "seconds": 44.2,
+    "summary": {
+      "frames": 298,
+      "janky": 298,
+      "p50": 73,
+      "p90": 121,
+      "p95": 133,
+      "p99": 150,
+      "slow_ui": 145,
+      "slow_draw": 297,
+      "frame_deadline_missed": 297
+    },
+    "phases": {
+      "ui": {
+        "p50": 29.16,
+        "p90": 56.39,
+        "max": 86.46
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.6,
+        "p90": 4.58,
+        "max": 39.87
+      },
+      "traversal": {
+        "p50": 0.31,
+        "p90": 1.38,
+        "max": 31.45
+      },
+      "render": {
+        "p50": 40.32,
+        "p90": 56.65,
+        "max": 74.47
+      },
+      "total": {
+        "p50": 106.96,
+        "p90": 142.28,
+        "max": 203.57
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 13.4,
+      "alloc_kb_per_key": 312,
+      "gc": 1,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 45,
+      "p50": 0.46,
+      "p90": 0.62,
+      "max": 2.34,
+      "total": 25.0
+    },
+    "focus": {
+      "bounds": "[214,324][482,731]",
+      "label": "Country Hotlist",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "library_down": {
+    "seconds": 10.2,
+    "summary": {
+      "frames": 64,
+      "janky": 42,
+      "p50": 25,
+      "p90": 40,
+      "p95": 46,
+      "p99": 53,
+      "slow_ui": 8,
+      "slow_draw": 21,
+      "frame_deadline_missed": 24
+    },
+    "phases": {
+      "ui": {
+        "p50": 3.08,
+        "p90": 18.15,
+        "max": 32.27
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.58,
+        "p90": 6.56,
+        "max": 25.8
+      },
+      "traversal": {
+        "p50": 0.21,
+        "p90": 0.3,
+        "max": 1.35
+      },
+      "render": {
+        "p50": 19.05,
+        "p90": 27.31,
+        "max": 31.33
+      },
+      "total": {
+        "p50": 31.05,
+        "p90": 54.96,
+        "max": 65.07
+      },
+      "sampled_frames": 64
+    },
+    "keys": {
+      "alloc_mb": 3.8,
+      "alloc_kb_per_key": 327,
+      "gc": 0,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 13,
+      "p50": 0.77,
+      "p90": 1.26,
+      "max": 1.35,
+      "total": 11.7
+    },
+    "focus": {
+      "bounds": "[220,841][772,945]",
+      "label": "Search",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "library_right": {
+    "seconds": 6.4,
+    "summary": {
+      "frames": 0,
+      "janky": 0,
+      "p50": 4950,
+      "p90": 4950,
+      "p95": 4950,
+      "p99": 4950,
+      "slow_ui": 0,
+      "slow_draw": 0,
+      "frame_deadline_missed": 0
+    },
+    "phases": {
+      "sampled_frames": 0
+    },
+    "keys": {
+      "alloc_mb": 0.4,
+      "alloc_kb_per_key": 86,
+      "gc": 0,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 6,
+      "count": 6,
+      "p50": 1.01,
+      "p90": 1.12,
+      "max": 1.18,
+      "total": 6.2
+    },
+    "focus": {
+      "bounds": "[220,841][772,945]",
+      "label": "Search",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "settings_down": {
+    "seconds": 11.1,
+    "summary": {
+      "frames": 161,
+      "janky": 145,
+      "p50": 42,
+      "p90": 77,
+      "p95": 93,
+      "p99": 150,
+      "slow_ui": 61,
+      "slow_draw": 113,
+      "frame_deadline_missed": 121
+    },
+    "phases": {
+      "ui": {
+        "p50": 14.47,
+        "p90": 41.26,
+        "max": 109.78
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.67,
+        "p90": 7.36,
+        "max": 29.83
+      },
+      "traversal": {
+        "p50": 0.21,
+        "p90": 1.49,
+        "max": 38.27
+      },
+      "render": {
+        "p50": 29.32,
+        "p90": 40.68,
+        "max": 122.26
+      },
+      "total": {
+        "p50": 70.43,
+        "p90": 103.98,
+        "max": 175.77
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 23.6,
+      "alloc_kb_per_key": 2015,
+      "gc": 2,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 13,
+      "p50": 0.48,
+      "p90": 0.79,
+      "max": 3.8,
+      "total": 9.8
+    },
+    "focus": {
+      "bounds": "[232,800][840,896]",
+      "label": "Updates",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "tab_switch": {
+    "seconds": 64.0,
+    "summary": {
+      "frames": 178,
+      "janky": 159,
+      "p50": 48,
+      "p90": 125,
+      "p95": 150,
+      "p99": 200,
+      "slow_ui": 63,
+      "slow_draw": 133,
+      "frame_deadline_missed": 136
+    },
+    "phases": {
+      "ui": {
+        "p50": 9.95,
+        "p90": 51.06,
+        "max": 310.56
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.65,
+        "p90": 5.47,
+        "max": 103.73
+      },
+      "traversal": {
+        "p50": 0.35,
+        "p90": 1.24,
+        "max": 23.24
+      },
+      "render": {
+        "p50": 32.83,
+        "p90": 86.99,
+        "max": 214.39
+      },
+      "total": {
+        "p50": 72.18,
+        "p90": 198.34,
+        "max": 397.91
+      },
+      "sampled_frames": 119
+    },
+    "keys": {
+      "alloc_mb": 19.1,
+      "alloc_kb_per_key": 407,
+      "gc": 1,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 11,
+      "count": 47,
+      "p50": 0.35,
+      "p90": 0.76,
+      "max": 3.62,
+      "total": 24.4
+    },
+    "focus": {
+      "bounds": "[1232,642][1840,738]",
+      "label": "While using the app",
+      "class": "android.widget.Button"
+    },
+    "window_focus": "mCurrentFocus=Window{4dc51be u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}"
+  },
+  "open_page": {
+    "seconds": 16.4,
+    "summary": {
+      "frames": 46,
+      "janky": 20,
+      "p50": 13,
+      "p90": 117,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 10,
+      "slow_draw": 19,
+      "frame_deadline_missed": 19
+    },
+    "phases": {
+      "ui": {
+        "p50": 0.52,
+        "p90": 61.46,
+        "max": 113.09
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.0,
+        "p90": 0.22,
+        "max": 62.04
+      },
+      "traversal": {
+        "p50": 0.21,
+        "p90": 0.33,
+        "max": 41.18
+      },
+      "render": {
+        "p50": 13.26,
+        "p90": 52.41,
+        "max": 112.19
+      },
+      "total": {
+        "p50": 14.0,
+        "p90": 162.93,
+        "max": 262.62
+      },
+      "sampled_frames": 46
+    },
+    "keys": {},
+    "focus": {
+      "bounds": "[296,17][1720,113]",
+      "label": "Search",
+      "class": "android.widget.EditText"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "idle_playing": {
+    "seconds": 10.6,
+    "summary": {
+      "frames": 23,
+      "janky": 23,
+      "p50": 24,
+      "p90": 27,
+      "p95": 31,
+      "p99": 34,
+      "slow_ui": 0,
+      "slow_draw": 23,
+      "frame_deadline_missed": 23
+    },
+    "phases": {
+      "ui": {
+        "p50": 0.81,
+        "p90": 1.16,
+        "max": 1.18
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.32,
+        "p90": 0.37,
+        "max": 0.4
+      },
+      "traversal": {
+        "p50": 0.28,
+        "p90": 0.52,
+        "max": 0.54
+      },
+      "render": {
+        "p50": 23.25,
+        "p90": 26.7,
+        "max": 36.07
+      },
+      "total": {
+        "p50": 24.65,
+        "p90": 27.72,
+        "max": 37.4
+      },
+      "sampled_frames": 23
+    },
+    "keys": {},
+    "focus": {
+      "bounds": "[214,324][482,731]",
+      "label": "Country Hotlist",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "home_playing": {
+    "seconds": 18.3,
+    "summary": {
+      "frames": 277,
+      "janky": 277,
+      "p50": 89,
+      "p90": 150,
+      "p95": 150,
+      "p99": 150,
+      "slow_ui": 137,
+      "slow_draw": 277,
+      "frame_deadline_missed": 277
+    },
+    "phases": {
+      "ui": {
+        "p50": 39.2,
+        "p90": 71.57,
+        "max": 135.12
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.03
+      },
+      "animation": {
+        "p50": 0.55,
+        "p90": 2.66,
+        "max": 48.65
+      },
+      "traversal": {
+        "p50": 0.22,
+        "p90": 0.82,
+        "max": 53.95
+      },
+      "render": {
+        "p50": 56.65,
+        "p90": 78.73,
+        "max": 112.25
+      },
+      "total": {
+        "p50": 132.59,
+        "p90": 206.69,
+        "max": 267.53
+      },
+      "sampled_frames": 120
+    },
+    "keys": {
+      "alloc_mb": 13.0,
+      "alloc_kb_per_key": 891,
+      "gc": 1,
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 16,
+      "p50": 0.97,
+      "p90": 1.22,
+      "max": 4.56,
+      "total": 18.7
+    },
+    "focus": {
+      "bounds": "[214,324][482,731]",
+      "label": "Country Hotlist",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  },
+  "library_idle_playing": {
+    "seconds": 8.6,
+    "summary": {
+      "frames": 19,
+      "janky": 1,
+      "p50": 10,
+      "p90": 12,
+      "p95": 18,
+      "p99": 18,
+      "slow_ui": 0,
+      "slow_draw": 1,
+      "frame_deadline_missed": 1
+    },
+    "phases": {
+      "ui": {
+        "p50": 0.99,
+        "p90": 1.14,
+        "max": 2.88
+      },
+      "input": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "max": 0.0
+      },
+      "animation": {
+        "p50": 0.26,
+        "p90": 0.32,
+        "max": 0.51
+      },
+      "traversal": {
+        "p50": 0.48,
+        "p90": 0.54,
+        "max": 1.49
+      },
+      "render": {
+        "p50": 9.9,
+        "p90": 11.07,
+        "max": 15.38
+      },
+      "total": {
+        "p50": 10.71,
+        "p90": 12.06,
+        "max": 18.62
+      },
+      "sampled_frames": 19
+    },
+    "keys": {
+      "focus_views": [
+        "rr"
+      ],
+      "unhandled": 0,
+      "count": 1,
+      "p50": 0.64,
+      "p90": 0.64,
+      "max": 0.64,
+      "total": 0.6
+    },
+    "focus": {
+      "bounds": "[314,169][418,257]",
+      "label": "B",
+      "class": "android.view.View"
+    },
+    "window_focus": "mCurrentFocus=Window{eeab674 u0 moe.rukamori.archivetune.debug/moe.rukamori.archivetune.debug.launcher.DefaultIconAlias}"
+  }
+}

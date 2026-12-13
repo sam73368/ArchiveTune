@@ -1,0 +1,257 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 30
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 322
+Event count: 805000000
+
+Overhead  Sample  Symbol
+4.35%     14      [kernel.kallsyms][+ffffffff8598a3b0]
+2.80%     9       [kernel.kallsyms][+ffffffff86631c4d]
+1.86%     6       [kernel.kallsyms][+ffffffff8662d470]
+1.55%     5       [kernel.kallsyms][+ffffffff85aa9d52]
+1.24%     4       art_jni_trampoline
+1.24%     4       icu_66::RegexMatcher::MatchChunkAt(int, signed char, UErrorCode&)
+1.24%     4       kotlin.jvm.internal.Intrinsics.areEqual
+1.24%     4       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::allocate(unsigned long, scudo::Chunk::Origin, unsigned long, bool)
+0.93%     3       [kernel.kallsyms][+ffffffff85bc6bad]
+0.93%     3       art_quick_alloc_object_initialized_region_tlab
+0.93%     3       art_quick_imt_conflict_trampoline
+0.93%     3       art_quick_lock_object
+0.93%     3       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::quarantineOrDeallocateChunk(void*, scudo::Chunk::UnpackedHeader*, unsigned long)
+0.62%     2       .xz1.get restrict
+0.62%     2       [kernel.kallsyms][+ffffffff859eb7c4]
+0.62%     2       [kernel.kallsyms][+ffffffff85e73562]
+0.62%     2       android.os.MessageQueue.removeMessages
+0.62%     2       android.view.ViewGroup.dispatchGetDisplayList
+0.62%     2       android.view.ViewRootImpl.doTraversal
+0.62%     2       android::Looper::pollInner(int)
+0.62%     2       art::InvokeMethod(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned int)
+0.62%     2       art_quick_alloc_object_resolved_region_tlab
+0.62%     2       art_quick_unlock_object
+0.62%     2       androidx.compose.runtime.collection.ScopeMap.add-impl
+0.62%     2       androidx.compose.runtime.CompositionLocalKt.compositionLocalWithHostDefaultOf$lambda$0 | androidx.compose.runtime.HostDefaultProviderKt.getLocalHostDefaultProvider | androidx.compose.ui.ComposedModifierKt.materializeImpl$lambda$0 | androidx.compose.ui.node.ComposeUiNode$Companion.ApplyOnDeactivatedNodeAssertion$lambda$0 (+39)
+0.62%     2       android.support.v4.os.ResultReceiver.describeContents [DEDUPED]
+0.62%     2       androidx.collection.MutableObjectIntMap.put | androidx.compose.runtime.CompositionImpl.getAreChildrenComposing | androidx.compose.runtime.CompositionImpl.observer | androidx.compose.runtime.CompositionImpl.recordReadOf (+6)
+0.62%     2       androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.getValue | androidx.compose.runtime.SnapshotMutableStateImpl.getValue
+0.62%     2       androidx.compose.runtime.GapComposer.endRestartGroup | androidx.compose.runtime.GapComposer.exitRecomposeScope | androidx.compose.runtime.GapComposer.getInserting | androidx.compose.runtime.RecomposeScopeImpl.end (+19)
+0.62%     2       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlinx.coroutines.internal.LockFreeLinkedListNode.correctPrev | kotlinx.coroutines.internal.LockFreeLinkedListNode.get_next$volatile$FU
+0.62%     2       androidx.collection.MutableScatterMap.adjustStorage$collection | androidx.collection.MutableScatterMap.dropDeletes$collection | androidx.collection.MutableScatterMap.findInsertIndex | androidx.collection.MutableScatterMap.initializeGrowth (+3)
+0.62%     2       androidx.collection.ScatterMap.get
+0.62%     2       androidx.collection.ObjectIntMap.getSize | androidx.collection.ObjectIntMap.isNotEmpty | androidx.collection.ObjectIntMapKt.mutableObjectIntMapOf | androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui (+14)
+0.31%     1       .bh2.get restrict
+0.31%     1       .nx5.get restrict
+0.31%     1       QuickImtConflictTrampoline
+0.31%     1       SkMatrix::invert(SkMatrix*) const
+0.31%     1       SkMatrix::postConcat(SkMatrix const&)
+0.31%     1       SkNoPixelsDevice::onSave()
+0.31%     1       [kernel.kallsyms][+ffffffff8584e501]
+0.31%     1       [kernel.kallsyms][+ffffffff8584e509]
+0.31%     1       [kernel.kallsyms][+ffffffff859e06da]
+0.31%     1       [kernel.kallsyms][+ffffffff859e7585]
+0.31%     1       [kernel.kallsyms][+ffffffff85a29991]
+0.31%     1       [kernel.kallsyms][+ffffffff85a5c6cb]
+0.31%     1       [kernel.kallsyms][+ffffffff85b7a4f5]
+0.31%     1       [kernel.kallsyms][+ffffffff85bab2dc]
+0.31%     1       [kernel.kallsyms][+ffffffff85bab340]
+0.31%     1       [kernel.kallsyms][+ffffffff85bab40b]
+0.31%     1       [kernel.kallsyms][+ffffffff85bab446]
+0.31%     1       [kernel.kallsyms][+ffffffff85bab484]
+0.31%     1       [kernel.kallsyms][+ffffffff85bb13a4]
+0.31%     1       [kernel.kallsyms][+ffffffff85bd3ba1]
+0.31%     1       [kernel.kallsyms][+ffffffff85be3d80]
+0.31%     1       [kernel.kallsyms][+ffffffff85c1d55b]
+0.31%     1       [kernel.kallsyms][+ffffffff85dda8ae]
+0.31%     1       [kernel.kallsyms][+ffffffff85ddc54b]
+0.31%     1       [kernel.kallsyms][+ffffffff85de1790]
+0.31%     1       [kernel.kallsyms][+ffffffff86243ee9]
+0.31%     1       [kernel.kallsyms][+ffffffff862dddf1]
+0.31%     1       [kernel.kallsyms][+ffffffff86631ac1]
+0.31%     1       [kernel.kallsyms][+ffffffff86631c10]
+0.31%     1       [kernel.kallsyms][+ffffffff86a0009d]
+0.31%     1       __kernel_vsyscall
+0.31%     1       __x86.get_pc_thunk.bx
+0.31%     1       android.app.WindowConfiguration.compareTo
+0.31%     1       android.graphics.BaseRecordingCanvas.drawTextRun
+0.31%     1       android.graphics.Canvas.translate
+0.31%     1       android.graphics.ColorSpace.get
+0.31%     1       android.graphics.Paint.getFlags
+0.31%     1       android.os.Looper.loop
+0.31%     1       android.os.MessageQueue.enqueueMessage
+0.31%     1       android.os.Trace.endSection
+0.31%     1       android.text.Layout$SpannedEllipsizer.getSpans
+0.31%     1       android.text.SpannableStringInternal.getSpans
+0.31%     1       android.text.StaticLayout$Builder.access$1000
+0.31%     1       android.text.StaticLayout.generate
+0.31%     1       android.text.TextLine.handleText
+0.31%     1       android.util.ArrayMap$1.colGetSize [DEDUPED]
+0.31%     1       android.util.ArrayMap.put
+0.31%     1       android.view.accessibility.AccessibilityManager.isEnabled
+0.31%     1       android::AndroidRuntime::getJNIEnv()
+0.31%     1       android::IPCThreadState::talkWithDriver(bool)
+0.31%     1       android::Parcel::Parcel()
+0.31%     1       android::Parcel::errorCheck() const
+0.31%     1       android::SkiaCanvas::translate(float, float)
+0.31%     1       android::SortedVector<android::key_value_pair_t<int, android::Looper::Request> >::do_compare(void const*, void const*) const
+0.31%     1       android::uirenderer::skiapipeline::SkiaRecordingCanvas::drawRenderNode(android::uirenderer::RenderNode*)
+0.31%     1       androidx.recyclerview.widget.c.getStateRestorationPolicy [DEDUPED]
+0.31%     1       art::ArtMethod::GetOatQuickMethodHeader(unsigned int)
+0.31%     1       art::ClassLinker::DoLookupResolvedType(art::dex::TypeIndex, art::ObjPtr<art::mirror::DexCache>, art::ObjPtr<art::mirror::ClassLoader>)
+0.31%     1       art::CodeInfo::GetStackMapForNativePcOffset(unsigned int, art::InstructionSet) const
+0.31%     1       art::GoToRunnable(art::Thread*)
+0.31%     1       art::IndirectReferenceTable::Add(art::IRTSegmentState, art::ObjPtr<art::mirror::Object>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*)
+0.31%     1       art::JNI<false>::GetStringLength(_JNIEnv*, _jstring*)
+0.31%     1       art::JNI<false>::SetIntField(_JNIEnv*, _jobject*, _jfieldID*, int)
+0.31%     1       art::JniMethodFastStart(art::Thread*)
+0.31%     1       art::LinkFieldsComparator::operator()(art::ArtField*, art::ArtField*)
+0.31%     1       art::Monitor::MonitorEnter(art::Thread*, art::ObjPtr<art::mirror::Object>, bool)
+0.31%     1       art::Monitor::MonitorExit(art::Thread*, art::ObjPtr<art::mirror::Object>)
+0.31%     1       art::ReadBarrier::Mark(art::mirror::Object*)
+0.31%     1       art::Reference_getReferent(_JNIEnv*, _jobject*)
+0.31%     1       art::ResolveVerifyAndClinit(art::dex::TypeIndex, art::ArtMethod*, art::Thread*, bool, bool)
+0.31%     1       art::System_arraycopy(_JNIEnv*, _jclass*, _jobject*, int, _jobject*, int, int)
+0.31%     1       art::gc::Heap::NotifyNativeAllocations(_JNIEnv*)
+0.31%     1       art::gc::ReferenceProcessor::GetReferent(art::Thread*, art::ObjPtr<art::mirror::Reference>)
+0.31%     1       art::gc::space::ContinuousSpace::Contains(art::mirror::Object const*) const
+0.31%     1       art::gc::space::RegionSpace::AllocNewTlab(art::Thread*, unsigned int, unsigned int*)
+0.31%     1       art::mirror::Class::DescriptorEquals(char const*)
+0.31%     1       art::x86::X86Context::FillCalleeSaves(unsigned char*, art::QuickMethodFrameInfo const&)
+0.31%     1       art::x86::X86Context::SetGPR(unsigned int, unsigned int)
+0.31%     1       artInstanceOfFromCode
+0.31%     1       art_quick_ldiv
+0.31%     1       art_quick_read_barrier_mark_reg00
+0.31%     1       art_quick_read_barrier_mark_reg07
+0.31%     1       atrace_get_enabled_tags
+0.31%     1       bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+0.31%     1       com.android.internal.util.ArrayUtils.emptyArray
+0.31%     1       icu_66::RegexCompile::appendOp(int, int)
+0.31%     1       icu_66::RegexCompile::compile(UText*, UParseError&, UErrorCode&)
+0.31%     1       icu_66::RegexCompile::handleCloseParen()
+0.31%     1       icu_66::RegexMatcher::start(int, UErrorCode&) const
+0.31%     1       icu_66::RuleBasedBreakIterator::setText(UText*, UErrorCode&)
+0.31%     1       icu_66::UVector32::setElementAt(int, int)
+0.31%     1       icu_66::UnicodeSet::add(int)
+0.31%     1       icu_66::UnicodeSet::add(int, int)
+0.31%     1       icu_66::UnicodeSet::getRangeCount() const
+0.31%     1       java.lang.AbstractStringBuilder.append
+0.31%     1       java.lang.Class.isAssignableFrom
+0.31%     1       java.lang.Object.hashCode
+0.31%     1       java.lang.String.equals
+0.31%     1       java.lang.String.getChars
+0.31%     1       java.lang.StringBuffer.<init> [DEDUPED]
+0.31%     1       java.lang.StringBuilder.append
+0.31%     1       java.lang.System.identityHashCode
+0.31%     1       java.lang.ThreadLocal.getMap
+0.31%     1       java.util.AbstractList$Itr.next
+0.31%     1       java.util.AbstractList.equals
+0.31%     1       java.util.ArrayList.add
+0.31%     1       java.util.ArrayList.get
+0.31%     1       java.util.Arrays.fill
+0.31%     1       java.util.LinkedHashMap.get
+0.31%     1       java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl.set
+0.31%     1       java.util.concurrent.atomic.AtomicReference.getAndSet
+0.31%     1       java.util.concurrent.atomic.AtomicReferenceArray.set
+0.31%     1       java.util.regex.Matcher.reset
+0.31%     1       libcore.io.Memory.peekShort
+0.31%     1       memmove_generic
+0.31%     1       memset_generic
+0.31%     1       minikin::Layout::doLayoutWord(unsigned short const*, unsigned int, unsigned int, unsigned int, bool, minikin::MinikinPaint const&, unsigned int, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::Layout*, float*)
+0.31%     1       minikin::isWordBreakBefore(unsigned short)
+0.31%     1       androidx.compose.foundation.layout.BoxKt.Box | androidx.compose.foundation.layout.SizeKt.fillMaxSize$default | androidx.compose.runtime.ComposablesKt.ReusableComposeNode | androidx.compose.runtime.ComposablesKt.getCurrentCompositeKeyHashCode (+43)
+0.31%     1       org.json.JSONException.<init> | org.json.JSONObject.stringToValue | org.json.JSONTokener.end | org.json.JSONTokener.next (+4)
+0.31%     1       com.typesafe.config.impl.SimpleIncluder$Proxy.withFallback [DEDUPED]
+0.31%     1       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.node.DelegatableNodeKt.access$addLayoutNodeChildren | androidx.compose.ui.node.DelegatableNodeKt.addLayoutNodeChildren | androidx.compose.ui.node.DelegatableNodeKt.getChildren (+2)
+0.31%     1       kotlinx.coroutines.internal.ThreadContextKt.updateThreadContext
+0.31%     1       androidx.compose.ui.graphics.AndroidPaint.getAlpha | androidx.compose.ui.graphics.AndroidPaint.getShader | androidx.compose.ui.graphics.AndroidPaint_androidKt.getNativeAlpha | androidx.compose.ui.graphics.Color$Companion.getBlack-0d7_KjU (+6)
+0.31%     1       androidx.compose.runtime.internal.SnapshotThreadLocal.set | androidx.compose.runtime.internal.ThreadMap.trySet | androidx.compose.runtime.internal.Thread_androidKt.getMainThreadId
+0.31%     1       androidx.compose.runtime.composer.gapbuffer.SlotWriter.moveSlotGapTo
+0.31%     1       androidx.compose.runtime.composer.gapbuffer.SlotTableKt.access$groupSize | androidx.compose.runtime.composer.gapbuffer.SlotTableKt.access$updateGroupSize | androidx.compose.runtime.composer.gapbuffer.SlotTableKt.groupSize | androidx.compose.runtime.composer.gapbuffer.SlotTableKt.updateGroupSize (+2)
+0.31%     1       androidx.compose.runtime.composer.gapbuffer.SlotWriter.auxIndex | androidx.compose.runtime.composer.gapbuffer.SlotWriter.groupAux
+0.31%     1       androidx.compose.foundation.text.TextFieldScrollerPosition.Saver$lambda$0 | androidx.compose.foundation.text.TextFieldScrollerPosition.getOffset | androidx.compose.foundation.text.TextFieldScrollerPosition.getOrientation | androidx.compose.material3.SwipeToDismissBoxState$Companion.Saver$lambda$0 (+36)
+0.31%     1       androidx.appfunctions.AppFunctionServiceDelegate$buildAppFunctionContext$1.<init> | androidx.appfunctions.AppFunctionServiceDelegate$unsafeInvokeFunction$result$1.invokeSuspend | androidx.appfunctions.AppFunctionServiceDelegate.access$buildAppFunctionContext | androidx.appfunctions.AppFunctionServiceDelegate.access$getAggregatedInvoker$p (+132)
+0.31%     1       androidx.compose.foundation.text.selection.SelectionManager_androidKt.selectionMagnifier$lambda$0$4$0$0 | androidx.compose.foundation.text.selection.TextFieldSelectionManager_androidKt.textFieldMagnifier$lambda$0$4$0$0 | androidx.compose.material3.ProgressIndicatorKt.CircularProgressIndicator_IyT6zlY$lambda$2$0 | androidx.compose.material3.ProgressIndicatorKt.LinearProgressIndicator_GJbTh5U$lambda$2$0 (+19)
+0.31%     1       androidx.compose.ui.focus.FocusRestorerElement.hashCode [DEDUPED]
+0.31%     1       androidx.compose.runtime.collection.ScopeMap.removeScope-impl
+0.31%     1       coil3.compose.AsyncImagePainter$State$Error.getResult | coil3.compose.AsyncImagePainter$State$Success.getResult | coil3.compose.AsyncImagePainter.access$updateState | coil3.compose.AsyncImagePainter.setPainter (+6)
+0.31%     1       androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableList.SmallPersistentVector.indexOf
+0.31%     1       androidx.compose.runtime.snapshots.SnapshotIdSet.get
+0.31%     1       androidx.compose.animation.core.SuspendAnimationKt.callWithFrameNanos$lambda$0 | androidx.compose.material3.SearchBarDefaults.InputField$lambda$29$0 | androidx.compose.material3.SwipeToDismissBoxState$Companion.Saver$lambda$3 | androidx.compose.runtime.snapshots.SnapshotKt.getLock (+13)
+0.31%     1       kotlin.ResultKt.createFailure | kotlin.coroutines.jvm.internal.Boxing.boxBoolean | kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator.access$onClosedHasNextNoWaiterSuspend | kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator.access$setContinuation$p (+20)
+0.31%     1       kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator.next | kotlinx.coroutines.channels.BufferedChannel.access$getReceiveException | kotlinx.coroutines.channels.BufferedChannelKt.access$getNO_RECEIVE_RESULT$p | kotlinx.coroutines.channels.BufferedChannelKt.getCHANNEL_CLOSED
+0.31%     1       kotlinx.coroutines.CancellableContinuationImpl.resumedState
+0.31%     1       kotlinx.coroutines.CancellableContinuationImpl.getState$kotlinx_coroutines_core | kotlinx.coroutines.CancellableContinuationImpl.get_state$volatile$FU
+0.31%     1       kotlinx.coroutines.CancellableContinuationImpl.tryResume
+0.31%     1       androidx.collection.MutableObjectIntMap.adjustStorage$collection | androidx.collection.MutableObjectIntMap.dropDeletes$collection | androidx.collection.MutableObjectIntMap.findIndex | androidx.collection.MutableObjectIntMap.initializeGrowth (+3)
+0.31%     1       androidx.compose.runtime.snapshots.Snapshot$Companion.getCurrent | androidx.compose.runtime.snapshots.SnapshotKt.current | androidx.compose.runtime.snapshots.SnapshotKt.getLock
+0.31%     1       androidx.compose.runtime.snapshots.SnapshotKt.readable | androidx.compose.runtime.snapshots.SnapshotKt.valid | androidx.compose.runtime.snapshots.StateRecord.getNext$runtime | androidx.compose.runtime.snapshots.StateRecord.getSnapshotId$runtime
+0.31%     1       kotlin.ResultKt.createFailure | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith
+0.31%     1       kotlinx.coroutines.flow.internal.SafeCollectorKt$emitFun$1.invoke
+0.31%     1       androidx.compose.runtime.Recomposer.broadcastFrameClock$lambda$0 | androidx.compose.runtime.Recomposer.nextFrameEndCallbackQueue$lambda$0
+0.31%     1       androidx.compose.animation.core.TargetBasedAnimation.getTargetValue | androidx.compose.animation.core.TargetBasedAnimation.getTypeConverter | androidx.compose.animation.core.TargetBasedAnimation.getValueFromNanos | androidx.compose.animation.core.TwoWayConverterImpl.getConvertFromVector
+0.31%     1       androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY | androidx.compose.ui.graphics.layer.GraphicsLayer.recordInternal | androidx.compose.ui.graphics.layer.GraphicsLayer.setPosition-VbeCjmY | androidx.compose.ui.graphics.layer.GraphicsLayer.setSize-ozmzZPI
+0.31%     1       androidx.appfunctions.AppFunctionException.toPlatformClass | androidx.appfunctions.AppFunctionService$onExecuteFunction$functionExecutionJob$1.invokeSuspend | androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1.invokeSuspend | androidx.compose.animation.core.MutationInterruptedException.<init> (+62)
+0.31%     1       androidx.collection.MutableObjectList.add
+0.31%     1       kotlinx.coroutines.CancellableContinuationKt.getOrCreateCancellableContinuation
+0.31%     1       androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getDidOverflow$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getLayoutSize-YbymL2g$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getParagraph$foundation | androidx.compose.foundation.text.modifiers.TextStringSimpleNode$TextSubstitutionValue.getLayoutCache (+23)
+0.31%     1       androidx.compose.foundation.lazy.LazyListState$remeasurementModifier$1.onRemeasurementAvailable | androidx.compose.foundation.lazy.LazyListState.access$setRemeasurement$p | androidx.compose.foundation.lazy.grid.LazyGridState$remeasurementModifier$1.onRemeasurementAvailable | androidx.compose.foundation.lazy.grid.LazyGridState.access$setRemeasurement$p (+23)
+0.31%     1       androidx.compose.ui.layout.ApproachMeasureScopeImpl$layout$1.getWidth | androidx.compose.ui.node.LookaheadCapablePlaceable$layout$1.getWidth
+0.31%     1       kotlin.ResultKt.createFailure | kotlinx.coroutines.CancellableContinuationImpl.takeState$kotlinx_coroutines_core | kotlinx.coroutines.DispatchedTaskKt.resume
+0.31%     1       androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.assign
+0.31%     1       androidx.compose.runtime.CompositionImpl.addPendingInvalidationsLocked | androidx.compose.runtime.collection.ScatterSetWrapper.getSet$runtime
+0.31%     1       androidx.compose.runtime.CompositionImpl.applyChangesInLocked | androidx.compose.runtime.PausedCompositionImpl.getPausableApplier$runtime | androidx.compose.runtime.PausedCompositionImpl.getRememberManager$runtime | androidx.compose.runtime.composer.gapbuffer.changelist.ChangeList.execute (+4)
+0.31%     1       androidx.compose.runtime.CompositionImpl.invalidate | androidx.compose.runtime.CompositionImpl.isComposing | androidx.compose.runtime.CompositionImpl.observer | androidx.compose.runtime.CompositionImpl.tryImminentInvalidation (+6)
+0.31%     1       androidx.compose.runtime.SnapshotMutableLongStateImpl$LongStateStateRecord.getValue | androidx.compose.runtime.SnapshotMutableLongStateImpl$LongStateStateRecord.setValue | androidx.compose.runtime.SnapshotMutableLongStateImpl.setLongValue | androidx.compose.runtime.snapshots.Snapshot$Companion.getCurrent (+1)
+0.31%     1       androidx.compose.animation.ChangeSize.getClip | androidx.compose.animation.ColorVectorConverterKt$ColorToVector$1.invoke | androidx.compose.animation.DeferredEnterExitTransitionKt.getModifierLocalSharedMutableTransformState | androidx.compose.animation.EnterExitTransitionKt.createGraphicsLayerBlock (+20)
+0.31%     1       androidx.compose.runtime.Recomposer.onNewFrameAwaiter
+0.31%     1       androidx.compose.runtime.Recomposer.clearKnownCompositionsLocked | androidx.compose.runtime.Recomposer.deriveStateLocked | androidx.compose.runtime.collection.MultiValueMap.isNotEmpty-impl | androidx.compose.runtime.collection.MutableVector.getSize (+3)
+0.31%     1       androidx.compose.runtime.composer.gapbuffer.GapAnchor.toIndexFor | androidx.compose.runtime.composer.gapbuffer.SlotWriter.getCurrentGroup | androidx.compose.runtime.composer.gapbuffer.SlotWriter.node | androidx.compose.runtime.composer.gapbuffer.SlotWriter.updateNode (+5)
+0.31%     1       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable.getMeasurementConstraints-msEJaDk | androidx.compose.ui.node.InnerNodeCoordinator.getLookaheadDelegate | androidx.compose.ui.node.InnerNodeCoordinator.measure-BRTryo0 (+7)
+0.31%     1       androidx.glance.GlanceModifier$Element.any [DEDUPED]
+0.31%     1       androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.getValue | androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.setValue | androidx.compose.runtime.SnapshotMutableStateImpl.getPolicy | androidx.compose.runtime.SnapshotMutableStateImpl.setValue (+2)
+0.31%     1       androidx.compose.runtime.GapComposerKt.findLocation | androidx.compose.runtime.Invalidation.getLocation
+0.31%     1       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui | androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui (+16)
+0.31%     1       org.java_websocket.AbstractWebSocket$1.<init> | r8.AbstractWebSocket$1.<init> [DEDUPED]
+0.31%     1       kotlinx.coroutines.channels.BufferedChannel.expandBuffer | kotlinx.coroutines.channels.BufferedChannel.getBufferEnd$volatile$FU | kotlinx.coroutines.channels.BufferedChannel.getBufferEndSegment$volatile$FU | kotlinx.coroutines.channels.BufferedChannel.updateCellExpandBuffer (+10)
+0.31%     1       androidx.compose.runtime.GapComposer$CompositionContextImpl.reportRemovedComposition$runtime | androidx.compose.runtime.GapComposer.access$getParentContext$p
+0.31%     1       kotlin.reflect.jvm.internal.ReflectProperties$LazySoftVal.invoke
+0.31%     1       androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableList.AbstractPersistentList.remove | androidx.compose.runtime.snapshots.Snapshot$Companion.getCurrent | androidx.compose.runtime.snapshots.SnapshotKt.getLock | androidx.compose.runtime.snapshots.SnapshotStateList.getFirstStateRecord (+5)
+0.31%     1       androidx.compose.runtime.collection.MutableVector$MutableVectorList.getSize | androidx.compose.runtime.collection.MutableVector$MutableVectorList.size | androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable$PlacementScope.place-70tqf50 (+33)
+0.31%     1       androidx.compose.runtime.GapComposer$derivedStateObserver$1.start | androidx.compose.runtime.GapComposer.access$getChildrenComposing$p | androidx.compose.runtime.GapComposer.access$setChildrenComposing$p | androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap$derivedStateObserver$1.start (+2)
+0.31%     1       androidx.compose.ui.graphics.layer.GraphicsLayerV29.draw
+0.31%     1       androidx.compose.ui.node.LookaheadCapablePlaceable.layout
+0.31%     1       androidx.compose.ui.graphics.Color$Companion.getTransparent-0d7_KjU | androidx.compose.ui.graphics.Color$Companion.getUnspecified-0d7_KjU | androidx.compose.ui.graphics.Color.access$getTransparent$cp | androidx.compose.ui.graphics.Color.access$getUnspecified$cp (+118)
+0.31%     1       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable.getMeasurementConstraints-msEJaDk | androidx.compose.ui.node.AlignmentLines.getDirty$ui | androidx.compose.ui.node.AlignmentLines.getUsedDuringParentLayout$ui (+20)
+0.31%     1       androidx.compose.runtime.GapComposer.getInserting | androidx.compose.runtime.GapComposer.getReader$runtime | androidx.compose.runtime.GapComposer.updateValue | androidx.compose.runtime.composer.gapbuffer.SlotReader.getGroupSlotIndex (+13)
+0.31%     1       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlinx.coroutines.JobSupport.promoteSingleToNodeList | kotlinx.coroutines.NodeList.<init> | kotlinx.coroutines.internal.LockFreeLinkedListHead.<init>
+0.31%     1       kotlinx.coroutines.JobSupport.createCauseException | kotlinx.coroutines.JobSupport.getChildJobCancellationCause
+0.31%     1       androidx.compose.runtime.DerivedSnapshotState$ResultRecord.getCurrentValue | androidx.compose.runtime.DerivedSnapshotState.getPolicy | androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.runtime.collection.ScatterSetWrapper.getSet$runtime (+3)
+0.31%     1       androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.removeScopeIf
+0.31%     1       kotlinx.coroutines.flow.StateFlowImpl.getValue | kotlinx.coroutines.flow.StateFlowImpl.get_state$volatile$FU
+0.31%     1       java.util.concurrent.atomic.AtomicReference.compareAndSet | kotlinx.coroutines.flow.StateFlowImpl.get_state$volatile$FU | kotlinx.coroutines.flow.StateFlowImpl.updateState | kotlinx.coroutines.flow.StateFlowSlot.makePending (+2)
+0.31%     1       androidx.collection.MutableIntSet.findFirstAvailableSlot [DEDUPED]
+0.31%     1       androidx.collection.ScatterMap.contains [DEDUPED]
+0.31%     1       androidx.navigation.NavArgument$Builder.setIsNullable | androidx.navigation.NavArgument$Builder.setType | androidx.navigation.NavArgumentBuilder.setNullable | androidx.navigation.NavArgumentBuilder.setType (+39)
+0.31%     1       androidx.compose.ui.layout.ApproachMeasureScopeImpl.getApproachMeasureRequired$ui | androidx.compose.ui.layout.ApproachMeasureScopeImpl.getApproachNode | androidx.compose.ui.layout.Placeable.getMeasuredSize-YbymL2g | androidx.compose.ui.node.LayoutModifierNodeCoordinator.getLookaheadDelegate (+10)
+0.31%     1       androidx.compose.ui.graphics.Color$Companion.getUnspecified-0d7_KjU | androidx.compose.ui.graphics.Color.access$getUnspecified$cp | androidx.compose.ui.graphics.vector.ImageVector$Builder.<init> | androidx.compose.ui.graphics.vector.ImageVectorKt.access$push (+1)
+0.31%     1       androidx.compose.foundation.shape.CornerBasedShape.createOutline-Pq9zytI | r8.CornerBasedShape.createOutline-Pq9zytI
+0.31%     1       androidx.collection.ScatterSet.isNotEmpty
+0.31%     1       kotlin.collections.CollectionsKt__MutableCollectionsJVMKt.sortWith
+0.31%     1       androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui | androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui | androidx.compose.ui.Modifier$Node.getNode (+8)
+0.31%     1       androidx.compose.ui.graphics.drawscope.CanvasDrawScope$drawContext$1.setGraphicsLayer | androidx.compose.ui.graphics.drawscope.CanvasDrawScope.getDrawContext | androidx.compose.ui.graphics.layer.GraphicsLayer.getShadowElevation | androidx.compose.ui.node.NodeCoordinator.draw (+2)
+0.31%     1       androidx.compose.foundation.CombinedClickableNode.cancelInput | kotlinx.coroutines.Job$DefaultImpls.cancel$default | kotlinx.coroutines.Job.cancel$default
+0.31%     1       androidx.compose.ui.graphics.AndroidCanvas.save
+0.31%     1       androidx.compose.runtime.internal.AwaiterQueue.addAwaiter | androidx.compose.runtime.internal.AwaiterQueue.fail | kotlin.jvm.internal.Ref$IntRef.<init>
+0.31%     1       androidx.compose.ui.node.LayoutNode.get_children$ui | androidx.compose.ui.node.MutableVectorWithMutationTracking.getVector
+0.31%     1       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.node.LayoutNode.getLayoutState$ui | androidx.compose.ui.node.LayoutNode.getOuterCoordinator$ui | androidx.compose.ui.node.LayoutNode.getRectListIndex$ui (+7)
+0.31%     1       androidx.collection.ObjectList.getSize | androidx.compose.ui.Actual_jvmAndAndroidKt.areObjectsOfSameType | androidx.compose.ui.CombinedModifier.getInner$ui | androidx.compose.ui.CombinedModifier.getOuter$ui (+27)
+0.31%     1       androidx.compose.ui.node.LayoutNode.draw$ui | androidx.compose.ui.node.LayoutNode.getOuterCoordinator$ui | androidx.compose.ui.node.NodeChain.getOuterCoordinator$ui
+0.31%     1       androidx.compose.runtime.composer.gapbuffer.GapAnchor.getLocation$runtime | androidx.compose.runtime.composer.gapbuffer.SlotTableKt.search
+0.31%     1       androidx.compose.ui.CombinedModifier.all
+0.31%     1       scudo::HybridMutex::tryLock()
+0.31%     1       scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::refill(scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::PerClass*, unsigned long)
+0.31%     1       scudo_malloc
+0.31%     1       sk_fill_path(SkPath const&, SkIRect const&, SkBlitter*, int, int, int, bool)
+0.31%     1       std::__1::__hash_iterator<std::__1::__hash_node<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, void*>*> std::__1::__hash_table<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::HashForEntry, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::EqualityForHashedEntries, std::__1::allocator<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*> >::find<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*>(android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry* const&)
+0.31%     1       std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, void*>*>, bool> std::__1::__hash_table<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::HashForEntry, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::EqualityForHashedEntries, std::__1::allocator<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*> >::__emplace_unique_key_args<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*>(android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry* const&, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*&&)
+0.31%     1       std::__1::vector<float, std::__1::allocator<float> >::__append(unsigned int, float const&)
+0.31%     1       u_charType_66
+0.31%     1       utext_setup_66

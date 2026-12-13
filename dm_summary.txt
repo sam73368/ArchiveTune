@@ -1,0 +1,5 @@
+dex=4 hot=104533 total=202005
+classes.dex hot=31238 methods=65411 checksum=d4b92048
+classes2.dex hot=24837 methods=58512 checksum=4e715266
+classes3.dex hot=45737 methods=48558 checksum=3c7405f6
+classes4.dex hot=2721 methods=29524 checksum=754b99c6

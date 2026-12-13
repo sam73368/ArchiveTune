@@ -1,0 +1,51 @@
+--------- beginning of main
+12-13 19:44:55.513  3672  3672 I TvPerf  : key=21 us=273 handled=true focus=rr alloc_kb=280556 gc=11
+12-13 19:44:56.074  3672  3672 I TvPerf  : key=21 us=261 handled=true focus=rr alloc_kb=280588 gc=11
+12-13 19:44:56.623  3672  3672 I TvPerf  : key=21 us=294 handled=true focus=rr alloc_kb=280604 gc=11
+12-13 19:44:57.188  3672  3672 I TvPerf  : key=21 us=332 handled=true focus=rr alloc_kb=280636 gc=11
+12-13 19:44:57.737  3672  3672 I TvPerf  : key=21 us=297 handled=true focus=rr alloc_kb=280652 gc=11
+12-13 19:44:58.304  3672  3672 I TvPerf  : key=21 us=267 handled=true focus=rr alloc_kb=280684 gc=11
+12-13 19:44:59.896  3672  3672 I TvPerf  : key=19 us=757 handled=true focus=rr alloc_kb=280768 gc=11
+12-13 19:45:00.460  3672  3672 I TvPerf  : key=19 us=707 handled=true focus=rr alloc_kb=281696 gc=11
+12-13 19:45:01.018  3672  3672 I TvPerf  : key=19 us=655 handled=true focus=rr alloc_kb=282640 gc=11
+12-13 19:45:01.586  3672  3672 I TvPerf  : key=19 us=327 handled=false focus=rr alloc_kb=283552 gc=11
+12-13 19:45:02.143  3672  3672 I TvPerf  : key=19 us=308 handled=false focus=rr alloc_kb=283584 gc=11
+12-13 19:45:02.723  3672  3672 I TvPerf  : key=23 us=134 handled=true focus=rr alloc_kb=283616 gc=11
+12-13 19:45:02.725  3672  3672 I TvPerf  : route=home alloc_kb=283648 gc=11
+12-13 19:45:05.941  3672  3672 I TvPerf  : key=21 us=470 handled=true focus=rr alloc_kb=286448 gc=12
+12-13 19:45:06.501  3672  3672 I TvPerf  : key=21 us=327 handled=true focus=rr alloc_kb=286496 gc=12
+12-13 19:45:07.051  3672  3672 I TvPerf  : key=21 us=380 handled=true focus=rr alloc_kb=286544 gc=12
+12-13 19:45:07.613  3672  3672 I TvPerf  : key=21 us=303 handled=true focus=rr alloc_kb=286576 gc=12
+12-13 19:45:08.165  3672  3672 I TvPerf  : key=21 us=347 handled=true focus=rr alloc_kb=286624 gc=12
+12-13 19:45:08.733  3672  3672 I TvPerf  : key=21 us=333 handled=true focus=rr alloc_kb=286656 gc=12
+12-13 19:45:09.310  3672  3672 I TvPerf  : key=19 us=1466 handled=true focus=rr alloc_kb=286704 gc=12
+12-13 19:45:09.882  3672  3672 I TvPerf  : key=19 us=414 handled=false focus=rr alloc_kb=287472 gc=12
+12-13 19:45:10.434  3672  3672 I TvPerf  : key=19 us=339 handled=false focus=rr alloc_kb=287520 gc=12
+12-13 19:45:10.995  3672  3672 I TvPerf  : key=19 us=237 handled=false focus=rr alloc_kb=287568 gc=12
+12-13 19:45:11.546  3672  3672 I TvPerf  : key=19 us=338 handled=false focus=rr alloc_kb=287600 gc=12
+12-13 19:45:12.117  3672  3672 I TvPerf  : key=20 us=757 handled=true focus=rr alloc_kb=287648 gc=12
+12-13 19:45:12.839  3672  3672 I TvPerf  : key=20 us=861 handled=true focus=rr alloc_kb=288448 gc=12
+12-13 19:45:13.567  3672  3672 I TvPerf  : key=23 us=154 handled=true focus=rr alloc_kb=289168 gc=12
+12-13 19:45:13.574  3672  3672 I TvPerf  : route=search alloc_kb=289520 gc=12
+12-13 19:45:16.716  3672  3672 I TvPerf  : key=21 us=783 handled=true focus=rr alloc_kb=292424 gc=12
+12-13 19:45:17.291  3672  3672 I TvPerf  : key=21 us=347 handled=true focus=rr alloc_kb=293384 gc=12
+12-13 19:45:17.841  3672  3672 I TvPerf  : key=21 us=377 handled=true focus=rr alloc_kb=293416 gc=12
+12-13 19:45:18.407  3672  3672 I TvPerf  : key=21 us=389 handled=true focus=rr alloc_kb=293464 gc=12
+--------- beginning of system
+12-13 19:45:18.956  3672  3672 I TvPerf  : key=21 us=328 handled=true focus=rr alloc_kb=293528 gc=12
+12-13 19:45:19.516  3672  3672 I TvPerf  : key=21 us=377 handled=true focus=rr alloc_kb=293560 gc=12
+12-13 19:45:20.080  3672  3672 I TvPerf  : key=19 us=328 handled=false focus=rr alloc_kb=293608 gc=12
+12-13 19:45:20.642  3672  3672 I TvPerf  : key=19 us=317 handled=false focus=rr alloc_kb=293656 gc=12
+12-13 19:45:21.192  3672  3672 I TvPerf  : key=19 us=315 handled=false focus=rr alloc_kb=293688 gc=12
+12-13 19:45:21.753  3672  3672 I TvPerf  : key=19 us=409 handled=false focus=rr alloc_kb=293736 gc=12
+12-13 19:45:22.304  3672  3672 I TvPerf  : key=19 us=337 handled=false focus=rr alloc_kb=293784 gc=12
+12-13 19:45:22.877  3672  3672 I TvPerf  : key=20 us=677 handled=true focus=rr alloc_kb=293832 gc=12
+12-13 19:45:23.589  3672  3672 I TvPerf  : key=23 us=129 handled=true focus=rr alloc_kb=294632 gc=12
+12-13 19:45:26.742  3672  3672 I TvPerf  : key=21 us=622 handled=true focus=rr alloc_kb=297816 gc=12
+12-13 19:45:27.314  3672  3672 I TvPerf  : key=21 us=558 handled=true focus=rr alloc_kb=298840 gc=12
+12-13 19:45:27.866  3672  3672 I TvPerf  : key=21 us=556 handled=true focus=rr alloc_kb=298904 gc=12
+12-13 19:45:28.424  3672  3672 I TvPerf  : key=21 us=493 handled=true focus=rr alloc_kb=298968 gc=12
+12-13 19:45:28.974  3672  3672 I TvPerf  : key=21 us=523 handled=true focus=rr alloc_kb=299016 gc=12
+12-13 19:45:29.537  3672  3672 I TvPerf  : key=21 us=528 handled=true focus=rr alloc_kb=299064 gc=12
+12-13 19:45:30.103  3672  3672 I TvPerf  : key=19 us=1056 handled=true focus=rr alloc_kb=299160 gc=12
+12-13 19:45:30.661  3672  3672 I TvPerf  : key=19 us=3615 handled=true focus=rr alloc_kb=300104 gc=12

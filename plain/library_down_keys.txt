@@ -1,0 +1,14 @@
+--------- beginning of main
+12-13 19:55:09.656 13055 13055 I TvPerf  : key=22 us=831 handled=true focus=rr alloc_kb=238880 gc=8
+12-13 19:55:13.323 13055 13055 I TvPerf  : key=20 us=833 handled=true focus=rr alloc_kb=239156 gc=8
+12-13 19:55:13.959 13055 13055 I TvPerf  : key=20 us=715 handled=true focus=rr alloc_kb=239348 gc=8
+12-13 19:55:14.590 13055 13055 I TvPerf  : key=20 us=774 handled=true focus=rr alloc_kb=239508 gc=8
+12-13 19:55:15.217 13055 13055 I TvPerf  : key=20 us=869 handled=true focus=rr alloc_kb=239732 gc=8
+12-13 19:55:15.845 13055 13055 I TvPerf  : key=20 us=915 handled=true focus=rr alloc_kb=239940 gc=8
+12-13 19:55:16.481 13055 13055 I TvPerf  : key=20 us=852 handled=true focus=rr alloc_kb=240148 gc=8
+12-13 19:55:17.126 13055 13055 I TvPerf  : key=20 us=835 handled=true focus=rr alloc_kb=240340 gc=8
+12-13 19:55:17.767 13055 13055 I TvPerf  : key=20 us=1152 handled=true focus=rr alloc_kb=240548 gc=8
+12-13 19:55:18.415 13055 13055 I TvPerf  : key=20 us=1625 handled=true focus=rr alloc_kb=240788 gc=8
+12-13 19:55:19.068 13055 13055 I TvPerf  : key=20 us=1428 handled=true focus=rr alloc_kb=241476 gc=8
+12-13 19:55:19.699 13055 13055 I TvPerf  : key=20 us=1332 handled=true focus=rr alloc_kb=242148 gc=8
+12-13 19:55:20.356 13055 13055 I TvPerf  : key=20 us=1306 handled=true focus=rr alloc_kb=242836 gc=8

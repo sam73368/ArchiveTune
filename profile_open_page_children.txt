@@ -1,0 +1,1413 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 30
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 322
+Event count: 805000000
+
+Children  Self   Sample  Symbol
+98.14%    1.24%  4       art_jni_trampoline
+97.83%    0.62%  2       art::InvokeMethod(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned int)
+97.83%    0.31%  1       android.os.Looper.loop
+97.83%    0.00%  0       _JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)
+97.83%    0.00%  0       __libc_init
+97.83%    0.00%  0       android.app.ActivityThread.main
+97.83%    0.00%  0       android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)
+97.83%    0.00%  0       art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)
+97.83%    0.00%  0       art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, char*)
+97.83%    0.00%  0       art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)
+97.83%    0.00%  0       art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+97.83%    0.00%  0       art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*)
+97.83%    0.00%  0       art_quick_invoke_static_stub
+97.83%    0.00%  0       com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+97.83%    0.00%  0       com.android.internal.os.ZygoteInit.main
+97.83%    0.00%  0       main
+86.02%    0.00%  0       android.os.Handler.dispatchMessage
+71.74%    0.00%  0       android.view.Choreographer$FrameDisplayEventReceiver.run
+71.74%    0.00%  0       android.view.Choreographer.doCallbacks
+71.74%    0.00%  0       android.view.Choreographer.doFrame
+36.34%    0.00%  0       r8.sw.doFrame
+35.40%    0.62%  2       android.view.ViewRootImpl.doTraversal
+35.40%    0.00%  0       android.content.ContextWrapper.getAssets [DEDUPED]
+35.40%    0.00%  0       r8.uw.doFrame
+35.09%    0.00%  0       r8.l9.invoke
+34.78%    0.00%  0       android.view.ViewRootImpl.performTraversals
+34.16%    0.00%  0       android.view.ViewRootImpl.draw
+34.16%    0.00%  0       android.view.ViewRootImpl.performDraw
+33.85%    0.00%  0       android.view.ThreadedRenderer.draw
+32.61%    0.00%  0       android.view.ThreadedRenderer.updateRootDisplayList
+32.61%    0.00%  0       android.view.ThreadedRenderer.updateViewTreeDisplayList
+32.61%    0.00%  0       android.view.View.updateDisplayListIfDirty
+32.30%    0.62%  2       android.view.ViewGroup.dispatchGetDisplayList
+31.99%    0.00%  0       r8.rua.d
+31.68%    0.00%  0       android.view.View.draw
+31.68%    0.00%  0       r8.rr.dispatchDraw
+28.26%    0.00%  0       r8.pg4.n
+22.36%    0.00%  0       r8.l22.g
+22.05%    0.00%  0       r8.l22.invoke
+21.43%    0.00%  0       r8.jj9.I
+20.81%    0.00%  0       r8.j82.w
+20.81%    0.00%  0       r8.pg4.L
+20.19%    0.00%  0       r8.pg4.T
+19.88%    0.00%  0       r8.rr.v
+19.57%    0.31%  1       r8.n27.l
+19.25%    0.31%  1       r8.o27.invoke
+18.94%    0.00%  0       r8.l22.f
+18.32%    0.00%  0       r8.n27.d
+18.32%    0.00%  0       r8.n27.o
+18.32%    0.00%  0       r8.p27.k1
+17.70%    0.00%  0       r8.k1.invoke
+16.77%    0.00%  0       r8.ry5.t0
+16.46%    0.31%  1       r8.k75.t0
+16.15%    0.00%  0       r8.zb0.e
+15.22%    0.00%  0       r8.dpa.c
+13.04%    0.00%  0       r8.uz3.c
+12.73%    0.00%  0       r8.my.invoke
+12.73%    0.00%  0       r8.p27.t0
+12.73%    0.00%  0       r8.py6.invoke
+12.73%    0.00%  0       r8.uo1.invoke
+12.42%    0.31%  1       r8.e01.resumeWith
+12.42%    0.00%  0       r8.tw.r0
+12.42%    0.00%  0       r8.v88.c
+12.11%    0.31%  1       r8.fn4.f
+12.11%    0.00%  0       r8.fn4.d
+12.11%    0.00%  0       r8.jn4.g
+12.11%    0.00%  0       r8.kg6.invoke
+12.11%    0.00%  0       r8.on4.B
+12.11%    0.00%  0       r8.sw.run
+12.11%    0.00%  0       r8.uv7.A1
+11.80%    0.00%  0       .t43.run restrict
+11.80%    0.00%  0       r8.rv7.invoke
+11.49%    0.00%  0       r8.eq4.b
+11.49%    0.00%  0       r8.sx6.invoke
+11.18%    0.00%  0       r8.az5.d
+11.18%    0.00%  0       r8.iz5.c
+9.94%     0.31%  1       r8.uv7.z1
+9.94%     0.00%  0       r8.ry5.V1
+9.63%     0.00%  0       art::interpreter::EnterInterpreterFromEntryPoint(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame*)
+9.63%     0.00%  0       art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.llvm.10827788305307183576)
+9.63%     0.00%  0       artQuickToInterpreterBridge
+9.63%     0.00%  0       art_quick_to_interpreter_bridge
+9.63%     0.00%  0       r8.tm4.U
+9.32%     0.00%  0       art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)
+9.32%     0.00%  0       r8.o61.c
+9.01%     0.00%  0       r8.b14.invoke
+9.01%     0.00%  0       r8.ckd.j0
+9.01%     0.00%  0       r8.e36.c
+9.01%     0.00%  0       r8.nd5.c
+8.39%     0.00%  0       r8.az5.c
+8.39%     0.00%  0       r8.br4.E
+8.39%     0.00%  0       r8.gz5.W0
+8.39%     0.00%  0       r8.im0.invoke
+8.39%     0.00%  0       r8.j82.A
+8.39%     0.00%  0       r8.jj9.a
+8.39%     0.00%  0       r8.mz5.n
+8.39%     0.00%  0       r8.ng4.a
+8.07%     0.31%  1       r8.j82.e
+8.07%     0.31%  1       r8.yy5.j
+8.07%     0.00%  0       MterpInvokeStaticRange
+8.07%     0.00%  0       mterp_op_invoke_static_range
+8.07%     0.00%  0       r8.j82.d
+8.07%     0.00%  0       r8.k75.V1
+7.76%     0.00%  0       bool art::interpreter::DoCall<true, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+7.76%     0.00%  0       r8.cp4.v
+7.45%     0.00%  0       [kernel.kallsyms][+ffffffff859e6140]
+7.45%     0.00%  0       [kernel.kallsyms][+ffffffff859ebb2c]
+7.45%     0.00%  0       [kernel.kallsyms][+ffffffff859ebcdb]
+7.45%     0.00%  0       [kernel.kallsyms][+ffffffff8680109e]
+7.45%     0.00%  0       r8.i27.q
+7.45%     0.00%  0       r8.ic2.c
+7.45%     0.00%  0       r8.j82.j
+7.45%     0.00%  0       r8.lz1.c
+7.14%     0.00%  0       r8.ji4.b
+7.14%     0.00%  0       r8.tqa.c
+7.14%     0.00%  0       r8.u46.B0
+7.14%     0.00%  0       r8.v46.a
+7.14%     0.00%  0       r8.yn7.<init>
+6.83%     0.00%  0       android.os.MessageQueue.next
+6.83%     0.00%  0       r8.zb0.f
+6.52%     0.31%  1       __kernel_vsyscall
+6.52%     0.00%  0       r8.az.c
+6.52%     0.00%  0       r8.cz.c
+6.52%     0.00%  0       r8.nj3.c
+6.52%     0.00%  0       r8.t5d.c
+6.52%     0.00%  0       r8.ty.c
+6.21%     0.00%  0       [kernel.kallsyms][+ffffffff8598ab7f]
+6.21%     0.00%  0       [kernel.kallsyms][+ffffffff86800a2e]
+6.21%     0.00%  0       [kernel.kallsyms][+ffffffff868015f0]
+6.21%     0.00%  0       r8.gtb.c
+6.21%     0.00%  0       r8.ha1.c
+6.21%     0.00%  0       r8.s14.invoke
+5.90%     0.00%  0       r8.w36.c
+5.59%     0.62%  2       android::Looper::pollInner(int)
+5.59%     0.31%  1       r8.gtb.I0
+5.59%     0.00%  0       [kernel.kallsyms][+ffffffff859eb925]
+5.59%     0.00%  0       android::Looper::pollOnce(int, int*, int*, void**)
+5.59%     0.00%  0       android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long long, int)
+5.59%     0.00%  0       r8.ab8.b
+5.59%     0.00%  0       r8.ny5.c
+5.59%     0.00%  0       r8.zw4.invoke
+5.59%     0.00%  0       r8.zx9.c
+5.28%     0.00%  0       r8.l22.e
+5.28%     0.00%  0       r8.lu.g
+4.97%     0.00%  0       r8.d3a.a
+4.97%     0.00%  0       r8.lu.a
+4.97%     0.00%  0       r8.mp2.c
+4.97%     0.00%  0       r8.o3.invoke
+4.66%     0.31%  1       r8.b4.invokeSuspend
+4.66%     0.00%  0       r8.g56.a
+4.66%     0.00%  0       r8.xm4.f
+4.35%     4.35%  14      [kernel.kallsyms][+ffffffff8598a3b0]
+4.35%     0.31%  1       java.lang.StringBuilder.append
+4.04%     0.00%  0       android.text.Layout.draw
+4.04%     0.00%  0       android.text.TextLine.handleRun
+4.04%     0.00%  0       r8.lsb.<init>
+4.04%     0.00%  0       r8.lu.<init>
+4.04%     0.00%  0       r8.lu.b
+4.04%     0.00%  0       r8.m0.invoke
+4.04%     0.00%  0       r8.qm3.invoke
+4.04%     0.00%  0       r8.yn4.h
+3.73%     0.31%  1       android.text.TextLine.handleText
+3.73%     0.00%  0       android.text.Layout.drawText
+3.73%     0.00%  0       android.text.StaticLayout$Builder.build
+3.73%     0.00%  0       android.text.StaticLayout.<init>
+3.73%     0.00%  0       java.util.regex.Matcher.find
+3.73%     0.00%  0       r8.eq4.c
+3.73%     0.00%  0       r8.kf4.H
+3.73%     0.00%  0       r8.q17.I0
+3.42%     0.31%  1       android.text.StaticLayout.generate
+3.42%     0.00%  0       android.text.TextLine.draw
+3.42%     0.00%  0       android.text.TextLine.drawRun
+3.42%     0.00%  0       r8.cua.e
+3.42%     0.00%  0       r8.h68.O
+3.42%     0.00%  0       r8.hc3.I0
+3.42%     0.00%  0       r8.jp1.i
+3.42%     0.00%  0       r8.ly0.I0
+3.42%     0.00%  0       r8.mp2.b
+3.42%     0.00%  0       r8.pg4.V
+3.42%     0.00%  0       r8.rs.invoke
+3.42%     0.00%  0       r8.xx1.q
+3.11%     1.24%  4       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::allocate(unsigned long, scudo::Chunk::Origin, unsigned long, bool)
+3.11%     0.00%  0       art_quick_invoke_stub
+3.11%     0.00%  0       java.util.regex.Pattern.matcher
+3.11%     0.00%  0       r8.bo2.invoke
+3.11%     0.00%  0       r8.br4.G
+3.11%     0.00%  0       r8.ck1.m
+3.11%     0.00%  0       r8.cua.a
+3.11%     0.00%  0       r8.dn9.a
+3.11%     0.00%  0       r8.s46.e
+2.80%     2.80%  9       [kernel.kallsyms][+ffffffff86631c4d]
+2.80%     0.31%  1       android.graphics.BaseRecordingCanvas.drawTextRun
+2.80%     0.31%  1       scudo_malloc
+2.80%     0.00%  0       PatternNative_compileImpl(_JNIEnv*, _jclass*, _jstring*, int)
+2.80%     0.00%  0       [kernel.kallsyms][+ffffffff85a34a67]
+2.80%     0.00%  0       [kernel.kallsyms][+ffffffff8662ce3b]
+2.80%     0.00%  0       android.text.TextLine.drawTextRun
+2.80%     0.00%  0       com.android.icu.util.regex.PatternNative.create
+2.80%     0.00%  0       icu_66::RegexPattern::compile(icu_66::UnicodeString const&, unsigned int, UParseError&, UErrorCode&)
+2.80%     0.00%  0       java.util.regex.Pattern.<init>
+2.80%     0.00%  0       java.util.regex.Pattern.compile
+2.80%     0.00%  0       malloc
+2.80%     0.00%  0       r8.lw9.a
+2.80%     0.00%  0       r8.ly.invoke
+2.80%     0.00%  0       r8.ml1.invoke
+2.80%     0.00%  0       r8.xob.drawTextRun
+2.48%     0.62%  2       r8.uv7.Z1
+2.48%     0.31%  1       icu_66::RegexCompile::compile(UText*, UParseError&, UErrorCode&)
+2.48%     0.00%  0       [kernel.kallsyms][+ffffffff86800acc]
+2.48%     0.00%  0       _JNIEnv::CallVoidMethod(_jobject*, _jmethodID*, ...)
+2.48%     0.00%  0       art::JNI<false>::CallVoidMethodV(_JNIEnv*, _jobject*, _jmethodID*, char*)
+2.48%     0.00%  0       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)
+2.48%     0.00%  0       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+2.48%     0.00%  0       icu_66::RegexCompile::compile(icu_66::UnicodeString const&, UParseError&, UErrorCode&)
+2.48%     0.00%  0       r8.al4.g
+2.48%     0.00%  0       r8.ck1.D
+2.48%     0.00%  0       r8.qy.invoke
+2.48%     0.00%  0       r8.rf9.invoke
+2.17%     1.24%  4       r8.mc5.i
+2.17%     0.93%  3       art_quick_alloc_object_initialized_region_tlab
+2.17%     0.00%  0       [kernel.kallsyms][+ffffffff8662d1b0]
+2.17%     0.00%  0       com.android.icu.util.regex.MatcherNative.create
+2.17%     0.00%  0       java.util.regex.Matcher.usePattern
+2.17%     0.00%  0       moe.rukamori.archivetune.ui.component.z.s
+2.17%     0.00%  0       r8.pq4.m
+2.17%     0.00%  0       r8.qj6.invoke
+2.17%     0.00%  0       r8.t0d.c
+1.86%     1.86%  6       [kernel.kallsyms][+ffffffff8662d470]
+1.86%     1.24%  4       icu_66::RegexMatcher::MatchChunkAt(int, signed char, UErrorCode&)
+1.86%     0.93%  3       art_quick_lock_object
+1.86%     0.31%  1       bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+1.86%     0.31%  1       r8.by8.invoke
+1.86%     0.31%  1       r8.i27.C
+1.86%     0.00%  0       MatcherNative_findImpl(_JNIEnv*, _jclass*, long long, int, _jintArray*)
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff859f4471]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff859f45e6]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa2cd]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa568]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa6e2]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff85babb60]
+1.86%     0.00%  0       [kernel.kallsyms][+ffffffff85bc205b]
+1.86%     0.00%  0       android.content.res.AssetManager.openXmlBlockAsset
+1.86%     0.00%  0       android.content.res.Resources.getXml
+1.86%     0.00%  0       android.content.res.Resources.loadXmlResourceParser
+1.86%     0.00%  0       android.content.res.ResourcesImpl.loadXmlResourceParser
+1.86%     0.00%  0       android.view.InputEventSender.dispatchInputEventFinished
+1.86%     0.00%  0       android.view.ViewGroup.dispatchKeyEvent
+1.86%     0.00%  0       android.view.ViewRootImpl$AsyncInputStage.apply
+1.86%     0.00%  0       android.view.ViewRootImpl$AsyncInputStage.forward
+1.86%     0.00%  0       android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent
+1.86%     0.00%  0       android.view.ViewRootImpl$InputStage.apply
+1.86%     0.00%  0       android.view.ViewRootImpl$InputStage.deliver
+1.86%     0.00%  0       android.view.ViewRootImpl$InputStage.forward
+1.86%     0.00%  0       android.view.ViewRootImpl$InputStage.onDeliverToNext
+1.86%     0.00%  0       android.view.ViewRootImpl$ViewPostImeInputStage.onProcess
+1.86%     0.00%  0       android.view.ViewRootImpl$ViewPostImeInputStage.processKeyEvent
+1.86%     0.00%  0       android.view.inputmethod.InputMethodManager$ImeInputEventSender.onInputEventFinished
+1.86%     0.00%  0       android.view.inputmethod.InputMethodManager$PendingEvent.run
+1.86%     0.00%  0       android.view.inputmethod.InputMethodManager.finishedInputEvent
+1.86%     0.00%  0       android::BpBinder::transact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)
+1.86%     0.00%  0       android::Canvas::drawText(unsigned short const*, int, int, int, int, int, float, float, minikin::Bidi, android::Paint const&, android::Typeface const*, minikin::MeasuredText*)
+1.86%     0.00%  0       android::CanvasJNI::drawTextRunChars(_JNIEnv*, _jobject*, long long, _jcharArray*, int, int, int, int, float, float, unsigned char, long long, long long)
+1.86%     0.00%  0       android::DisplayEventDispatcher::scheduleVsync()
+1.86%     0.00%  0       android::IPCThreadState::transact(int, unsigned int, android::Parcel const&, android::Parcel*, unsigned int)
+1.86%     0.00%  0       android::NativeInputEventSender::handleEvent(int, int, void*)
+1.86%     0.00%  0       android::NativeInputEventSender::receiveFinishedSignals(_JNIEnv*)
+1.86%     0.00%  0       android::NativeOpenXmlAsset(_JNIEnv*, _jobject*, long long, int, _jstring*)
+1.86%     0.00%  0       android::nativeScheduleVsync(_JNIEnv*, _jclass*, long long)
+1.86%     0.00%  0       com.android.icu.util.regex.MatcherNative.find
+1.86%     0.00%  0       com.android.internal.policy.DecorView.dispatchKeyEvent
+1.86%     0.00%  0       com.android.internal.policy.DecorView.superDispatchKeyEvent
+1.86%     0.00%  0       com.android.internal.policy.PhoneWindow.superDispatchKeyEvent
+1.86%     0.00%  0       icu_66::RegexCompile::doParseActions(int)
+1.86%     0.00%  0       r8.bib.getValue
+1.86%     0.00%  0       r8.cua.t
+1.86%     0.00%  0       r8.dhb.invokeSuspend
+1.86%     0.00%  0       r8.k22.invoke
+1.86%     0.00%  0       r8.p84.e
+1.86%     0.00%  0       r8.pg4.p
+1.86%     0.00%  0       r8.py.invoke
+1.86%     0.00%  0       r8.rr.dispatchKeyEvent
+1.86%     0.00%  0       r8.x06.B0
+1.86%     0.00%  0       r8.y06.b
+1.86%     0.00%  0       r8.yn9.c
+1.86%     0.00%  0       r8.z06.a
+1.86%     0.00%  0       uprv_malloc_66
+1.55%     1.55%  5       [kernel.kallsyms][+ffffffff85aa9d52]
+1.55%     0.62%  2       art_quick_alloc_object_resolved_region_tlab
+1.55%     0.62%  2       r8.j82.y
+1.55%     0.62%  2       r8.pg4.t
+1.55%     0.31%  1       android::IPCThreadState::talkWithDriver(bool)
+1.55%     0.31%  1       r8.cc1.a
+1.55%     0.00%  0       PatternNative_openMatcherImpl(_JNIEnv*, _jclass*, long long)
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff8598a3af]
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff85bb21d8]
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff85bb2f37]
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff85bb334d]
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff85bb4f74]
+1.55%     0.00%  0       [kernel.kallsyms][+ffffffff85bb51ee]
+1.55%     0.00%  0       android.view.Choreographer.postCallbackDelayedInternal
+1.55%     0.00%  0       android::BpDisplayEventConnection::requestNextVsync()
+1.55%     0.00%  0       android::DisplayEventDispatcher::handleEvent(int, int, void*)
+1.55%     0.00%  0       android::DisplayEventReceiver::requestNextVsync()
+1.55%     0.00%  0       android::IPCThreadState::waitForResponse(android::Parcel*, int*)
+1.55%     0.00%  0       android::MinikinUtils::doLayout(android::Paint const*, minikin::Bidi, android::Typeface const*, unsigned short const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, minikin::MeasuredText*)
+1.55%     0.00%  0       com.android.icu.util.regex.PatternNative.openMatcher
+1.55%     0.00%  0       icu_66::RegexMatcher::find(UErrorCode&)
+1.55%     0.00%  0       icu_66::RegexMatcher::findUsingChunk(UErrorCode&)
+1.55%     0.00%  0       icu_66::RegexPattern::matcher(UErrorCode&) const
+1.55%     0.00%  0       minikin::Layout::doLayout(minikin::U16StringPiece const&, minikin::Range const&, minikin::Bidi, minikin::MinikinPaint const&, minikin::StartHyphenEdit, minikin::EndHyphenEdit)
+1.55%     0.00%  0       minikin::Layout::doLayoutRunCached(minikin::U16StringPiece const&, minikin::Range const&, bool, minikin::MinikinPaint const&, unsigned int, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::Layout*, float*)
+1.55%     0.00%  0       moe.rukamori.archivetune.ui.tv.u.a
+1.55%     0.00%  0       moe.rukamori.archivetune.w.invoke
+1.55%     0.00%  0       munmap
+1.55%     0.00%  0       r8.bk8.invoke
+1.55%     0.00%  0       r8.cic.f
+1.55%     0.00%  0       r8.e2.invoke
+1.55%     0.00%  0       r8.eo7.i
+1.55%     0.00%  0       r8.fra.invoke
+1.55%     0.00%  0       r8.h4.G0
+1.55%     0.00%  0       r8.j82.dispose
+1.55%     0.00%  0       r8.lf.n
+1.55%     0.00%  0       r8.my6.invoke
+1.55%     0.00%  0       r8.mz5.g
+1.55%     0.00%  0       r8.o31.invoke
+1.55%     0.00%  0       r8.pn7.d
+1.55%     0.00%  0       r8.pq4.y
+1.55%     0.00%  0       r8.qh5.g
+1.55%     0.00%  0       r8.rr.y
+1.55%     0.00%  0       r8.sn7.m
+1.55%     0.00%  0       r8.uj3.decode [DEDUPED]
+1.55%     0.00%  0       r8.vn7.invoke
+1.55%     0.00%  0       r8.vw.m
+1.55%     0.00%  0       r8.yy5.g
+1.55%     0.00%  0       syscall
+1.24%     0.93%  3       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::quarantineOrDeallocateChunk(void*, scudo::Chunk::UnpackedHeader*, unsigned long)
+1.24%     0.62%  2       .xz1.get restrict
+1.24%     0.31%  1       java.util.regex.Matcher.reset
+1.24%     0.31%  1       minikin::Layout::doLayoutWord(unsigned short const*, unsigned int, unsigned int, unsigned int, bool, minikin::MinikinPaint const&, unsigned int, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::Layout*, float*)
+1.24%     0.31%  1       r8.j82.c
+1.24%     0.31%  1       r8.lc8.setValue
+1.24%     0.31%  1       r8.p27.U
+1.24%     0.31%  1       r8.ry5.i2
+1.24%     0.31%  1       r8.xx1.k
+1.24%     0.00%  0       MatcherState::updateOffsets(_JNIEnv*, _jintArray*)
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85aa5224]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85aa62f9]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85aa84c3]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85aa854f]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85aa8b29]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85bc23f4]
+1.24%     0.00%  0       [kernel.kallsyms][+ffffffff85c54af1]
+1.24%     0.00%  0       __epoll_pwait
+1.24%     0.00%  0       __futex_wait_ex(void volatile*, bool, int, bool, timespec const*)
+1.24%     0.00%  0       __ioctl
+1.24%     0.00%  0       android.app.Activity.dispatchKeyEvent
+1.24%     0.00%  0       android.graphics.HardwareRenderer.syncAndDrawFrame
+1.24%     0.00%  0       android.graphics.text.MeasuredText.getCharWidthAt
+1.24%     0.00%  0       android.os.Handler.toString
+1.24%     0.00%  0       android.text.MeasuredParagraph.getCharWidthAt
+1.24%     0.00%  0       android.view.Choreographer.postFrameCallback
+1.24%     0.00%  0       android.view.Choreographer.scheduleFrameLocked
+1.24%     0.00%  0       android::FileMap::~FileMap()
+1.24%     0.00%  0       android::_CompressedAsset::close()
+1.24%     0.00%  0       android::_CompressedAsset::~_CompressedAsset()
+1.24%     0.00%  0       android::android_view_ThreadedRenderer_syncAndDrawFrame(_JNIEnv*, _jobject*, long long, _jlongArray*, int)
+1.24%     0.00%  0       android::uirenderer::renderthread::DrawFrameTask::postAndWait()
+1.24%     0.00%  0       art::Thread::QuickDeliverException()
+1.24%     0.00%  0       artDeliverExceptionFromCode
+1.24%     0.00%  0       artResolveTypeFromCode
+1.24%     0.00%  0       art_quick_deliver_exception
+1.24%     0.00%  0       art_quick_resolve_type
+1.24%     0.00%  0       epoll_wait
+1.24%     0.00%  0       free
+1.24%     0.00%  0       icu_66::RegexCompile::createSetForProperty(icu_66::UnicodeString const&, signed char)
+1.24%     0.00%  0       icu_66::RegexCompile::scanProp()
+1.24%     0.00%  0       icu_66::RegexMatcher::find(long long, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::UnicodeSet(icu_66::UnicodeString const&, unsigned int, icu_66::SymbolTable const*, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyIntPropertyValue(UProperty, int, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyPattern(icu_66::RuleCharacterIterator&, icu_66::SymbolTable const*, icu_66::UnicodeString&, unsigned int, icu_66::UnicodeSet& (icu_66::UnicodeSet::*)(int), int, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyPattern(icu_66::UnicodeString const&, icu_66::ParsePosition&, unsigned int, icu_66::SymbolTable const*, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyPropertyAlias(icu_66::UnicodeString const&, icu_66::UnicodeString const&, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyPropertyPattern(icu_66::RuleCharacterIterator&, icu_66::UnicodeString&, UErrorCode&)
+1.24%     0.00%  0       icu_66::UnicodeSet::applyPropertyPattern(icu_66::UnicodeString const&, icu_66::ParsePosition&, UErrorCode&)
+1.24%     0.00%  0       ioctl
+1.24%     0.00%  0       moe.rukamori.archivetune.MainActivity.F
+1.24%     0.00%  0       moe.rukamori.archivetune.MainActivity.dispatchKeyEvent
+1.24%     0.00%  0       moe.rukamori.archivetune.u.invoke
+1.24%     0.00%  0       moe.rukamori.archivetune.ui.component.d.o0
+1.24%     0.00%  0       moe.rukamori.archivetune.ui.tv.u.b
+1.24%     0.00%  0       moe.rukamori.archivetune.utils.f0.d
+1.24%     0.00%  0       moe.rukamori.archivetune.utils.f0.q
+1.24%     0.00%  0       operator delete(void*)
+1.24%     0.00%  0       pthread_cond_wait
+1.24%     0.00%  0       r8.au.invokeSuspend
+1.24%     0.00%  0       r8.b22.d
+1.24%     0.00%  0       r8.b22.dispatchKeyEvent
+1.24%     0.00%  0       r8.b68.d
+1.24%     0.00%  0       r8.ck1.cancel
+1.24%     0.00%  0       r8.ck1.resumeWith
+1.24%     0.00%  0       r8.dn9.b
+1.24%     0.00%  0       r8.eh8.O
+1.24%     0.00%  0       r8.eh8.X
+1.24%     0.00%  0       r8.f53.I0
+1.24%     0.00%  0       r8.fa1.b
+1.24%     0.00%  0       r8.fs1.p
+1.24%     0.00%  0       r8.ga1.invoke
+1.24%     0.00%  0       r8.hb.invoke
+1.24%     0.00%  0       r8.hj0.a
+1.24%     0.00%  0       r8.hy6.invoke
+1.24%     0.00%  0       r8.iq4.I0
+1.24%     0.00%  0       r8.j82.n
+1.24%     0.00%  0       r8.j82.x
+1.24%     0.00%  0       r8.jj9.K
+1.24%     0.00%  0       r8.jo4.O
+1.24%     0.00%  0       r8.k75.G0
+1.24%     0.00%  0       r8.kf4.N
+1.24%     0.00%  0       r8.ko7.invoke
+1.24%     0.00%  0       r8.nc1.c
+1.24%     0.00%  0       r8.nma.invoke
+1.24%     0.00%  0       r8.nx5.f [DEDUPED]
+1.24%     0.00%  0       r8.p27.G0
+1.24%     0.00%  0       r8.p27.d1
+1.24%     0.00%  0       r8.p27.f1
+1.24%     0.00%  0       r8.p27.h1
+1.24%     0.00%  0       r8.pdc.invoke
+1.24%     0.00%  0       r8.qh5.Q
+1.24%     0.00%  0       r8.qh5.c0
+1.24%     0.00%  0       r8.ry5.G0
+1.24%     0.00%  0       r8.t4.invoke
+1.24%     0.00%  0       r8.tw.n0
+1.24%     0.00%  0       r8.uv7.g2
+1.24%     0.00%  0       r8.x60.e
+1.24%     0.00%  0       r8.yi0.j
+1.24%     0.00%  0       r8.z39.F
+1.24%     0.00%  0       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::deallocate(void*, scudo::Chunk::Origin, unsigned long, unsigned long)
+1.24%     0.00%  0       scudo_free
+0.93%     0.93%  3       [kernel.kallsyms][+ffffffff85bc6bad]
+0.93%     0.93%  3       art_quick_imt_conflict_trampoline
+0.93%     0.62%  2       art_quick_unlock_object
+0.93%     0.62%  2       r8.bg4.i
+0.93%     0.62%  2       r8.lc8.getValue
+0.93%     0.62%  2       r8.rk7.f
+0.93%     0.62%  2       r8.rk7.g
+0.93%     0.31%  1       android.graphics.Canvas.translate
+0.93%     0.31%  1       android.text.SpannableStringInternal.getSpans
+0.93%     0.31%  1       art::Monitor::MonitorEnter(art::Thread*, art::ObjPtr<art::mirror::Object>, bool)
+0.93%     0.31%  1       art::ResolveVerifyAndClinit(art::dex::TypeIndex, art::ArtMethod*, art::Thread*, bool, bool)
+0.93%     0.31%  1       java.lang.AbstractStringBuilder.append
+0.93%     0.31%  1       r8.asa.j
+0.93%     0.31%  1       r8.fy.invokeSuspend
+0.93%     0.31%  1       r8.j82.r
+0.93%     0.31%  1       r8.jc8.l
+0.93%     0.31%  1       r8.jj9.y
+0.93%     0.31%  1       r8.k58.d
+0.93%     0.31%  1       r8.ou.<init>
+0.93%     0.31%  1       r8.qua.a
+0.93%     0.31%  1       r8.qua.d
+0.93%     0.31%  1       r8.yy5.b
+0.93%     0.31%  1       r8.zz1.b
+0.93%     0.00%  0       MatcherNative_findNextImpl(_JNIEnv*, _jclass*, long long, _jintArray*)
+0.93%     0.00%  0       MatcherNative_setInputImpl(_JNIEnv*, _jclass*, long long, _jstring*, int, int)
+0.93%     0.00%  0       MatcherState::updateInput(_JNIEnv*, _jstring*)
+0.93%     0.00%  0       MterpInvokeDirect
+0.93%     0.00%  0       MterpInvokeStatic
+0.93%     0.00%  0       Xi0.b
+0.93%     0.00%  0       Xi0.queueIdle
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff859eb859]
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff85c78d68]
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff8623fc79]
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff862434e3]
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff862d0ce5]
+0.93%     0.00%  0       [kernel.kallsyms][+ffffffff8634782f]
+0.93%     0.00%  0       android.graphics.Canvas.getClipBounds
+0.93%     0.00%  0       android.text.MeasuredParagraph.buildForStaticLayout
+0.93%     0.00%  0       android.text.PrecomputedText.createMeasuredParagraphs
+0.93%     0.00%  0       android.text.SpannedString.getSpans [DEDUPED]
+0.93%     0.00%  0       android::DisplayEventDispatcher::processPendingEvents(long long*, unsigned long long*, unsigned int*)
+0.93%     0.00%  0       android::DisplayEventReceiver::getEvents(android::DisplayEventReceiver::Event*, unsigned int)
+0.93%     0.00%  0       android::NativeDisplayEventReceiver::dispatchVsync(long long, unsigned long long, unsigned int)
+0.93%     0.00%  0       android::gui::BitTube::recvObjects(android::gui::BitTube*, void*, unsigned int, unsigned int)
+0.93%     0.00%  0       art::QuickExceptionHandler::FindCatch(art::ObjPtr<art::mirror::Throwable>)
+0.93%     0.00%  0       artLockObjectFromCode
+0.93%     0.00%  0       com.android.icu.util.regex.MatcherNative.findNext
+0.93%     0.00%  0       com.android.icu.util.regex.MatcherNative.setInput
+0.93%     0.00%  0       icu_66::UMemory::operator new(unsigned int)
+0.93%     0.00%  0       java.lang.Object.toString
+0.93%     0.00%  0       java.util.regex.Matcher.resetForInput
+0.93%     0.00%  0       mterp_op_invoke_direct
+0.93%     0.00%  0       mterp_op_invoke_static
+0.93%     0.00%  0       operator new(unsigned int)
+0.93%     0.00%  0       r8.a16.invoke
+0.93%     0.00%  0       r8.ab8.e
+0.93%     0.00%  0       r8.ahc.T
+0.93%     0.00%  0       r8.b16.a [DEDUPED]
+0.93%     0.00%  0       r8.b4.invoke
+0.93%     0.00%  0       r8.br4.N
+0.93%     0.00%  0       r8.cic.d
+0.93%     0.00%  0       r8.ck1.E
+0.93%     0.00%  0       r8.ck1.s
+0.93%     0.00%  0       r8.dad.L
+0.93%     0.00%  0       r8.dad.T0
+0.93%     0.00%  0       r8.dad.U0
+0.93%     0.00%  0       r8.do7.invoke
+0.93%     0.00%  0       r8.eh8.C
+0.93%     0.00%  0       r8.ei3.invoke
+0.93%     0.00%  0       r8.fb7.getValue
+0.93%     0.00%  0       r8.fn4.c
+0.93%     0.00%  0       r8.fz5.a
+0.93%     0.00%  0       r8.hi0.invoke
+0.93%     0.00%  0       r8.hs1.p
+0.93%     0.00%  0       r8.hz5.a
+0.93%     0.00%  0       r8.i27.y
+0.93%     0.00%  0       r8.i94.invoke
+0.93%     0.00%  0       r8.ij9.invokeSuspend
+0.93%     0.00%  0       r8.iw4.invoke
+0.93%     0.00%  0       r8.kw2.getValue
+0.93%     0.00%  0       r8.kw2.k
+0.93%     0.00%  0       r8.l94.D1
+0.93%     0.00%  0       r8.l94.J1
+0.93%     0.00%  0       r8.n1.invoke
+0.93%     0.00%  0       r8.n27.a
+0.93%     0.00%  0       r8.n62.invoke
+0.93%     0.00%  0       r8.nc1.H
+0.93%     0.00%  0       r8.oc3.H0
+0.93%     0.00%  0       r8.qg.run
+0.93%     0.00%  0       r8.qh5.e0
+0.93%     0.00%  0       r8.qua.b
+0.93%     0.00%  0       r8.qy6.invoke
+0.93%     0.00%  0       r8.rr4.invoke
+0.93%     0.00%  0       r8.rua.c
+0.93%     0.00%  0       r8.s58.d
+0.93%     0.00%  0       r8.t06.e
+0.93%     0.00%  0       r8.u88.invoke
+0.93%     0.00%  0       r8.wj4.J
+0.93%     0.00%  0       r8.wn0.invoke
+0.93%     0.00%  0       r8.wz1.Q1
+0.93%     0.00%  0       r8.xq.e
+0.93%     0.00%  0       r8.yn7.c
+0.93%     0.00%  0       r8.yy5.P
+0.93%     0.00%  0       r8.yy5.T
+0.93%     0.00%  0       r8.yy5.U
+0.93%     0.00%  0       r8.yy5.g0
+0.93%     0.00%  0       r8.yy5.i
+0.93%     0.00%  0       recvfrom
+0.93%     0.00%  0       void art::StackVisitor::WalkStack<(art::StackVisitor::CountTransitions)0>(bool)
+0.93%     0.00%  0       void minikin::LayoutCache::getOrCreate<minikin::LayoutAppendFunctor>(minikin::U16StringPiece const&, minikin::Range const&, minikin::MinikinPaint const&, bool, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::LayoutAppendFunctor&)
+0.62%     0.62%  2       [kernel.kallsyms][+ffffffff859eb7c4]
+0.62%     0.62%  2       [kernel.kallsyms][+ffffffff85e73562]
+0.62%     0.62%  2       android.os.MessageQueue.removeMessages
+0.62%     0.62%  2       r8.dz1.invoke
+0.62%     0.62%  2       r8.gt9.describeContents [DEDUPED]
+0.62%     0.62%  2       r8.pl6.e
+0.62%     0.31%  1       android.os.MessageQueue.enqueueMessage
+0.62%     0.31%  1       android.text.Layout$SpannedEllipsizer.getSpans
+0.62%     0.31%  1       android::SkiaCanvas::translate(float, float)
+0.62%     0.31%  1       art::Reference_getReferent(_JNIEnv*, _jobject*)
+0.62%     0.31%  1       art::System_arraycopy(_JNIEnv*, _jclass*, _jobject*, int, _jobject*, int, int)
+0.62%     0.31%  1       artInstanceOfFromCode
+0.62%     0.31%  1       icu_66::UnicodeSet::add(int, int)
+0.62%     0.31%  1       java.lang.StringBuffer.<init> [DEDUPED]
+0.62%     0.31%  1       java.util.ArrayList.add
+0.62%     0.31%  1       java.util.LinkedHashMap.get
+0.62%     0.31%  1       memset_generic
+0.62%     0.31%  1       r8.ahc.F
+0.62%     0.31%  1       r8.asa.C
+0.62%     0.31%  1       r8.b59.invoke
+0.62%     0.31%  1       r8.b94.hashCode [DEDUPED]
+0.62%     0.31%  1       r8.br0.l
+0.62%     0.31%  1       r8.cua.h
+0.62%     0.31%  1       r8.cua.s
+0.62%     0.31%  1       r8.fj9.invoke
+0.62%     0.31%  1       r8.gm9.B
+0.62%     0.31%  1       r8.iua.a
+0.62%     0.31%  1       r8.kk4.c [DEDUPED]
+0.62%     0.31%  1       r8.on4.T
+0.62%     0.31%  1       r8.r7b.o
+0.62%     0.31%  1       r8.rk7.b [DEDUPED]
+0.62%     0.31%  1       std::__1::__hash_iterator<std::__1::__hash_node<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, void*>*> std::__1::__hash_table<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::HashForEntry, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::EqualityForHashedEntries, std::__1::allocator<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*> >::find<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*>(android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry* const&)
+0.62%     0.31%  1       std::__1::vector<float, std::__1::allocator<float> >::__append(unsigned int, float const&)
+0.62%     0.31%  1       u_charType_66
+0.62%     0.31%  1       utext_setup_66
+0.62%     0.00%  0       MterpInvokeInterface
+0.62%     0.00%  0       MterpInvokeVirtual
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85b6d2c6]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85b7866a]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85b787ed]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85babbf9]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85badc34]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85bc2553]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85c5620c]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85cd2ceb]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3392a]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3396d]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3c76a]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3cc67]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3cd75]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e3d771]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e41174]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e43bc8]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e43c80]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85e447df]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff85f75eeb]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff86244340]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff862ce7f3]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff862de996]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff862e9a4f]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff8642c335]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff8642c51b]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff8662d474]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffff866310c0]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffffc03fdc3c]
+0.62%     0.00%  0       [kernel.kallsyms][+ffffffffc0452642]
+0.62%     0.00%  0       android.app.Dialog.dispatchKeyEvent
+0.62%     0.00%  0       android.graphics.Paint.getRunAdvance
+0.62%     0.00%  0       android.graphics.text.LineBreaker.computeLineBreaks
+0.62%     0.00%  0       android.graphics.text.MeasuredText$Builder.build
+0.62%     0.00%  0       android.os.BinderProxy.transact
+0.62%     0.00%  0       android.os.Handler.removeCallbacks
+0.62%     0.00%  0       android.os.Handler.sendMessageAtTime
+0.62%     0.00%  0       android.text.Layout.getDesiredWidth
+0.62%     0.00%  0       android.text.Layout.getDesiredWidthWithLimit
+0.62%     0.00%  0       android.text.Layout.measurePara
+0.62%     0.00%  0       android.text.SpanSet.init
+0.62%     0.00%  0       android.text.StaticLayout.calculateEllipsis
+0.62%     0.00%  0       android.text.StaticLayout.out
+0.62%     0.00%  0       android.text.TextLine.getRunAdvance
+0.62%     0.00%  0       android.text.TextLine.measure
+0.62%     0.00%  0       android.text.TextLine.metrics
+0.62%     0.00%  0       android.view.Choreographer$FrameDisplayEventReceiver.onVsync
+0.62%     0.00%  0       android.view.Choreographer$FrameHandler.handleMessage
+0.62%     0.00%  0       android.view.Choreographer.doScheduleVsync
+0.62%     0.00%  0       android.view.DisplayEventReceiver.dispatchVsync
+0.62%     0.00%  0       android::CanvasJNI::getClipBounds(_JNIEnv*, _jobject*, long long, _jobject*)
+0.62%     0.00%  0       android::CanvasJNI::translate(long long, float, float)
+0.62%     0.00%  0       android::MinikinUtils::measureText(android::Paint const*, minikin::Bidi, android::Typeface const*, unsigned short const*, unsigned int, unsigned int, unsigned int, float*)
+0.62%     0.00%  0       android::PaintGlue::getRunAdvance___CIIIIZI_F(_JNIEnv*, _jclass*, long long, _jcharArray*, int, int, int, int, unsigned char, int)
+0.62%     0.00%  0       android::ZipUtils::inflateToBuffer(void const*, void*, long, long)
+0.62%     0.00%  0       android::_CompressedAsset::getBuffer(bool)
+0.62%     0.00%  0       android::nComputeLineBreaks(_JNIEnv*, _jclass*, long long, _jcharArray*, long long, int, float, int, float, _jfloatArray*, float, int)
+0.62%     0.00%  0       android_os_BinderProxy_transact(_JNIEnv*, _jobject*, int, _jobject*, _jobject*, int)
+0.62%     0.00%  0       androidx.media3.session.MediaSessionImpl.dispatchOnPeriodicSessionPositionInfoChanged
+0.62%     0.00%  0       androidx.media3.session.MediaSessionImpl.notifyPeriodicSessionPositionInfoChangesOnHandler
+0.62%     0.00%  0       androidx.media3.session.MediaSessionImpl.r
+0.62%     0.00%  0       androidx.media3.session.d2.run
+0.62%     0.00%  0       art::ClassLinker::DefineClass(art::Thread*, char const*, unsigned int, art::Handle<art::mirror::ClassLoader>, art::DexFile const&, art::dex::ClassDef const&)
+0.62%     0.00%  0       art::ClassLinker::DoResolveType(art::dex::TypeIndex, art::Handle<art::mirror::DexCache>, art::Handle<art::mirror::ClassLoader>)
+0.62%     0.00%  0       art::ClassLinker::FindClass(art::Thread*, char const*, art::Handle<art::mirror::ClassLoader>)
+0.62%     0.00%  0       art::ClassLinker::FindClassInBaseDexClassLoader(art::ScopedObjectAccessAlreadyRunnable&, art::Thread*, char const*, unsigned int, art::Handle<art::mirror::ClassLoader>, art::ObjPtr<art::mirror::Class>*)
+0.62%     0.00%  0       art::ClassLinker::LinkClass(art::Thread*, char const*, art::Handle<art::mirror::Class>, art::Handle<art::mirror::ObjectArray<art::mirror::Class> >, art::MutableHandle<art::mirror::Class>*)
+0.62%     0.00%  0       art::DoGetCalleeSaveMethodCaller(art::ArtMethod*, unsigned int, bool) (.llvm.14344136173662120282)
+0.62%     0.00%  0       art::JNI<false>::ReleaseIntArrayElements(_JNIEnv*, _jintArray*, int*, int)
+0.62%     0.00%  0       art::JNI<false>::ReleasePrimitiveArray(art::ScopedObjectAccess&, art::ObjPtr<art::mirror::Array>, unsigned int, void*, int)
+0.62%     0.00%  0       art::ObjPtr<art::mirror::Class> art::ClassLinker::DoResolveType<art::ArtMethod*>(art::dex::TypeIndex, art::ArtMethod*)
+0.62%     0.00%  0       artAllocStringFromCharsFromCodeRegionTLAB
+0.62%     0.00%  0       art_quick_alloc_string_from_chars_region_tlab
+0.62%     0.00%  0       art_quick_instance_of
+0.62%     0.00%  0       icu_66::RegexMatcher::RegexMatcher(icu_66::RegexPattern const*)
+0.62%     0.00%  0       icu_66::RegexMatcher::init2(UText*, UErrorCode&)
+0.62%     0.00%  0       java.lang.StringBuilder.toString
+0.62%     0.00%  0       java.lang.StringFactory.newStringFromChars
+0.62%     0.00%  0       java.lang.ThreadLocal.get
+0.62%     0.00%  0       java.lang.ref.Reference.get
+0.62%     0.00%  0       libcore.util.NativeAllocationRegistry.registerNativeAllocation
+0.62%     0.00%  0       minikin::Layout::measureText(minikin::U16StringPiece const&, minikin::Range const&, minikin::Bidi, minikin::MinikinPaint const&, minikin::StartHyphenEdit, minikin::EndHyphenEdit, float*)
+0.62%     0.00%  0       minikin::WordBreaker::followingWithLocale(minikin::Locale const&, unsigned int)
+0.62%     0.00%  0       minikin::breakIntoLines(minikin::U16StringPiece const&, minikin::BreakStrategy, minikin::HyphenationFrequency, bool, minikin::MeasuredText const&, minikin::LineWidth const&, minikin::TabStops const&)
+0.62%     0.00%  0       minikin::breakLineGreedy(minikin::U16StringPiece const&, minikin::MeasuredText const&, minikin::LineWidth const&, minikin::TabStops const&, bool)
+0.62%     0.00%  0       moe.rukamori.archivetune.ui.screens.y0.invoke
+0.62%     0.00%  0       moe.rukamori.archivetune.ui.tv.TvRailNowPlayingKt$TvRailNowPlaying$2$1.invokeSuspend
+0.62%     0.00%  0       mterp_op_invoke_interface
+0.62%     0.00%  0       mterp_op_invoke_virtual
+0.62%     0.00%  0       operator delete[](void*)
+0.62%     0.00%  0       operator new[](unsigned int)
+0.62%     0.00%  0       r8.asa.b
+0.62%     0.00%  0       r8.au.p
+0.62%     0.00%  0       r8.ba8.e
+0.62%     0.00%  0       r8.bb2.M
+0.62%     0.00%  0       r8.bb2.trySend-JP2dKIU
+0.62%     0.00%  0       r8.be2.c
+0.62%     0.00%  0       r8.cic.k
+0.62%     0.00%  0       r8.ck1.A
+0.62%     0.00%  0       r8.cua.p
+0.62%     0.00%  0       r8.cua.q
+0.62%     0.00%  0       r8.da8.I0
+0.62%     0.00%  0       r8.dd7.y1
+0.62%     0.00%  0       r8.dd7.z1
+0.62%     0.00%  0       r8.dn9.<init>
+0.62%     0.00%  0       r8.dr.invoke
+0.62%     0.00%  0       r8.fa1.a
+0.62%     0.00%  0       r8.g64.invokeSuspend
+0.62%     0.00%  0       r8.gk.g
+0.62%     0.00%  0       r8.hr.invoke
+0.62%     0.00%  0       r8.iea.h0 [DEDUPED]
+0.62%     0.00%  0       r8.ijb.invoke [DEDUPED]
+0.62%     0.00%  0       r8.j82.b
+0.62%     0.00%  0       r8.j82.s
+0.62%     0.00%  0       r8.jj9.w
+0.62%     0.00%  0       r8.jn7.hashCode
+0.62%     0.00%  0       r8.jw2.c
+0.62%     0.00%  0       r8.k75.I0
+0.62%     0.00%  0       r8.l22.i
+0.62%     0.00%  0       r8.lv1.Q1
+0.62%     0.00%  0       r8.ly5.c
+0.62%     0.00%  0       r8.m58.d
+0.62%     0.00%  0       r8.mo4.H
+0.62%     0.00%  0       r8.mo4.i
+0.62%     0.00%  0       r8.mo4.r
+0.62%     0.00%  0       r8.mp2.a
+0.62%     0.00%  0       r8.mz.invoke
+0.62%     0.00%  0       r8.nc1.trySend-JP2dKIU
+0.62%     0.00%  0       r8.np0.c
+0.62%     0.00%  0       r8.nw2.invoke
+0.62%     0.00%  0       r8.ou.b
+0.62%     0.00%  0       r8.p27.I0
+0.62%     0.00%  0       r8.p84.f
+0.62%     0.00%  0       r8.pg4.j
+0.62%     0.00%  0       r8.pl6.a
+0.62%     0.00%  0       r8.pla.a
+0.62%     0.00%  0       r8.px6.invoke
+0.62%     0.00%  0       r8.qv7.e
+0.62%     0.00%  0       r8.qv7.h
+0.62%     0.00%  0       r8.roc.e
+0.62%     0.00%  0       r8.tx.b
+0.62%     0.00%  0       r8.u0.invoke
+0.62%     0.00%  0       r8.u4.i0
+0.62%     0.00%  0       r8.u9.invoke
+0.62%     0.00%  0       r8.ub2.u
+0.62%     0.00%  0       r8.uv7.W1
+0.62%     0.00%  0       r8.ux8.invoke
+0.62%     0.00%  0       r8.ux8.invokeSuspend
+0.62%     0.00%  0       r8.v14.invoke
+0.62%     0.00%  0       r8.wk1.d
+0.62%     0.00%  0       r8.wk7.w
+0.62%     0.00%  0       r8.wx6.invoke
+0.62%     0.00%  0       r8.x46.n
+0.62%     0.00%  0       r8.xoc.i
+0.62%     0.00%  0       r8.yn7.a
+0.62%     0.00%  0       r8.yn7.d
+0.62%     0.00%  0       r8.yn9.d
+0.62%     0.00%  0       r8.yy5.C
+0.62%     0.00%  0       r8.yy5.c
+0.62%     0.00%  0       r8.z3.invoke
+0.62%     0.00%  0       r8.z85.O
+0.62%     0.00%  0       r8.zt.b
+0.62%     0.00%  0       r8.zt.invokeSuspend
+0.62%     0.00%  0       void art::Monitor::Lock<(art::LockReason)1>(art::Thread*)
+0.62%     0.00%  0       void* art::VisitClassLoaderDexFiles<void art::VisitClassLoaderDexFiles<art::ClassLinker::FindClassInBaseDexClassLoaderClassPath(art::ScopedObjectAccessAlreadyRunnable&, char const*, unsigned int, art::Handle<art::mirror::ClassLoader>)::$_30>(art::ScopedObjectAccessAlreadyRunnable&, art::Handle<art::mirror::ClassLoader>, art::ClassLinker::FindClassInBaseDexClassLoaderClassPath(art::ScopedObjectAccessAlreadyRunnable&, char const*, unsigned int, art::Handle<art::mirror::ClassLoader>)::$_30)::'lambda'(art::DexFile const*, void**), void*>(art::ScopedObjectAccessAlreadyRunnable&, art::Handle<art::mirror::ClassLoader>, art::ClassLinker::FindClassInBaseDexClassLoaderClassPath(art::ScopedObjectAccessAlreadyRunnable&, char const*, unsigned int, art::Handle<art::mirror::ClassLoader>)::$_30, void*)
+0.62%     0.00%  0       zip_archive::Inflate(zip_archive::Reader const&, unsigned int, unsigned int, zip_archive::Writer*, unsigned long long*)
+0.31%     0.31%  1       .bh2.get restrict
+0.31%     0.31%  1       .nx5.get restrict
+0.31%     0.31%  1       QuickImtConflictTrampoline
+0.31%     0.31%  1       SkMatrix::invert(SkMatrix*) const
+0.31%     0.31%  1       SkMatrix::postConcat(SkMatrix const&)
+0.31%     0.31%  1       SkNoPixelsDevice::onSave()
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff8584e501]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff8584e509]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff859e06da]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff859e7585]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85a29991]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85a5c6cb]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85b7a4f5]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bab2dc]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bab340]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bab40b]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bab446]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bab484]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bb13a4]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85bd3ba1]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85be3d80]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85c1d55b]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85dda8ae]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85ddc54b]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff85de1790]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff86243ee9]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff862dddf1]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff86631ac1]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff86631c10]
+0.31%     0.31%  1       [kernel.kallsyms][+ffffffff86a0009d]
+0.31%     0.31%  1       __x86.get_pc_thunk.bx
+0.31%     0.31%  1       android.app.WindowConfiguration.compareTo
+0.31%     0.31%  1       android.graphics.ColorSpace.get
+0.31%     0.31%  1       android.graphics.Paint.getFlags
+0.31%     0.31%  1       android.os.Trace.endSection
+0.31%     0.31%  1       android.text.StaticLayout$Builder.access$1000
+0.31%     0.31%  1       android.util.ArrayMap$1.colGetSize [DEDUPED]
+0.31%     0.31%  1       android.util.ArrayMap.put
+0.31%     0.31%  1       android.view.accessibility.AccessibilityManager.isEnabled
+0.31%     0.31%  1       android::AndroidRuntime::getJNIEnv()
+0.31%     0.31%  1       android::Parcel::Parcel()
+0.31%     0.31%  1       android::Parcel::errorCheck() const
+0.31%     0.31%  1       android::SortedVector<android::key_value_pair_t<int, android::Looper::Request> >::do_compare(void const*, void const*) const
+0.31%     0.31%  1       android::uirenderer::skiapipeline::SkiaRecordingCanvas::drawRenderNode(android::uirenderer::RenderNode*)
+0.31%     0.31%  1       androidx.recyclerview.widget.c.getStateRestorationPolicy [DEDUPED]
+0.31%     0.31%  1       art::ArtMethod::GetOatQuickMethodHeader(unsigned int)
+0.31%     0.31%  1       art::ClassLinker::DoLookupResolvedType(art::dex::TypeIndex, art::ObjPtr<art::mirror::DexCache>, art::ObjPtr<art::mirror::ClassLoader>)
+0.31%     0.31%  1       art::CodeInfo::GetStackMapForNativePcOffset(unsigned int, art::InstructionSet) const
+0.31%     0.31%  1       art::GoToRunnable(art::Thread*)
+0.31%     0.31%  1       art::IndirectReferenceTable::Add(art::IRTSegmentState, art::ObjPtr<art::mirror::Object>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*)
+0.31%     0.31%  1       art::JNI<false>::GetStringLength(_JNIEnv*, _jstring*)
+0.31%     0.31%  1       art::JNI<false>::SetIntField(_JNIEnv*, _jobject*, _jfieldID*, int)
+0.31%     0.31%  1       art::JniMethodFastStart(art::Thread*)
+0.31%     0.31%  1       art::LinkFieldsComparator::operator()(art::ArtField*, art::ArtField*)
+0.31%     0.31%  1       art::Monitor::MonitorExit(art::Thread*, art::ObjPtr<art::mirror::Object>)
+0.31%     0.31%  1       art::ReadBarrier::Mark(art::mirror::Object*)
+0.31%     0.31%  1       art::gc::Heap::NotifyNativeAllocations(_JNIEnv*)
+0.31%     0.31%  1       art::gc::ReferenceProcessor::GetReferent(art::Thread*, art::ObjPtr<art::mirror::Reference>)
+0.31%     0.31%  1       art::gc::space::ContinuousSpace::Contains(art::mirror::Object const*) const
+0.31%     0.31%  1       art::gc::space::RegionSpace::AllocNewTlab(art::Thread*, unsigned int, unsigned int*)
+0.31%     0.31%  1       art::mirror::Class::DescriptorEquals(char const*)
+0.31%     0.31%  1       art::x86::X86Context::FillCalleeSaves(unsigned char*, art::QuickMethodFrameInfo const&)
+0.31%     0.31%  1       art::x86::X86Context::SetGPR(unsigned int, unsigned int)
+0.31%     0.31%  1       art_quick_ldiv
+0.31%     0.31%  1       art_quick_read_barrier_mark_reg00
+0.31%     0.31%  1       art_quick_read_barrier_mark_reg07
+0.31%     0.31%  1       atrace_get_enabled_tags
+0.31%     0.31%  1       com.android.internal.util.ArrayUtils.emptyArray
+0.31%     0.31%  1       icu_66::RegexCompile::appendOp(int, int)
+0.31%     0.31%  1       icu_66::RegexCompile::handleCloseParen()
+0.31%     0.31%  1       icu_66::RegexMatcher::start(int, UErrorCode&) const
+0.31%     0.31%  1       icu_66::RuleBasedBreakIterator::setText(UText*, UErrorCode&)
+0.31%     0.31%  1       icu_66::UVector32::setElementAt(int, int)
+0.31%     0.31%  1       icu_66::UnicodeSet::add(int)
+0.31%     0.31%  1       icu_66::UnicodeSet::getRangeCount() const
+0.31%     0.31%  1       java.lang.Class.isAssignableFrom
+0.31%     0.31%  1       java.lang.Object.hashCode
+0.31%     0.31%  1       java.lang.String.equals
+0.31%     0.31%  1       java.lang.String.getChars
+0.31%     0.31%  1       java.lang.System.identityHashCode
+0.31%     0.31%  1       java.lang.ThreadLocal.getMap
+0.31%     0.31%  1       java.util.AbstractList$Itr.next
+0.31%     0.31%  1       java.util.AbstractList.equals
+0.31%     0.31%  1       java.util.ArrayList.get
+0.31%     0.31%  1       java.util.Arrays.fill
+0.31%     0.31%  1       java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl.set
+0.31%     0.31%  1       java.util.concurrent.atomic.AtomicReference.getAndSet
+0.31%     0.31%  1       java.util.concurrent.atomic.AtomicReferenceArray.set
+0.31%     0.31%  1       libcore.io.Memory.peekShort
+0.31%     0.31%  1       memmove_generic
+0.31%     0.31%  1       minikin::isWordBreakBefore(unsigned short)
+0.31%     0.31%  1       moe.rukamori.archivetune.ui.screens.b0.e
+0.31%     0.31%  1       r8.af5.d
+0.31%     0.31%  1       r8.ag9.n [DEDUPED]
+0.31%     0.31%  1       r8.ahc.x0
+0.31%     0.31%  1       r8.aia.b
+0.31%     0.31%  1       r8.ao7.P
+0.31%     0.31%  1       r8.asa.q
+0.31%     0.31%  1       r8.aza.invoke
+0.31%     0.31%  1       r8.bg4.P
+0.31%     0.31%  1       r8.bsa.indexOf
+0.31%     0.31%  1       r8.bua.d
+0.31%     0.31%  1       r8.cc1.c
+0.31%     0.31%  1       r8.ck1.F
+0.31%     0.31%  1       r8.ck1.q
+0.31%     0.31%  1       r8.ck1.y
+0.31%     0.31%  1       r8.ck7.c
+0.31%     0.31%  1       r8.f2a.invoke
+0.31%     0.31%  1       r8.flb.f
+0.31%     0.31%  1       r8.gk7.b
+0.31%     0.31%  1       r8.gz0.C1
+0.31%     0.31%  1       r8.hj0.getWidth
+0.31%     0.31%  1       r8.jj3.b
+0.31%     0.31%  1       r8.jj9.E
+0.31%     0.31%  1       r8.lw9.B
+0.31%     0.31%  1       r8.n7.<init> [DEDUPED]
+0.31%     0.31%  1       r8.nc1.k
+0.31%     0.31%  1       r8.ng4.r
+0.31%     0.31%  1       r8.nm9.invoke
+0.31%     0.31%  1       r8.nua.remove
+0.31%     0.31%  1       r8.og4.b
+0.31%     0.31%  1       r8.oo6.L
+0.31%     0.31%  1       r8.pg4.n0
+0.31%     0.31%  1       r8.qh5.W
+0.31%     0.31%  1       r8.qh5.o
+0.31%     0.31%  1       r8.r7b.getValue
+0.31%     0.31%  1       r8.rj7.d [DEDUPED]
+0.31%     0.31%  1       r8.rn7.invoke
+0.31%     0.31%  1       r8.s35.<init>
+0.31%     0.31%  1       r8.sg2.b
+0.31%     0.31%  1       r8.sk7.i
+0.31%     0.31%  1       r8.sx1.c0
+0.31%     0.31%  1       r8.ui4.t
+0.31%     0.31%  1       r8.wz1.T1
+0.31%     0.31%  1       r8.xq.o
+0.31%     0.31%  1       r8.yy5.A
+0.31%     0.31%  1       r8.yy5.Q
+0.31%     0.31%  1       r8.zra.e
+0.31%     0.31%  1       scudo::HybridMutex::tryLock()
+0.31%     0.31%  1       scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::refill(scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::PerClass*, unsigned long)
+0.31%     0.31%  1       sk_fill_path(SkPath const&, SkIRect const&, SkBlitter*, int, int, int, bool)
+0.31%     0.31%  1       std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, void*>*>, bool> std::__1::__hash_table<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::HashForEntry, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::EqualityForHashedEntries, std::__1::allocator<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*> >::__emplace_unique_key_args<android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*>(android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry* const&, android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::KeyedEntry*&&)
+0.31%     0.00%  0       .ec6.add restrict
+0.31%     0.00%  0       .nua.add restrict
+0.31%     0.00%  0       .qo.emit restrict
+0.31%     0.00%  0       GraphicsJNI::irect_to_jrect(SkIRect const&, _JNIEnv*, _jobject*)
+0.31%     0.00%  0       MatcherNative_matchesImpl(_JNIEnv*, _jclass*, long long, _jintArray*)
+0.31%     0.00%  0       MterpInvokeInterfaceRange
+0.31%     0.00%  0       MterpInvokeVirtualQuick
+0.31%     0.00%  0       NativeConverter_setCallbackDecode(_JNIEnv*, _jclass*, long long, int, int, _jstring*)
+0.31%     0.00%  0       PaletteTraceEnabled
+0.31%     0.00%  0       SkBitmapDevice::drawPath(SkPath const&, SkPaint const&, bool)
+0.31%     0.00%  0       SkCanvas::drawPath(SkPath const&, SkPaint const&)
+0.31%     0.00%  0       SkCanvas::onDrawPath(SkPath const&, SkPaint const&)
+0.31%     0.00%  0       SkCanvas::translate(float, float)
+0.31%     0.00%  0       SkDraw::drawPath(SkPath const&, SkPaint const&, SkMatrix const*, bool, bool, SkBlitter*) const
+0.31%     0.00%  0       SkFontPriv::GetFontBounds(SkFont const&)
+0.31%     0.00%  0       SkScan::AntiFillPath(SkPath const&, SkRasterClip const&, SkBlitter*)
+0.31%     0.00%  0       SkScan::AntiFillPath(SkPath const&, SkRegion const&, SkBlitter*, bool)
+0.31%     0.00%  0       SkTextBlobBuilder::ConservativeRunBounds(SkTextBlob::RunRecord const&)
+0.31%     0.00%  0       SkTextBlobBuilder::make()
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff858524d1]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8598a3cd]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff859d944e]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff859e6db8]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff859eba99]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85a06eb7]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85a4e4bd]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85a5b5bc]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85a9107e]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85aa9d3b]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85aa9f2d]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85b7a6f5]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85ba2780]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85ba27a7]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85baac04]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85bab552]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85babba6]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85babeb1]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85babf2b]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85babf36]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85bad42e]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1373]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85bb836b]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85bc6bac]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85c55e03]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85c55ebe]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85c78ca2]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85dd1734]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85dd451d]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85dd7673]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85ddaa14]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff85de4a79]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff86242ee6]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff86249f38]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8624cdda]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8624f5bc]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff862ce76e]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff862ddf9b]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8662fc81]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8663029f]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff86800a0e]
+0.31%     0.00%  0       [kernel.kallsyms][+ffffffff8680190e]
+0.31%     0.00%  0       android.content.res.Configuration.compareTo
+0.31%     0.00%  0       android.content.res.Configuration.equals
+0.31%     0.00%  0       android.graphics.BaseCanvas.drawPath
+0.31%     0.00%  0       android.graphics.Canvas.drawPath
+0.31%     0.00%  0       android.graphics.Paint.<init>
+0.31%     0.00%  0       android.graphics.Paint.isFilterBitmap
+0.31%     0.00%  0       android.graphics.Paint.setColor
+0.31%     0.00%  0       android.graphics.RecordingCanvas.drawRenderNode
+0.31%     0.00%  0       android.graphics.RenderNode.hasDisplayList
+0.31%     0.00%  0       android.graphics.RenderNode.setUseCompositingLayer
+0.31%     0.00%  0       android.net.Uri.getQueryParameterNames
+0.31%     0.00%  0       android.net.UriCodec.appendDecoded
+0.31%     0.00%  0       android.os.LocaleList.getAdjustedDefault
+0.31%     0.00%  0       android.os.LocaleList.getDefault
+0.31%     0.00%  0       android.os.Looper.myLooper
+0.31%     0.00%  0       android.os.ThreadLocalWorkSource.restore
+0.31%     0.00%  0       android.os.ThreadLocalWorkSource.setUid
+0.31%     0.00%  0       android.text.Layout.<init>
+0.31%     0.00%  0       android.text.Layout.drawBackground
+0.31%     0.00%  0       android.text.MeasuredParagraph.resetAndAnalyzeBidi
+0.31%     0.00%  0       android.util.MapCollections$KeySet.iterator
+0.31%     0.00%  0       android.view.Display.getDisplayAdjustments
+0.31%     0.00%  0       android.view.DisplayAdjustments.equals
+0.31%     0.00%  0       android.view.IWindowSession$Stub$Proxy.onRectangleOnScreenRequested
+0.31%     0.00%  0       android.view.Surface.getGenerationId
+0.31%     0.00%  0       android.view.Surface.isValid
+0.31%     0.00%  0       android.view.View.clearFocusInternal
+0.31%     0.00%  0       android.view.View.requestRectangleOnScreen
+0.31%     0.00%  0       android.view.View.rootViewRequestFocus
+0.31%     0.00%  0       android.view.ViewGroup.clearFocus
+0.31%     0.00%  0       android.view.ViewGroup.onDescendantInvalidated
+0.31%     0.00%  0       android.view.ViewGroup.onRequestFocusInDescendants
+0.31%     0.00%  0       android.view.ViewGroup.requestFocus
+0.31%     0.00%  0       android.view.ViewRootImpl.onDescendantInvalidated
+0.31%     0.00%  0       android.view.ViewRootImpl.requestChildRectangleOnScreen
+0.31%     0.00%  0       android.view.ViewRootImpl.scheduleTraversals
+0.31%     0.00%  0       android::CanvasJNI::drawPath(_JNIEnv*, _jobject*, long long, long long, long long)
+0.31%     0.00%  0       android::CanvasJNI::drawTextRunString(_JNIEnv*, _jobject*, long long, _jstring*, int, int, int, int, float, float, unsigned char, long long)
+0.31%     0.00%  0       android::DrawTextFunctor::operator()(unsigned int, unsigned int)
+0.31%     0.00%  0       android::IPCThreadState::writeTransactionData(int, unsigned int, int, unsigned int, android::Parcel const&, int*)
+0.31%     0.00%  0       android::LruCache<minikin::LayoutCacheKey, minikin::LayoutPiece*>::put(minikin::LayoutCacheKey const&, minikin::LayoutPiece* const&)
+0.31%     0.00%  0       android::SkiaCanvas::drawGlyphs(std::__1::function<void (unsigned short*, float*)>, int, android::Paint const&, float, float, float, float, float, float, float)
+0.31%     0.00%  0       android::SkiaCanvas::drawPath(SkPath const&, android::Paint const&)
+0.31%     0.00%  0       android::SkiaCanvas::getClipBounds(SkRect*) const
+0.31%     0.00%  0       android::SortedVectorImpl::indexOf(void const*) const
+0.31%     0.00%  0       android::android_view_DisplayListCanvas_drawRenderNode(long long, long long)
+0.31%     0.00%  0       android::nBuildMeasuredText(_JNIEnv*, _jclass*, long long, long long, _jcharArray*, unsigned char, unsigned char)
+0.31%     0.00%  0       androidx.media3.session.MediaSessionImpl.dispatchRemoteControllerTaskWithoutReturn
+0.31%     0.00%  0       androidx.media3.session.MediaSessionImpl.lambda$dispatchOnPeriodicSessionPositionInfoChanged$23
+0.31%     0.00%  0       androidx.media3.session.MediaSessionImpl.u
+0.31%     0.00%  0       androidx.media3.session.MediaSessionStub$Controller2Cb.onPeriodicSessionPositionInfoChanged
+0.31%     0.00%  0       androidx.media3.session.SessionPositionInfo.toBundle
+0.31%     0.00%  0       androidx.media3.session.legacy.IMediaControllerCallback$Stub$Proxy.onPlaybackStateChanged
+0.31%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat$MediaSessionImplApi23.setPlaybackState
+0.31%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat.setPlaybackState
+0.31%     0.00%  0       androidx.media3.session.n0.run
+0.31%     0.00%  0       art::(anonymous namespace)::ArgArray::BuildArgArrayFromObjectArray(art::ObjPtr<art::mirror::Object>, art::ObjPtr<art::mirror::ObjectArray<art::mirror::Object> >, art::ArtMethod*, art::Thread*)
+0.31%     0.00%  0       art::Array_createObjectArray(_JNIEnv*, _jclass*, _jclass*, int)
+0.31%     0.00%  0       art::CatchBlockStackVisitor::VisitFrame()
+0.31%     0.00%  0       art::ClassLinker::EnsureInitialized(art::Thread*, art::Handle<art::mirror::Class>, bool, bool)
+0.31%     0.00%  0       art::ClassLinker::InitializeClass(art::Thread*, art::Handle<art::mirror::Class>, bool, bool)
+0.31%     0.00%  0       art::ClassLinker::LinkFields(art::Thread*, art::Handle<art::mirror::Class>, bool, unsigned int*)
+0.31%     0.00%  0       art::ClassLinker::LinkInstanceFields(art::Thread*, art::Handle<art::mirror::Class>)
+0.31%     0.00%  0       art::ClassLinker::LinkMethods(art::Thread*, art::Handle<art::mirror::Class>, art::Handle<art::mirror::ObjectArray<art::mirror::Class> >, bool*, art::ArtMethod**)
+0.31%     0.00%  0       art::ClassLinker::LinkVirtualMethods(art::Thread*, art::Handle<art::mirror::Class>, std::__1::unordered_map<unsigned int, art::ClassLinker::MethodTranslation, std::__1::hash<unsigned int>, std::__1::equal_to<unsigned int>, std::__1::allocator<std::__1::pair<unsigned int const, art::ClassLinker::MethodTranslation> > >*)
+0.31%     0.00%  0       art::GetCalleeSaveMethodCaller(art::ArtMethod**, art::CalleeSaveType, bool)
+0.31%     0.00%  0       art::GetCalleeSaveMethodCallerAndOuterMethod(art::Thread*, art::CalleeSaveType)
+0.31%     0.00%  0       art::JNI<false>::GetIntArrayElements(_JNIEnv*, _jintArray*, unsigned char*)
+0.31%     0.00%  0       art::JniMethodEnd(unsigned int, art::Thread*)
+0.31%     0.00%  0       art::Monitor::TryLock(art::Thread*, bool)
+0.31%     0.00%  0       art::Mutex::ExclusiveLock(art::Thread*)
+0.31%     0.00%  0       art::QuickExceptionHandler::DoLongJump(bool)
+0.31%     0.00%  0       art::StackVisitor::GetDexPc(bool) const
+0.31%     0.00%  0       art::String_concat(_JNIEnv*, _jobject*, _jstring*)
+0.31%     0.00%  0       art::String_fastSubstring(_JNIEnv*, _jobject*, int, int)
+0.31%     0.00%  0       art::VMRuntime_notifyNativeAllocationsInternal(_JNIEnv*, _jobject*)
+0.31%     0.00%  0       art::gc::Heap::AllocWithNewTLAB(art::Thread*, unsigned int, bool, unsigned int*, unsigned int*, unsigned int*)
+0.31%     0.00%  0       art::gc::Heap::IsNonDiscontinuousSpaceHeapAddress(void const*) const
+0.31%     0.00%  0       art::mirror::Class::GetDirectInterface(art::Thread*, art::ObjPtr<art::mirror::Class>, unsigned int)
+0.31%     0.00%  0       art::mirror::String::AllocFromStrings(art::Thread*, art::Handle<art::mirror::String>, art::Handle<art::mirror::String>)
+0.31%     0.00%  0       art::x86::X86Context::SetSP(unsigned int)
+0.31%     0.00%  0       artAllocObjectFromCodeResolvedRegionTLAB
+0.31%     0.00%  0       artInitializeStaticStorageFromCode
+0.31%     0.00%  0       artQuickResolutionTrampoline
+0.31%     0.00%  0       artUnlockObjectFromCode
+0.31%     0.00%  0       art_quick_alloc_array_resolved16_region_tlab
+0.31%     0.00%  0       art_quick_initialize_static_storage
+0.31%     0.00%  0       art_quick_resolution_trampoline
+0.31%     0.00%  0       calloc
+0.31%     0.00%  0       com.android.icu.charset.CharsetDecoderICU.newInstance
+0.31%     0.00%  0       com.android.icu.charset.CharsetICU.newDecoder
+0.31%     0.00%  0       com.android.icu.util.regex.MatcherNative.matches
+0.31%     0.00%  0       com.android.internal.util.Preconditions.checkArgument
+0.31%     0.00%  0       hb_buffer_create
+0.31%     0.00%  0       icu_66::RegexCompile::RegexCompile(icu_66::RegexPattern*, UErrorCode&)
+0.31%     0.00%  0       icu_66::RegexCompile::findCaseInsensitiveStarters(int, icu_66::UnicodeSet*)
+0.31%     0.00%  0       icu_66::RegexCompile::matchStartType()
+0.31%     0.00%  0       icu_66::RegexMatcher::find()
+0.31%     0.00%  0       icu_66::RegexMatcher::matches(UErrorCode&)
+0.31%     0.00%  0       icu_66::RegexMatcher::reset(UText*)
+0.31%     0.00%  0       icu_66::UStack::UStack(UErrorCode&)
+0.31%     0.00%  0       icu_66::UVector64::UVector64(UErrorCode&)
+0.31%     0.00%  0       icu_66::UVector64::expandCapacity(int, UErrorCode&)
+0.31%     0.00%  0       icu_66::UVector::UVector(UErrorCode&)
+0.31%     0.00%  0       icu_66::UnicodeSet::closeOver(int)
+0.31%     0.00%  0       java.lang.String.substring
+0.31%     0.00%  0       java.lang.ThreadLocal$ThreadLocalMap.set
+0.31%     0.00%  0       java.lang.ThreadLocal.set
+0.31%     0.00%  0       java.lang.reflect.Array.newArray
+0.31%     0.00%  0       java.lang.reflect.Array.newInstance
+0.31%     0.00%  0       java.nio.DirectByteBuffer.getShort
+0.31%     0.00%  0       java.util.AbstractList.hashCode
+0.31%     0.00%  0       java.util.HashMap.newNode
+0.31%     0.00%  0       java.util.HashMap.put
+0.31%     0.00%  0       java.util.HashMap.putVal
+0.31%     0.00%  0       java.util.LinkedHashMap$LinkedKeySet.iterator
+0.31%     0.00%  0       java.util.Objects.equals
+0.31%     0.00%  0       java.util.concurrent.atomic.AtomicLongFieldUpdater$CASUpdater.getAndIncrement
+0.31%     0.00%  0       java.util.regex.Matcher.matches
+0.31%     0.00%  0       java.util.regex.Matcher.replaceAll
+0.31%     0.00%  0       libziparchive.so[+db63]
+0.31%     0.00%  0       memcmp_sse4
+0.31%     0.00%  0       minikin::ICULineBreakerPoolImpl::acquire(minikin::Locale const&)
+0.31%     0.00%  0       minikin::LayoutCacheKey::operator==(minikin::LayoutCacheKey const&) const
+0.31%     0.00%  0       minikin::LayoutPiece::LayoutPiece(minikin::U16StringPiece const&, minikin::Range const&, bool, minikin::MinikinPaint const&, minikin::StartHyphenEdit, minikin::EndHyphenEdit)
+0.31%     0.00%  0       minikin::MeasuredText::measure(minikin::U16StringPiece const&, bool, bool, minikin::MeasuredText*)
+0.31%     0.00%  0       minikin::StyleRun::getMetrics(minikin::U16StringPiece const&, std::__1::vector<float, std::__1::allocator<float> >*, minikin::LayoutPieces*, minikin::LayoutPieces*) const
+0.31%     0.00%  0       minikin::getNextWordBreakForCache(minikin::U16StringPiece const&, unsigned int)
+0.31%     0.00%  0       moe.rukamori.archivetune.MainActivity$onCreate$7$7$6$28$1.invokeSuspend
+0.31%     0.00%  0       moe.rukamori.archivetune.MainActivity$onCreate$7$7$6$31$1.invokeSuspend
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.component.d.n0
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.component.v0.invoke
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.component.x0.b
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.component.z.q
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.c1.invoke
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.h1.d
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.h1.e
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.h1.h
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.h1.i
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.j.f
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.playlist.OnlinePlaylistScreenKt$OnlinePlaylistScreen$2$1.invokeSuspend
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.v.invoke
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.screens.z0.invoke
+0.31%     0.00%  0       moe.rukamori.archivetune.ui.tv.w.f
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.Updater$getAllReleases$1.invokeSuspend
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.g1.A
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.g1.B
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.g1.j
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.g1.z
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.i1.a
+0.31%     0.00%  0       moe.rukamori.archivetune.utils.p.collect
+0.31%     0.00%  0       mterp_op_invoke_interface_range
+0.31%     0.00%  0       mterp_op_invoke_virtual_quick
+0.31%     0.00%  0       operator new[](unsigned int, std::nothrow_t const&)
+0.31%     0.00%  0       r8.a46.a
+0.31%     0.00%  0       r8.a46.b
+0.31%     0.00%  0       r8.af5.e
+0.31%     0.00%  0       r8.ahb.a
+0.31%     0.00%  0       r8.ahb.d
+0.31%     0.00%  0       r8.ahc.u0
+0.31%     0.00%  0       r8.al4.b
+0.31%     0.00%  0       r8.ap4.e
+0.31%     0.00%  0       r8.aq4.j
+0.31%     0.00%  0       r8.ar7.D1
+0.31%     0.00%  0       r8.asa.F
+0.31%     0.00%  0       r8.asa.H
+0.31%     0.00%  0       r8.asa.Q
+0.31%     0.00%  0       r8.asa.w
+0.31%     0.00%  0       r8.asa.x
+0.31%     0.00%  0       r8.aw7.a
+0.31%     0.00%  0       r8.az5.I
+0.31%     0.00%  0       r8.az5.W
+0.31%     0.00%  0       r8.az5.v0
+0.31%     0.00%  0       r8.be2.u1
+0.31%     0.00%  0       r8.bfa.emit
+0.31%     0.00%  0       r8.bg4.O
+0.31%     0.00%  0       r8.bg4.a
+0.31%     0.00%  0       r8.bg4.b
+0.31%     0.00%  0       r8.bg8.G
+0.31%     0.00%  0       r8.bh2.interceptContinuation
+0.31%     0.00%  0       r8.br0.c
+0.31%     0.00%  0       r8.br0.n
+0.31%     0.00%  0       r8.bua.f
+0.31%     0.00%  0       r8.c16.n
+0.31%     0.00%  0       r8.c92.a
+0.31%     0.00%  0       r8.ca4.a
+0.31%     0.00%  0       r8.ca4.b
+0.31%     0.00%  0       r8.cd0.fold [DEDUPED]
+0.31%     0.00%  0       r8.cg8.equals
+0.31%     0.00%  0       r8.ck0.isEmpty [DEDUPED]
+0.31%     0.00%  0       r8.ck1.C
+0.31%     0.00%  0       r8.ck1.k
+0.31%     0.00%  0       r8.ck1.p
+0.31%     0.00%  0       r8.ck1.r
+0.31%     0.00%  0       r8.cn5.D
+0.31%     0.00%  0       r8.co7.equals
+0.31%     0.00%  0       r8.co7.hashCode
+0.31%     0.00%  0       r8.cp4.a
+0.31%     0.00%  0       r8.cua.o
+0.31%     0.00%  0       r8.cua.w
+0.31%     0.00%  0       r8.dad.O0
+0.31%     0.00%  0       r8.dad.P0
+0.31%     0.00%  0       r8.dad.n1
+0.31%     0.00%  0       r8.dd7.q1
+0.31%     0.00%  0       r8.dn9.g
+0.31%     0.00%  0       r8.dn9.i
+0.31%     0.00%  0       r8.dq1.emit
+0.31%     0.00%  0       r8.e2a.a
+0.31%     0.00%  0       r8.e2a.emit
+0.31%     0.00%  0       r8.eba.invoke
+0.31%     0.00%  0       r8.ec6.h
+0.31%     0.00%  0       r8.eh8.T
+0.31%     0.00%  0       r8.eh8.U
+0.31%     0.00%  0       r8.eo7.equals
+0.31%     0.00%  0       r8.f64.emit
+0.31%     0.00%  0       r8.fd7.b
+0.31%     0.00%  0       r8.fh5.<init>
+0.31%     0.00%  0       r8.flb.<init>
+0.31%     0.00%  0       r8.fo4.a
+0.31%     0.00%  0       r8.fy.invoke
+0.31%     0.00%  0       r8.g3a.f
+0.31%     0.00%  0       r8.g53.j
+0.31%     0.00%  0       r8.gc2.iterator
+0.31%     0.00%  0       r8.gk.d
+0.31%     0.00%  0       r8.gk.m
+0.31%     0.00%  0       r8.gk.n
+0.31%     0.00%  0       r8.gv2.C1
+0.31%     0.00%  0       r8.gv2.y1
+0.31%     0.00%  0       r8.gv2.z1
+0.31%     0.00%  0       r8.gxb.invoke
+0.31%     0.00%  0       r8.h4.N1
+0.31%     0.00%  0       r8.h4.u1
+0.31%     0.00%  0       r8.h4a.d
+0.31%     0.00%  0       r8.h64.invokeSuspend [DEDUPED]
+0.31%     0.00%  0       r8.h68.Q
+0.31%     0.00%  0       r8.ha9.invoke
+0.31%     0.00%  0       r8.hec.a [DEDUPED]
+0.31%     0.00%  0       r8.hf2.intercepted
+0.31%     0.00%  0       r8.hh8.z0
+0.31%     0.00%  0       r8.hy0.equals
+0.31%     0.00%  0       r8.i08.c
+0.31%     0.00%  0       r8.i64.invokeSuspend
+0.31%     0.00%  0       r8.i7b.invokeSuspend
+0.31%     0.00%  0       r8.i83.a
+0.31%     0.00%  0       r8.ibc.g
+0.31%     0.00%  0       r8.ig4.b
+0.31%     0.00%  0       r8.ig4.o
+0.31%     0.00%  0       r8.ig8.iterator
+0.31%     0.00%  0       r8.in4.Y
+0.31%     0.00%  0       r8.ip7.invoke
+0.31%     0.00%  0       r8.is.invoke
+0.31%     0.00%  0       r8.isb.b
+0.31%     0.00%  0       r8.jg3.g
+0.31%     0.00%  0       r8.jr.S0
+0.31%     0.00%  0       r8.jw2.d
+0.31%     0.00%  0       r8.k49.setValue
+0.31%     0.00%  0       r8.ka6.equals
+0.31%     0.00%  0       r8.kj3.invoke
+0.31%     0.00%  0       r8.kk.a
+0.31%     0.00%  0       r8.kw2.l
+0.31%     0.00%  0       r8.ky8.A0
+0.31%     0.00%  0       r8.l94.C1
+0.31%     0.00%  0       r8.l94.v1
+0.31%     0.00%  0       r8.le3.a
+0.31%     0.00%  0       r8.le5.invoke
+0.31%     0.00%  0       r8.lq5.G0
+0.31%     0.00%  0       r8.lr.invoke
+0.31%     0.00%  0       r8.lt7.invoke
+0.31%     0.00%  0       r8.lv2.invoke
+0.31%     0.00%  0       r8.lw9.R
+0.31%     0.00%  0       r8.lw9.c
+0.31%     0.00%  0       r8.lz5.l
+0.31%     0.00%  0       r8.lz5.m
+0.31%     0.00%  0       r8.m15.b
+0.31%     0.00%  0       r8.m22.invoke
+0.31%     0.00%  0       r8.m59.invoke
+0.31%     0.00%  0       r8.m8.invoke
+0.31%     0.00%  0       r8.m85.v1
+0.31%     0.00%  0       r8.maa.invoke
+0.31%     0.00%  0       r8.mac.h
+0.31%     0.00%  0       r8.mac.i
+0.31%     0.00%  0       r8.mac.m
+0.31%     0.00%  0       r8.mo4.m0
+0.31%     0.00%  0       r8.n27.b
+0.31%     0.00%  0       r8.n31.invoke
+0.31%     0.00%  0       r8.n92.o
+0.31%     0.00%  0       r8.nc0.G
+0.31%     0.00%  0       r8.nc1.G
+0.31%     0.00%  0       r8.nc1.J
+0.31%     0.00%  0       r8.nc1.send
+0.31%     0.00%  0       r8.nc3.invoke
+0.31%     0.00%  0       r8.nt7.invoke
+0.31%     0.00%  0       r8.nua.contains
+0.31%     0.00%  0       r8.nv2.k0 [DEDUPED]
+0.31%     0.00%  0       r8.nx1.E0
+0.31%     0.00%  0       r8.nx1.G0
+0.31%     0.00%  0       r8.ny6.invoke
+0.31%     0.00%  0       r8.o41.invoke
+0.31%     0.00%  0       r8.o42.invoke
+0.31%     0.00%  0       r8.o4d.e
+0.31%     0.00%  0       r8.o57.y
+0.31%     0.00%  0       r8.o8.dispose
+0.31%     0.00%  0       r8.oc3.M
+0.31%     0.00%  0       r8.oc3.N
+0.31%     0.00%  0       r8.oc3.Q0
+0.31%     0.00%  0       r8.oc3.i1
+0.31%     0.00%  0       r8.ol4.C
+0.31%     0.00%  0       r8.on4.<init>
+0.31%     0.00%  0       r8.ow.f
+0.31%     0.00%  0       r8.p1.invoke
+0.31%     0.00%  0       r8.p16.a
+0.31%     0.00%  0       r8.p53.collect
+0.31%     0.00%  0       r8.p64.collect
+0.31%     0.00%  0       r8.p84.b
+0.31%     0.00%  0       r8.p84.c
+0.31%     0.00%  0       r8.p84.d
+0.31%     0.00%  0       r8.p84.h
+0.31%     0.00%  0       r8.pc2.h
+0.31%     0.00%  0       r8.pg4.M
+0.31%     0.00%  0       r8.pg4.Q
+0.31%     0.00%  0       r8.pg4.R
+0.31%     0.00%  0       r8.pg4.b
+0.31%     0.00%  0       r8.pg4.c0
+0.31%     0.00%  0       r8.pg4.f
+0.31%     0.00%  0       r8.pg4.j0
+0.31%     0.00%  0       r8.pg4.k
+0.31%     0.00%  0       r8.pg4.m0
+0.31%     0.00%  0       r8.pg4.p0
+0.31%     0.00%  0       r8.pt0.invoke
+0.31%     0.00%  0       r8.pv.u1
+0.31%     0.00%  0       r8.q17.c
+0.31%     0.00%  0       r8.q77.E
+0.31%     0.00%  0       r8.q7b.invokeSuspend
+0.31%     0.00%  0       r8.q94.t0
+0.31%     0.00%  0       r8.qgc.b
+0.31%     0.00%  0       r8.qh5.J
+0.31%     0.00%  0       r8.qh5.M
+0.31%     0.00%  0       r8.qh5.O
+0.31%     0.00%  0       r8.qh5.cancel
+0.31%     0.00%  0       r8.qh5.d0
+0.31%     0.00%  0       r8.qo4.t
+0.31%     0.00%  0       r8.qoc.invoke
+0.31%     0.00%  0       r8.qua.c
+0.31%     0.00%  0       r8.qx.invoke
+0.31%     0.00%  0       r8.r42.invoke
+0.31%     0.00%  0       r8.r58.d
+0.31%     0.00%  0       r8.r7b.collect
+0.31%     0.00%  0       r8.rk0.m0
+0.31%     0.00%  0       r8.rr.B
+0.31%     0.00%  0       r8.rr.J
+0.31%     0.00%  0       r8.rr.a
+0.31%     0.00%  0       r8.rr.g
+0.31%     0.00%  0       r8.rr.requestFocus
+0.31%     0.00%  0       r8.rr.z
+0.31%     0.00%  0       r8.rx.invoke
+0.31%     0.00%  0       r8.rx.invokeSuspend
+0.31%     0.00%  0       r8.s27.o1
+0.31%     0.00%  0       r8.s48.invoke
+0.31%     0.00%  0       r8.s76.invoke
+0.31%     0.00%  0       r8.se1.invoke
+0.31%     0.00%  0       r8.sgc.hashCode
+0.31%     0.00%  0       r8.sja.invokeSuspend
+0.31%     0.00%  0       r8.sk7.b
+0.31%     0.00%  0       r8.sk7.d
+0.31%     0.00%  0       r8.sr9.invoke
+0.31%     0.00%  0       r8.ss.invoke
+0.31%     0.00%  0       r8.st.b
+0.31%     0.00%  0       r8.sy.invoke
+0.31%     0.00%  0       r8.t73.invoke
+0.31%     0.00%  0       r8.te1.invoke
+0.31%     0.00%  0       r8.tja.o
+0.31%     0.00%  0       r8.to4.K
+0.31%     0.00%  0       r8.tp1.send
+0.31%     0.00%  0       r8.u4.resumeWith
+0.31%     0.00%  0       r8.uaa.J0
+0.31%     0.00%  0       r8.uaa.h0
+0.31%     0.00%  0       r8.ub2.e
+0.31%     0.00%  0       r8.uca.invoke
+0.31%     0.00%  0       r8.uh.invoke
+0.31%     0.00%  0       r8.ui.invoke
+0.31%     0.00%  0       r8.ui4.D
+0.31%     0.00%  0       r8.ui4.S
+0.31%     0.00%  0       r8.uoa.x
+0.31%     0.00%  0       r8.uv7.f2
+0.31%     0.00%  0       r8.v7a.d
+0.31%     0.00%  0       r8.vac.<init>
+0.31%     0.00%  0       r8.vac.C
+0.31%     0.00%  0       r8.ve5.<init>
+0.31%     0.00%  0       r8.vf.invoke
+0.31%     0.00%  0       r8.w74.collect
+0.31%     0.00%  0       r8.wk1.I
+0.31%     0.00%  0       r8.wk1.R
+0.31%     0.00%  0       r8.wk1.W
+0.31%     0.00%  0       r8.wk1.c
+0.31%     0.00%  0       r8.wk7.A
+0.31%     0.00%  0       r8.wk7.m
+0.31%     0.00%  0       r8.wk7.n
+0.31%     0.00%  0       r8.wk7.v
+0.31%     0.00%  0       r8.wm5.r
+0.31%     0.00%  0       r8.wv1.invoke
+0.31%     0.00%  0       r8.wv1.invokeSuspend
+0.31%     0.00%  0       r8.wz1.X0
+0.31%     0.00%  0       r8.x60.a
+0.31%     0.00%  0       r8.x60.d
+0.31%     0.00%  0       r8.x60.f
+0.31%     0.00%  0       r8.x60.g
+0.31%     0.00%  0       r8.x84.a
+0.31%     0.00%  0       r8.x96.equals
+0.31%     0.00%  0       r8.xc7.invoke
+0.31%     0.00%  0       r8.xd7.a
+0.31%     0.00%  0       r8.xe5.<init>
+0.31%     0.00%  0       r8.xh6.invoke
+0.31%     0.00%  0       r8.xm4.b0
+0.31%     0.00%  0       r8.xm4.c0
+0.31%     0.00%  0       r8.xq.m
+0.31%     0.00%  0       r8.xz1.fold
+0.31%     0.00%  0       r8.y37.invoke
+0.31%     0.00%  0       r8.ygb.invoke
+0.31%     0.00%  0       r8.yl2.collect
+0.31%     0.00%  0       r8.yn4.I
+0.31%     0.00%  0       r8.yn4.Y
+0.31%     0.00%  0       r8.yn9.a
+0.31%     0.00%  0       r8.yn9.g
+0.31%     0.00%  0       r8.yy.invoke
+0.31%     0.00%  0       r8.yz1.equals [DEDUPED]
+0.31%     0.00%  0       r8.z10.invoke
+0.31%     0.00%  0       r8.zb0.c
+0.31%     0.00%  0       r8.zd8.a
+0.31%     0.00%  0       r8.zg9.b
+0.31%     0.00%  0       r8.zg9.c
+0.31%     0.00%  0       r8.zgb.invoke
+0.31%     0.00%  0       r8.zk4.K
+0.31%     0.00%  0       r8.zp1.collect
+0.31%     0.00%  0       r8.zq6.c
+0.31%     0.00%  0       r8.zub.invoke
+0.31%     0.00%  0       realloc
+0.31%     0.00%  0       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::reallocate(void*, unsigned long, unsigned long)
+0.31%     0.00%  0       scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::releaseToOSMaybe(scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::SizeClassInfo*, unsigned long, bool)
+0.31%     0.00%  0       scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::drain(scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::PerClass*, unsigned long)
+0.31%     0.00%  0       scudo::unmap(void*, unsigned long, unsigned long, scudo::MapPlatformData*)
+0.31%     0.00%  0       scudo_calloc
+0.31%     0.00%  0       scudo_realloc
+0.31%     0.00%  0       shallowTextClone(UText*, UText const*, UErrorCode*)
+0.31%     0.00%  0       sun.misc.Cleaner.create
+0.31%     0.00%  0       ubrk_setUText_66
+0.31%     0.00%  0       ubrk_setUText_android
+0.31%     0.00%  0       ucstrTextClone(UText*, UText const*, signed char, UErrorCode*)
+0.31%     0.00%  0       uprv_realloc_66
+0.31%     0.00%  0       utext_clone_66
+0.31%     0.00%  0       utext_openUChars_66
+0.31%     0.00%  0       void android::MinikinUtils::forFontRun<android::DrawTextFunctor>(minikin::Layout const&, android::Paint*, android::DrawTextFunctor&)
+0.31%     0.00%  0       void minikin::LayoutCache::getOrCreate<minikin::AdvancesCompositor>(minikin::U16StringPiece const&, minikin::Range const&, minikin::MinikinPaint const&, bool, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::AdvancesCompositor&)
+0.31%     0.00%  0       void scudo::releaseFreeMemoryToOS<scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::TransferBatch, scudo::ReleaseRecorder, scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::releaseToOSMaybe(scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::SizeClassInfo*, unsigned long, bool)::'lambda'(unsigned long)>(scudo::IntrusiveList<scudo::SizeClassAllocatorLocalCache<scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000> >::TransferBatch> const&, unsigned long, unsigned long, unsigned long, unsigned long, scudo::ReleaseRecorder*, scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::releaseToOSMaybe(scudo::SizeClassAllocator32<scudo::TableSizeClassMap<scudo::AndroidSizeClassConfig>, 18ul, 1000, 1000>::SizeClassInfo*, unsigned long, bool)::'lambda'(unsigned long))
+0.31%     0.00%  0       void std::__1::__sort<art::LinkFieldsComparator&, std::__1::__deque_iterator<art::ArtField*, art::ArtField**, art::ArtField*&, art::ArtField***, int, 1024> >(std::__1::__deque_iterator<art::ArtField*, art::ArtField**, art::ArtField*&, art::ArtField***, int, 1024>, std::__1::__deque_iterator<art::ArtField*, art::ArtField**, art::ArtField*&, art::ArtField***, int, 1024>, art::LinkFieldsComparator&)

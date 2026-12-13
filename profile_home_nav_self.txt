@@ -1,0 +1,142 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 16
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 171
+Event count: 427500000
+
+Overhead  Sample  Symbol
+7.02%     12      [kernel.kallsyms][+ffffffff8598a3b0]
+3.51%     6       [kernel.kallsyms][+ffffffff8662d470]
+2.34%     4       r8.rk7.g
+1.75%     3       [kernel.kallsyms][+ffffffff85aa9d52]
+1.75%     3       [kernel.kallsyms][+ffffffff85bc6bad]
+1.75%     3       [kernel.kallsyms][+ffffffff86631c10]
+1.75%     3       [kernel.kallsyms][+ffffffff86631c4d]
+1.75%     3       artInstanceOfFromCode
+1.17%     2       __futex_wait_ex(void volatile*, bool, int, bool, timespec const*)
+1.17%     2       art_jni_trampoline
+1.17%     2       art_quick_alloc_object_resolved_region_tlab
+1.17%     2       art_quick_imt_conflict_trampoline
+1.17%     2       java.lang.StringBuilder.append
+1.17%     2       r8.cua.e
+1.17%     2       r8.j82.x
+0.58%     1       GraphicsJNI::irect_to_jrect(SkIRect const&, _JNIEnv*, _jobject*)
+0.58%     1       QuickImtConflictTrampoline
+0.58%     1       SkPath::close()
+0.58%     1       [kernel.kallsyms][+ffffffff8584e4fd]
+0.58%     1       [kernel.kallsyms][+ffffffff8584e509]
+0.58%     1       [kernel.kallsyms][+ffffffff8598a8f9]
+0.58%     1       [kernel.kallsyms][+ffffffff8598ab0b]
+0.58%     1       [kernel.kallsyms][+ffffffff85a25fb1]
+0.58%     1       [kernel.kallsyms][+ffffffff85a5c812]
+0.58%     1       [kernel.kallsyms][+ffffffff85ae0b9d]
+0.58%     1       [kernel.kallsyms][+ffffffff85bb13a4]
+0.58%     1       [kernel.kallsyms][+ffffffff85bd1601]
+0.58%     1       [kernel.kallsyms][+ffffffff86246f1d]
+0.58%     1       [kernel.kallsyms][+ffffffff862528be]
+0.58%     1       [kernel.kallsyms][+ffffffff86618334]
+0.58%     1       [kernel.kallsyms][+ffffffff86a0009d]
+0.58%     1       __divdi3
+0.58%     1       __kernel_vsyscall
+0.58%     1       android.graphics.Shader.<init> [DEDUPED]
+0.58%     1       android.os.Handler.postDelayed
+0.58%     1       android.os.Message.recycleUnchecked
+0.58%     1       android.os.MessageQueue.next
+0.58%     1       android.os.MessageQueue.removeMessages
+0.58%     1       android.text.TextLine.obtain
+0.58%     1       android.util.ArrayMap.indexOf
+0.58%     1       android.view.Choreographer.postCallbackDelayedInternal
+0.58%     1       android.view.Surface.getGenerationId
+0.58%     1       android.view.ViewGroup.dispatchGetDisplayList
+0.58%     1       android::DisplayEventDispatcher::processPendingEvents(long long*, unsigned long long*, unsigned int*)
+0.58%     1       android::nBuildMeasuredText(_JNIEnv*, _jclass*, long long, long long, _jcharArray*, unsigned char, unsigned char)
+0.58%     1       android::uirenderer::renderthread::DrawFrameTask::postAndWait()
+0.58%     1       android::uptimeMillis()
+0.58%     1       art::CodeInfo::DecodeDexRegisterMap(unsigned int, unsigned int, art::DexRegisterMap*) const
+0.58%     1       art::IndirectReferenceTable::GetChecked(void*) const
+0.58%     1       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+0.58%     1       art::JniMethodFastStart(art::Thread*)
+0.58%     1       art::Monitor::TryLock(art::Thread*, bool)
+0.58%     1       art::System_arraycopy(_JNIEnv*, _jclass*, _jobject*, int, _jobject*, int, int)
+0.58%     1       art::Thread::DecodeJObject(_jobject*) const
+0.58%     1       art::gc::Heap::IsMovableObject(art::ObjPtr<art::mirror::Object>) const
+0.58%     1       art::jit::Jit::InvokeVirtualOrInterface(art::ObjPtr<art::mirror::Object>, art::ArtMethod*, unsigned int, art::ArtMethod*)
+0.58%     1       art::mirror::Class::FindInterfaceMethod(art::ObjPtr<art::mirror::DexCache>, unsigned int, art::PointerSize)
+0.58%     1       art::mirror::Object::Clone(art::Handle<art::mirror::Object>, art::Thread*)
+0.58%     1       art_quick_read_barrier_mark_reg05
+0.58%     1       icu_66::RegexMatcher::MatchChunkAt(int, signed char, UErrorCode&)
+0.58%     1       java.lang.Throwable.setStackTrace
+0.58%     1       java.util.Arrays.rangeCheck
+0.58%     1       java.util.Formatter$FormatSpecifier.localizedMagnitude
+0.58%     1       java.util.TreeMap.deleteEntry
+0.58%     1       java.util.concurrent.atomic.AtomicIntegerFieldUpdater$AtomicIntegerFieldUpdaterImpl.set
+0.58%     1       java.util.regex.Matcher.replaceAll
+0.58%     1       java.util.regex.Matcher.start
+0.58%     1       moe.rukamori.archivetune.MainActivity.dispatchKeyEvent
+0.58%     1       moe.rukamori.archivetune.sponsorblock.b.a
+0.58%     1       moe.rukamori.archivetune.ui.tv.e.b
+0.58%     1       pthread_getspecific
+0.58%     1       r8.ao7.P
+0.58%     1       r8.asa.n
+0.58%     1       r8.aza.invoke
+0.58%     1       r8.ck1.resumeWith
+0.58%     1       r8.cua.f
+0.58%     1       r8.cua.m
+0.58%     1       r8.cua.p
+0.58%     1       r8.cua.t
+0.58%     1       r8.dn9.a
+0.58%     1       r8.dq1.emit
+0.58%     1       r8.ff8.<init>
+0.58%     1       r8.fn4.d
+0.58%     1       r8.fra.invoke
+0.58%     1       r8.glb.u
+0.58%     1       r8.gv2.C1
+0.58%     1       r8.j82.b
+0.58%     1       r8.j82.e
+0.58%     1       r8.jj9.y
+0.58%     1       r8.jn4.d
+0.58%     1       r8.k75.V1
+0.58%     1       r8.l22.g
+0.58%     1       r8.ly5.c
+0.58%     1       r8.m95.b
+0.58%     1       r8.mea.b
+0.58%     1       r8.my6.invoke
+0.58%     1       r8.mz5.h
+0.58%     1       r8.n62.invoke
+0.58%     1       r8.nc2.a
+0.58%     1       r8.od2.E1
+0.58%     1       r8.ol4.m
+0.58%     1       r8.qj7.g
+0.58%     1       r8.qv7.h
+0.58%     1       r8.r7b.getValue
+0.58%     1       r8.rk7.l
+0.58%     1       r8.rnc.o
+0.58%     1       r8.rr.dispatchDraw
+0.58%     1       r8.rs.invoke
+0.58%     1       r8.rv7.invoke
+0.58%     1       r8.rw9.S
+0.58%     1       r8.sk7.c
+0.58%     1       r8.sk7.g
+0.58%     1       r8.t72.a
+0.58%     1       r8.t72.d
+0.58%     1       r8.tw.r0
+0.58%     1       r8.uoa.K
+0.58%     1       r8.uoa.z
+0.58%     1       r8.uv7.G
+0.58%     1       r8.uv7.z1
+0.58%     1       r8.vac.<init>
+0.58%     1       r8.wk7.l
+0.58%     1       r8.x46.<init>
+0.58%     1       r8.x7b.i
+0.58%     1       r8.ygb.invoke
+0.58%     1       r8.yn9.a
+0.58%     1       r8.yt2.a
+0.58%     1       r8.yy5.e
+0.58%     1       r8.yy5.i0
+0.58%     1       std::__1::__function::__func<bool art::hiddenapi::ShouldDenyAccessToMember<art::ArtMethod>(art::ArtMethod*, art::hiddenapi::AccessContext const&, art::hiddenapi::AccessMethod)::'lambda'(), std::__1::allocator<bool art::hiddenapi::ShouldDenyAccessToMember<art::ArtMethod>(art::ArtMethod*, art::hiddenapi::AccessContext const&, art::hiddenapi::AccessMethod)::'lambda'()>, art::hiddenapi::AccessContext ()>::destroy()
+0.58%     1       sun.misc.FloatingDecimal.getBinaryToASCIIConverter
+0.58%     1       sun.misc.Unsafe.getAndAddInt
+0.58%     1       sun.misc.Unsafe.getAndSetObject
+0.58%     1       systemTime
+0.58%     1       void hb_ot_map_t::apply<GPOSProxy>(GPOSProxy const&, hb_ot_shape_plan_t const*, hb_font_t*, hb_buffer_t*) const
+0.58%     1       void minikin::LayoutCache::getOrCreate<minikin::AdvancesCompositor>(minikin::U16StringPiece const&, minikin::Range const&, minikin::MinikinPaint const&, bool, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::AdvancesCompositor&)

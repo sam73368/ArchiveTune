@@ -1,0 +1,35 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 30
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 3495
+Event count: 8737500000
+
+Overhead  Sample  Tid    Command
+68.38%    2390    3716   RenderThread
+9.21%     322     3672   moe.rukamori.archivetune.debug
+8.18%     286     3751   ExoPlayer:Playb
+5.06%     177     10271  MediaCodec_loop
+2.03%     71      3683   HeapTaskDaemon
+0.80%     28      3684   ReferenceQueueD
+0.74%     26      4510   GrallocUploadTh
+0.72%     25      10272  HwBinder:3672_1
+0.66%     23      10064  DefaultDispatch
+0.63%     22      10035  DefaultDispatch
+0.54%     19      12294  DefaultDispatch
+0.46%     16      10081  DefaultDispatch
+0.40%     14      3733   PerfDiagnostics
+0.37%     13      12296  DefaultDispatch
+0.34%     12      3689   Profile Saver
+0.31%     11      12295  DefaultDispatch
+0.20%     7       10055  DefaultDispatch
+0.20%     7       10103  DefaultDispatch
+0.14%     5       3871   usercontent.com
+0.14%     5       10052  DefaultDispatch
+0.11%     4       3724   DefaultExecutor
+0.11%     4       10050  DefaultDispatch
+0.06%     2       3682   Jit thread pool
+0.06%     2       10065  DefaultDispatch
+0.03%     1       3738   sic.youtube.com
+0.03%     1       3767   pool-2-thread-2
+0.03%     1       4493   pool-3-thread-4
+0.03%     1       10036  DefaultDispatch

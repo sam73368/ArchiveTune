@@ -1,0 +1,175 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 22
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 227
+Event count: 567500000
+
+Overhead  Sample  Symbol
+5.73%     13      [kernel.kallsyms][+ffffffff86631c4d]
+4.85%     11      [kernel.kallsyms][+ffffffff86631c10]
+2.64%     6       kotlinx.serialization.json.internal.JsonToStringWriter.appendStringSlowPath | kotlinx.serialization.json.internal.JsonToStringWriter.ensureAdditionalCapacity | kotlinx.serialization.json.internal.JsonToStringWriter.writeQuoted | kotlinx.serialization.json.internal.StringOpsKt.getESCAPE_MARKERS (+1)
+1.76%     4       [kernel.kallsyms][+ffffffff8598a3b0]
+1.76%     4       [kernel.kallsyms][+ffffffff859eb7c4]
+1.76%     4       art::ReadBarrier::Mark(art::mirror::Object*)
+1.76%     4       java.lang.String.replace
+1.32%     3       libmonochrome.so[+120d182]
+1.32%     3       okio.-Base64.decodeBase64ToArray | okio.ByteString$Companion.decodeBase64
+0.88%     2       [kernel.kallsyms][+ffffffff8584e4f5]
+0.88%     2       [kernel.kallsyms][+ffffffff85bb2406]
+0.88%     2       android.view.Choreographer.doCallbacks
+0.88%     2       art::ArtMethod* art::ClassLinker::ResolveMethod<(art::ClassLinker::ResolveMode)0>(art::Thread*, unsigned int, art::ArtMethod*, art::InvokeType)
+0.88%     2       art::Signature::operator==(art::Signature const&) const
+0.88%     2       art::mirror::Class::FindInterfaceMethod(std::__1::basic_string_view<char, std::__1::char_traits<char> >, art::Signature const&, art::PointerSize)
+0.88%     2       art_jni_trampoline
+0.88%     2       java.lang.Object.hashCode
+0.88%     2       java.util.ArrayList$Itr.next
+0.88%     2       java.util.ArrayList.add
+0.88%     2       memmove_generic
+0.88%     2       mterp_op_invoke_virtual_quick
+0.88%     2       androidx.compose.runtime.snapshots.SnapshotKt.readable | androidx.compose.runtime.snapshots.SnapshotKt.valid | androidx.compose.runtime.snapshots.StateRecord.getNext$runtime | androidx.compose.runtime.snapshots.StateRecord.getSnapshotId$runtime
+0.88%     2       kotlin.collections.CollectionsKt___CollectionsKt.toByteArray
+0.88%     2       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::allocate(unsigned long, scudo::Chunk::Origin, unsigned long, bool)
+0.88%     2       strlen_generic
+0.44%     1       .bh2.get restrict
+0.44%     1       .xz1.get restrict
+0.44%     1       ExecuteMterpImpl
+0.44%     1       MterpInvokeVirtualQuick
+0.44%     1       MterpNewInstance
+0.44%     1       [kernel.kallsyms][+ffffffff8584e511]
+0.44%     1       [kernel.kallsyms][+ffffffff8598ab5b]
+0.44%     1       [kernel.kallsyms][+ffffffff85a332d1]
+0.44%     1       [kernel.kallsyms][+ffffffff85a5ba81]
+0.44%     1       [kernel.kallsyms][+ffffffff85aa6664]
+0.44%     1       [kernel.kallsyms][+ffffffff85aa9d52]
+0.44%     1       [kernel.kallsyms][+ffffffff85b907af]
+0.44%     1       [kernel.kallsyms][+ffffffff85bab45d]
+0.44%     1       [kernel.kallsyms][+ffffffff85bc6bad]
+0.44%     1       [kernel.kallsyms][+ffffffff85bdfc30]
+0.44%     1       [kernel.kallsyms][+ffffffff85bf2f68]
+0.44%     1       [kernel.kallsyms][+ffffffff85bf8b1b]
+0.44%     1       [kernel.kallsyms][+ffffffff85c02640]
+0.44%     1       [kernel.kallsyms][+ffffffff85c502c7]
+0.44%     1       [kernel.kallsyms][+ffffffff85c50440]
+0.44%     1       [kernel.kallsyms][+ffffffff85c56220]
+0.44%     1       [kernel.kallsyms][+ffffffff85de13ff]
+0.44%     1       [kernel.kallsyms][+ffffffff85dfc00a]
+0.44%     1       [kernel.kallsyms][+ffffffff8623fae2]
+0.44%     1       [kernel.kallsyms][+ffffffff862442bf]
+0.44%     1       [kernel.kallsyms][+ffffffff86248594]
+0.44%     1       [kernel.kallsyms][+ffffffff8624b509]
+0.44%     1       [kernel.kallsyms][+ffffffff86252ab9]
+0.44%     1       [kernel.kallsyms][+ffffffff863066b0]
+0.44%     1       [kernel.kallsyms][+ffffffff86599d64]
+0.44%     1       [kernel.kallsyms][+ffffffff86a0009d]
+0.44%     1       [kernel.kallsyms][+ffffffff86a46190]
+0.44%     1       [kernel.kallsyms][+ffffffffc02a873d]
+0.44%     1       _ZNSt3__110__function6__funcIZN3artL33GetHiddenapiAccessContextFunctionEPNS2_6ThreadEE3$_0NS_9allocatorIS5_EEFNS2_9hiddenapi13AccessContextEvEE7destroyEv$ac2eb853624242cd1660a1c0d3aedc94
+0.44%     1       __kernel_vsyscall
+0.44%     1       __libc_shared_globals()
+0.44%     1       __x86.get_pc_thunk.bx
+0.44%     1       android.icu.util.Currency.getInstance
+0.44%     1       android.os.Handler.sendMessageAtTime
+0.44%     1       android.os.Handler.toString
+0.44%     1       android.os.Looper.loop
+0.44%     1       android.view.Choreographer$FrameDisplayEventReceiver.onVsync
+0.44%     1       android.view.Choreographer.doFrame
+0.44%     1       android.view.ViewGroup.dispatchGetDisplayList
+0.44%     1       android::RefBase::incStrong(void const*) const
+0.44%     1       androidx.core.graphics.drawable.IconCompat.e
+0.44%     1       androidx.media3.common.BasePlayer.getCurrentMediaItem
+0.44%     1       art::(anonymous namespace)::ProcessEncodedAnnotation(art::(anonymous namespace)::ClassData const&, unsigned char const**) (.llvm.15580179568276212168)
+0.44%     1       art::CharsetUtils_toUtf8Bytes(_JNIEnv*, _jclass*, _jstring*, int, int)
+0.44%     1       art::IndirectReferenceTable::GetChecked(void*) const
+0.44%     1       art::JNI<false>::GetStringCritical(_JNIEnv*, _jstring*, unsigned char*)
+0.44%     1       art::JNI<false>::ReleaseStringChars(_JNIEnv*, _jstring*, unsigned short const*)
+0.44%     1       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+0.44%     1       art::MemMap::MemMap(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned char*, unsigned int, void*, unsigned int, int, bool, unsigned int)
+0.44%     1       art::Reference_getReferent(_JNIEnv*, _jobject*)
+0.44%     1       art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)
+0.44%     1       artAllocStringFromCharsFromCodeRegionTLAB
+0.44%     1       art_quick_alloc_array_resolved16_region_tlab
+0.44%     1       art_quick_alloc_array_resolved32_region_tlab
+0.44%     1       art_quick_alloc_object_initialized_region_tlab
+0.44%     1       art_quick_invoke_static_stub
+0.44%     1       art_quick_invoke_stub
+0.44%     1       bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+0.44%     1       clock_gettime
+0.44%     1       java.lang.AbstractStringBuilder.append
+0.44%     1       java.lang.Byte.byteValue [DEDUPED]
+0.44%     1       java.lang.Character.codePointAt
+0.44%     1       java.lang.Character.isWhitespace
+0.44%     1       java.lang.Class.getName
+0.44%     1       java.lang.Object.toString
+0.44%     1       java.lang.String.getChars
+0.44%     1       java.lang.StringBuilder.append
+0.44%     1       java.lang.StringFactory.newStringFromBytes
+0.44%     1       java.lang.System.identityHashCode
+0.44%     1       java.lang.ThreadLocal$ThreadLocalMap.set
+0.44%     1       java.lang.ref.Reference.get
+0.44%     1       java.util.ArrayList$Itr.hasNext [DEDUPED]
+0.44%     1       java.util.ArrayList.get
+0.44%     1       java.util.TreeSet.add
+0.44%     1       libmonochrome.so[+1102cf5]
+0.44%     1       libmonochrome.so[+11479ba]
+0.44%     1       libmonochrome.so[+11eea52]
+0.44%     1       libmonochrome.so[+11ef4e0]
+0.44%     1       libmonochrome.so[+11f252c]
+0.44%     1       libmonochrome.so[+1202681]
+0.44%     1       libmonochrome.so[+1203ceb]
+0.44%     1       libmonochrome.so[+120a224]
+0.44%     1       libmonochrome.so[+120b760]
+0.44%     1       libmonochrome.so[+120b90d]
+0.44%     1       libmonochrome.so[+120dcf2]
+0.44%     1       libmonochrome.so[+120dd67]
+0.44%     1       libmonochrome.so[+120dfa1]
+0.44%     1       libmonochrome.so[+121c24d]
+0.44%     1       libmonochrome.so[+12217e1]
+0.44%     1       libmonochrome.so[+1237849]
+0.44%     1       libmonochrome.so[+12513a1]
+0.44%     1       libmonochrome.so[+126123a]
+0.44%     1       libmonochrome.so[+1266c4c]
+0.44%     1       libmonochrome.so[+126a07d]
+0.44%     1       libmonochrome.so[+126ac60]
+0.44%     1       libmonochrome.so[+126bc46]
+0.44%     1       libmonochrome.so[+127000a]
+0.44%     1       libmonochrome.so[+1270526]
+0.44%     1       libmonochrome.so[+127d45f]
+0.44%     1       libmonochrome.so[+1287085]
+0.44%     1       libmonochrome.so[+1319043]
+0.44%     1       libmonochrome.so[+1337879]
+0.44%     1       libmonochrome.so[+1c8b92e]
+0.44%     1       libmonochrome.so[+1d66029]
+0.44%     1       libmonochrome.so[+1f85eb5]
+0.44%     1       libmonochrome.so[+25eaecf]
+0.44%     1       libmonochrome.so[+25eb55f]
+0.44%     1       libmonochrome.so[+3554540]
+0.44%     1       libmonochrome.so[+876050]
+0.44%     1       libmonochrome.so[+8a98f9]
+0.44%     1       libmonochrome.so[+98c5f4]
+0.44%     1       libmonochrome.so[+daee41]
+0.44%     1       libmonochrome.so[+f3b666]
+0.44%     1       memcmp_sse4
+0.44%     1       memset_generic
+0.44%     1       minikin::HyphenatorMap::lookupInternal(minikin::Locale const&)
+0.44%     1       minikin::Layout::appendLayout(minikin::LayoutPiece const&, unsigned int, float)
+0.44%     1       moe.rukamori.archivetune.models.PlayerOutputDevice.getDefaultName [DEDUPED]
+0.44%     1       pthread_getspecific
+0.44%     1       pthread_mutex_trylock
+0.44%     1       androidx.compose.foundation.text.TextFieldScrollerPosition.Saver$lambda$0 | androidx.compose.foundation.text.TextFieldScrollerPosition.getOffset | androidx.compose.foundation.text.TextFieldScrollerPosition.getOrientation | androidx.compose.material3.SwipeToDismissBoxState$Companion.Saver$lambda$0 (+36)
+0.44%     1       androidx.compose.animation.core.EasingKt.getFastOutSlowInEasing | androidx.compose.foundation.layout.SizeKt.fillMaxSize$default | androidx.compose.foundation.lazy.grid.GridCells$Fixed.calculateCrossAxisCellSizes | androidx.compose.foundation.lazy.grid.LazyGridDslKt.rememberColumnWidthSums$lambda$0$0 (+83)
+0.44%     1       kotlin.collections.AbstractMutableList.size | kotlin.collections.ArrayDeque.removeFirst
+0.44%     1       kotlin.coroutines.jvm.internal.BaseContinuationImpl.getStackTraceElement | kotlin.coroutines.jvm.internal.DebugMetadataKt.getDebugMetadataAnnotation | kotlin.coroutines.jvm.internal.DebugMetadataKt.getLabel | kotlin.coroutines.jvm.internal.DebugMetadataKt.getStackTraceElement (+2)
+0.44%     1       kotlinx.serialization.json.internal.AbstractJsonLexer.appendRange
+0.44%     1       kotlin.text.StringsKt__StringsJVMKt.startsWith
+0.44%     1       kotlin.coroutines.jvm.internal.SuspendLambda.<init>
+0.44%     1       androidx.compose.runtime.CompositionImpl.invalidateChecked | androidx.compose.runtime.CompositionImpl.isComposing | androidx.compose.runtime.CompositionImpl.tryImminentInvalidation | androidx.compose.runtime.GapComposer.isComposing$runtime (+5)
+0.44%     1       androidx.compose.ui.graphics.layer.GraphicsLayerV29.draw
+0.44%     1       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlinx.coroutines.JobSupport.removeNode$kotlinx_coroutines_core | kotlinx.coroutines.internal.LockFreeLinkedListNode.remove
+0.44%     1       kotlin.coroutines.ContinuationKt.startCoroutine | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.AbstractCoroutine.getContext | kotlinx.coroutines.AbstractCoroutine.start (+3)
+0.44%     1       kotlin.Pair.component1 | kotlin.Pair.component2 | kotlin.TuplesKt.to | kotlinx.serialization.json.JsonArray.getSize (+8)
+0.44%     1       kotlin.Pair.component1 | kotlin.Pair.component2 | kotlin.TuplesKt.to | kotlinx.serialization.json.JsonArray.getSize (+8)
+0.44%     1       androidx.compose.runtime.composer.gapbuffer.SlotReader.groupKey
+0.44%     1       kotlinx.coroutines.scheduling.DefaultIoScheduler.dispatch
+0.44%     1       shallowTextClone(UText*, UText const*, UErrorCode*)
+0.44%     1       u_isdigit_66
+0.44%     1       void art::StackVisitor::WalkStack<(art::StackVisitor::CountTransitions)0>(bool)

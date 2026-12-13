@@ -1,0 +1,1151 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 22
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 227
+Event count: 567500000
+
+Children  Self   Sample  Symbol
+66.52%    0.00%  0       art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)
+65.20%    0.88%  2       art_jni_trampoline
+64.76%    0.44%  1       android.os.Looper.loop
+64.76%    0.44%  1       art_quick_invoke_static_stub
+64.76%    0.00%  0       _JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)
+64.76%    0.00%  0       __libc_init
+64.76%    0.00%  0       android.app.ActivityThread.main
+64.76%    0.00%  0       android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)
+64.76%    0.00%  0       art::InvokeMethod(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned int)
+64.76%    0.00%  0       art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, char*)
+64.76%    0.00%  0       art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)
+64.76%    0.00%  0       art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+64.76%    0.00%  0       art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*)
+64.76%    0.00%  0       com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run
+64.76%    0.00%  0       com.android.internal.os.ZygoteInit.main
+64.76%    0.00%  0       main
+45.37%    0.00%  0       android.os.Handler.dispatchMessage
+23.35%    0.00%  0       kotlin.ResultKt.createFailure | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith
+22.91%    0.00%  0       .t43.run restrict
+18.94%    0.44%  1       __kernel_vsyscall
+18.50%    0.00%  0       [kernel.kallsyms][+ffffffff868015f0]
+17.18%    0.00%  0       [kernel.kallsyms][+ffffffff8598ab7f]
+16.30%    0.44%  1       art_quick_invoke_stub
+16.30%    0.00%  0       art::interpreter::EnterInterpreterFromEntryPoint(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame*)
+16.30%    0.00%  0       art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.llvm.10827788305307183576)
+16.30%    0.00%  0       artQuickToInterpreterBridge
+16.30%    0.00%  0       art_quick_to_interpreter_bridge
+14.54%    0.44%  1       art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)
+14.10%    0.44%  1       bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+14.10%    0.00%  0       MterpInvokeStatic
+14.10%    0.00%  0       mterp_op_invoke_static
+13.22%    0.88%  2       mterp_op_invoke_virtual_quick
+12.78%    0.44%  1       MterpInvokeVirtualQuick
+12.33%    0.00%  0       MterpInvokeDirect
+12.33%    0.00%  0       mterp_op_invoke_direct
+11.89%    0.44%  1       android.view.Choreographer.doFrame
+11.89%    0.00%  0       android.view.Choreographer$FrameDisplayEventReceiver.run
+11.45%    0.88%  2       android.view.Choreographer.doCallbacks
+11.45%    0.00%  0       MterpInvokeInterface
+11.45%    0.00%  0       mterp_op_invoke_interface
+9.69%     0.00%  0       android.os.MessageQueue.next
+8.81%     0.44%  1       java.lang.StringBuilder.append
+8.81%     0.00%  0       android::Looper::pollInner(int)
+8.81%     0.00%  0       android::Looper::pollOnce(int, int*, int*, void**)
+8.81%     0.00%  0       android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long long, int)
+8.37%     0.44%  1       kotlin.Pair.component1 | kotlin.Pair.component2 | kotlin.TuplesKt.to | kotlinx.serialization.json.JsonArray.getSize (+8)
+8.37%     0.00%  0       kotlin.TuplesKt.to | kotlinx.coroutines.Dispatchers.getIO | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine$postToBotGuard$1.invokeSuspend | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.access$signalError (+5)
+7.93%     0.00%  0       MterpInvokeDirectRange
+7.93%     0.00%  0       mterp_op_invoke_direct_range
+6.61%     0.44%  1       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)
+6.61%     0.00%  0       androidx.media3.common.util.Util.postOrRun
+6.61%     0.00%  0       art::JValue art::InvokeVirtualOrInterfaceWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)
+6.17%     0.00%  0       MterpInvokeStaticRange
+6.17%     0.00%  0       [kernel.kallsyms][+ffffffff859e6140]
+6.17%     0.00%  0       [kernel.kallsyms][+ffffffff859ebb2c]
+6.17%     0.00%  0       [kernel.kallsyms][+ffffffff859ebcdb]
+6.17%     0.00%  0       [kernel.kallsyms][+ffffffff8680109e]
+6.17%     0.00%  0       art::JNI<false>::CallVoidMethodV(_JNIEnv*, _jobject*, _jmethodID*, char*)
+6.17%     0.00%  0       mterp_op_invoke_static_range
+6.17%     0.00%  0       androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame | androidx.compose.ui.platform.AndroidUiDispatcher.access$getHandler$p | androidx.compose.ui.platform.AndroidUiDispatcher.access$performFrameDispatch | androidx.compose.ui.platform.AndroidUiDispatcher.performFrameDispatch
+6.17%     0.00%  0       androidx.compose.ui.platform.AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame | kotlin.ResultKt.createFailure
+5.73%     5.73%  13      [kernel.kallsyms][+ffffffff86631c4d]
+5.73%     0.00%  0       kotlin.TuplesKt.to | kotlinx.coroutines.Dispatchers.getIO | moe.rukamori.archivetune.echo.utils.potoken.PoTokenException.<init> | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView$makeBotguardServiceRequest$1.invokeSuspend (+4)
+5.73%     0.00%  0       androidx.collection.MutableScatterSet.plusAssign | androidx.compose.runtime.BroadcastFrameClock.sendFrame | androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2 | androidx.compose.runtime.Recomposer.access$deriveStateLocked (+49)
+5.29%     0.44%  1       kotlin.Pair.component1 | kotlin.Pair.component2 | kotlin.TuplesKt.to | kotlinx.serialization.json.JsonArray.getSize (+8)
+5.29%     0.00%  0       [kernel.kallsyms][+ffffffff85a34a67]
+5.29%     0.00%  0       [kernel.kallsyms][+ffffffff8662ce3b]
+5.29%     0.00%  0       [kernel.kallsyms][+ffffffff8662d1b0]
+5.29%     0.00%  0       androidx.media3.common.util.ListenerSet.handleMessage
+5.29%     0.00%  0       androidx.media3.session.MediaNotificationManager.h
+5.29%     0.00%  0       androidx.media3.session.MediaNotificationManager.lambda$updateNotification$7
+5.29%     0.00%  0       androidx.media3.session.MediaSessionService.onUpdateNotificationInternal
+5.29%     0.00%  0       androidx.media3.session.x1.run
+5.29%     0.00%  0       r8.ConcatenatingMediaSource$$ExternalSyntheticLambda0.handleMessage
+5.29%     0.00%  0       androidx.collection.ScatterMap.getSize | androidx.collection.SetWrapper.isEmpty | androidx.compose.runtime.Changes.isNotEmpty | androidx.compose.runtime.CompositionImpl.recompose (+9)
+5.29%     0.00%  0       androidx.compose.runtime.CompositionImpl.isComposing | androidx.compose.runtime.CompositionImpl.prepareCompose | androidx.compose.runtime.GapComposer.isComposing$runtime | androidx.compose.runtime.GapComposer.prepareCompose$runtime (+4)
+5.29%     0.00%  0       androidx.compose.runtime.GapComposer.createFreshInsertTable | androidx.compose.runtime.GapComposer.doCompose-aFTiNEg | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.isComposing$runtime (+6)
+4.85%     4.85%  11      [kernel.kallsyms][+ffffffff86631c10]
+4.85%     0.00%  0       androidx.media3.session.MediaNotificationManager.lambda$updateNotification$8
+4.85%     0.00%  0       androidx.media3.session.MediaNotificationManager.updateNotification
+4.85%     0.00%  0       androidx.media3.session.MediaSessionService.onUpdateNotification
+4.85%     0.00%  0       kotlin.ResultKt.createFailure | moe.rukamori.archivetune.playback.MusicService.onUpdateNotification
+4.85%     0.00%  0       androidx.compose.runtime.DerivedSnapshotState$ResultRecord.getCurrentValue | androidx.compose.runtime.DerivedSnapshotState.getPolicy | androidx.compose.runtime.GapComposer.compositeKeyOf | androidx.compose.runtime.GapComposer.getCompositeKeyHashCode (+27)
+4.85%     0.00%  0       androidx.compose.runtime.GapComposer.getCompositeKeyHashCode | androidx.compose.runtime.GapComposer.skipCurrentGroup | androidx.compose.runtime.GapComposer.skipGroup | androidx.compose.runtime.composer.gapbuffer.SlotReader.getGroupObjectKey (+2)
+4.85%     0.00%  0       write
+4.41%     0.00%  0       [kernel.kallsyms][+ffffffff85bf3a9f]
+4.41%     0.00%  0       [kernel.kallsyms][+ffffffff85bf3b43]
+4.41%     0.00%  0       kotlin.ResultKt.createFailure | kotlinx.coroutines.DebugStringsKt.toDebugString
+4.41%     0.00%  0       kotlinx.coroutines.internal.DispatchedContinuation.toString
+3.96%     0.00%  0       _JNIEnv::CallVoidMethod(_jobject*, _jmethodID*, ...)
+3.96%     0.00%  0       __epoll_pwait
+3.96%     0.00%  0       androidx.media3.session.MediaControllerImplBase.J0
+3.96%     0.00%  0       androidx.media3.session.MediaControllerImplBase.lambda$new$0
+3.96%     0.00%  0       androidx.media3.session.MediaNotificationManager$MediaControllerListener.onEvents
+3.96%     0.00%  0       androidx.media3.session.x0.invoke
+3.96%     0.00%  0       epoll_wait
+3.52%     0.88%  2       kotlin.collections.CollectionsKt___CollectionsKt.toByteArray
+3.52%     0.00%  0       [kernel.kallsyms][+ffffffff859eb925]
+3.52%     0.00%  0       [kernel.kallsyms][+ffffffff85bf3852]
+3.52%     0.00%  0       [kernel.kallsyms][+ffffffff85c54af1]
+3.52%     0.00%  0       [kernel.kallsyms][+ffffffff85c78d68]
+3.52%     0.00%  0       __ioctl
+3.52%     0.00%  0       android::BpBinder::transact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)
+3.52%     0.00%  0       android::IPCThreadState::talkWithDriver(bool)
+3.52%     0.00%  0       android::IPCThreadState::transact(int, unsigned int, android::Parcel const&, android::Parcel*, unsigned int)
+3.52%     0.00%  0       android::IPCThreadState::waitForResponse(android::Parcel*, int*)
+3.52%     0.00%  0       ioctl
+3.52%     0.00%  0       kotlin.coroutines.jvm.internal.SuspendLambda.toString | kotlin.jvm.internal.Reflection.renderLambdaToString [DEDUPED]
+3.52%     0.00%  0       moe.rukamori.archivetune.playback.ArchiveTuneMediaNotificationProvider.createNotification
+3.08%     0.00%  0       .z12.run restrict
+3.08%     0.00%  0       [kernel.kallsyms][+ffffffff8623fc79]
+3.08%     0.00%  0       [kernel.kallsyms][+ffffffff862434e3]
+3.08%     0.00%  0       android.content.ContextWrapper.getAssets [DEDUPED]
+3.08%     0.00%  0       android.view.ViewRootImpl.doTraversal
+3.08%     0.00%  0       android.view.ViewRootImpl.draw
+3.08%     0.00%  0       android.view.ViewRootImpl.performDraw
+3.08%     0.00%  0       android.view.ViewRootImpl.performTraversals
+3.08%     0.00%  0       androidx.media3.common.util.ListenerSet.flushEvents
+3.08%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.updatePlaybackInfo
+3.08%     0.00%  0       androidx.media3.session.DefaultMediaNotificationProvider.createNotification
+3.08%     0.00%  0       libmonochrome.so[+12f192a]
+3.08%     0.00%  0       androidx.compose.foundation.CanvasKt.Canvas$lambda$0 | androidx.compose.foundation.layout.Arrangement.spacedBy-0680j_4 | androidx.compose.foundation.lazy.LazyListItemProviderImpl.Item$lambda$1 | androidx.compose.foundation.lazy.grid.LazyGridItemProviderImpl.Item$lambda$1 (+37)
+3.08%     0.00%  0       kotlinx.serialization.json.Json.encodeToString | kotlinx.serialization.json.internal.CharArrayPool.release | kotlinx.serialization.json.internal.CharArrayPool.take | kotlinx.serialization.json.internal.JsonToStringWriter.<init> (+1)
+3.08%     0.00%  0       syscall
+2.64%     2.64%  6       kotlinx.serialization.json.internal.JsonToStringWriter.appendStringSlowPath | kotlinx.serialization.json.internal.JsonToStringWriter.ensureAdditionalCapacity | kotlinx.serialization.json.internal.JsonToStringWriter.writeQuoted | kotlinx.serialization.json.internal.StringOpsKt.getESCAPE_MARKERS (+1)
+2.64%     0.44%  1       kotlin.coroutines.jvm.internal.BaseContinuationImpl.getStackTraceElement | kotlin.coroutines.jvm.internal.DebugMetadataKt.getDebugMetadataAnnotation | kotlin.coroutines.jvm.internal.DebugMetadataKt.getLabel | kotlin.coroutines.jvm.internal.DebugMetadataKt.getStackTraceElement (+2)
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff85a4e8ae]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff85aa84c3]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff85aa854f]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff85bf36d9]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff85c5620c]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff86244340]
+2.64%     0.00%  0       [kernel.kallsyms][+ffffffff866310c0]
+2.64%     0.00%  0       android.view.ThreadedRenderer.draw
+2.64%     0.00%  0       kotlinx.serialization.encoding.AbstractEncoder.encodeSerializableElement
+2.64%     0.00%  0       kotlin.collections.AbstractCollection.size | kotlinx.serialization.json.Json.getConfiguration | kotlinx.serialization.json.JsonConfiguration.getPrettyPrint | kotlinx.serialization.json.internal.ComposersKt.Composer (+3)
+2.64%     0.00%  0       kotlinx.serialization.builtins.BuiltinSerializersKt.serializer | kotlinx.serialization.json.JsonElementSerializersKt.access$verify | kotlinx.serialization.json.JsonElementSerializersKt.verify | kotlinx.serialization.json.JsonObjectSerializer.serialize
+2.64%     0.00%  0       kotlinx.serialization.json.JsonElementSerializersKt.access$verify | kotlinx.serialization.json.JsonElementSerializersKt.verify | kotlinx.serialization.json.JsonPrimitiveSerializer.serialize
+2.64%     0.00%  0       androidx.compose.runtime.RecomposeScopeImpl.updateScope | androidx.compose.runtime.internal.ComposableLambdaImpl.invoke | androidx.compose.runtime.internal.ComposableLambdaKt.differentBits | androidx.compose.runtime.internal.ComposableLambdaKt.sameBits
+2.64%     0.00%  0       androidx.compose.runtime.RecomposeScopeImpl.updateScope | androidx.compose.runtime.internal.ComposableLambdaImpl$invoke$1.<init> | androidx.compose.runtime.internal.ComposableLambdaImpl.invoke | androidx.compose.runtime.internal.ComposableLambdaKt.differentBits (+1)
+2.64%     0.00%  0       androidx.compose.runtime.internal.ComposableLambdaImpl.invoke
+2.64%     0.00%  0       kotlinx.serialization.json.JsonElementSerializer.serialize | kotlinx.serialization.json.JsonElementSerializersKt.access$verify | kotlinx.serialization.json.JsonElementSerializersKt.verify
+2.64%     0.00%  0       kotlinx.serialization.encoding.Encoder.beginCollection | kotlinx.serialization.internal.MapLikeSerializer.getKeySerializer | kotlinx.serialization.internal.MapLikeSerializer.getValueSerializer | kotlinx.serialization.internal.MapLikeSerializer.serialize
+2.64%     0.00%  0       kotlinx.serialization.json.internal.Composer.printQuoted
+2.64%     0.00%  0       kotlinx.serialization.json.internal.StreamingJsonEncoder.encodeString
+2.64%     0.00%  0       kotlinx.serialization.json.Json.getConfiguration | kotlinx.serialization.json.JsonConfiguration.getClassDiscriminatorMode | kotlinx.serialization.json.internal.StreamingJsonEncoder.encodeSerializableValue
+2.64%     0.00%  0       kotlin.ULong.unbox-impl | kotlin.jvm.internal.Intrinsics.areEqual | kotlin.text.StringsKt__StringsKt.toBooleanStrictOrNull | kotlinx.serialization.internal.ULongSerializer.getDescriptor (+5)
+2.20%     0.88%  2       art::ArtMethod* art::ClassLinker::ResolveMethod<(art::ClassLinker::ResolveMode)0>(art::Thread*, unsigned int, art::ArtMethod*, art::InvokeType)
+2.20%     0.44%  1       android.view.ViewGroup.dispatchGetDisplayList
+2.20%     0.44%  1       artAllocStringFromCharsFromCodeRegionTLAB
+2.20%     0.00%  0       MterpInvokeInterfaceRange
+2.20%     0.00%  0       MterpInvokeVirtualQuickRange
+2.20%     0.00%  0       [kernel.kallsyms][+ffffffff85c02a34]
+2.20%     0.00%  0       [kernel.kallsyms][+ffffffff86800a2e]
+2.20%     0.00%  0       __futex_wait_ex(void volatile*, bool, int, bool, timespec const*)
+2.20%     0.00%  0       android.os.BinderProxy.transact
+2.20%     0.00%  0       android.view.Choreographer.postCallbackDelayedInternal
+2.20%     0.00%  0       android.view.Choreographer.scheduleFrameLocked
+2.20%     0.00%  0       android.view.ThreadedRenderer.updateRootDisplayList
+2.20%     0.00%  0       android.view.ThreadedRenderer.updateViewTreeDisplayList
+2.20%     0.00%  0       android.view.View.updateDisplayListIfDirty
+2.20%     0.00%  0       android.view.ViewRootImpl$AsyncInputStage.apply
+2.20%     0.00%  0       android.view.ViewRootImpl$AsyncInputStage.forward
+2.20%     0.00%  0       android.view.ViewRootImpl$InputStage.apply
+2.20%     0.00%  0       android.view.ViewRootImpl$InputStage.deliver
+2.20%     0.00%  0       android.view.ViewRootImpl$InputStage.forward
+2.20%     0.00%  0       android.view.ViewRootImpl$InputStage.onDeliverToNext
+2.20%     0.00%  0       android::BpDisplayEventConnection::requestNextVsync()
+2.20%     0.00%  0       android::DisplayEventDispatcher::handleEvent(int, int, void*)
+2.20%     0.00%  0       android::DisplayEventDispatcher::scheduleVsync()
+2.20%     0.00%  0       android::DisplayEventReceiver::requestNextVsync()
+2.20%     0.00%  0       android::NativeDisplayEventReceiver::dispatchVsync(long long, unsigned long long, unsigned int)
+2.20%     0.00%  0       android::nativeScheduleVsync(_JNIEnv*, _jclass*, long long)
+2.20%     0.00%  0       androidx.media3.session.DefaultMediaNotificationProvider.addNotificationActions
+2.20%     0.00%  0       art_quick_alloc_string_from_chars_region_tlab
+2.20%     0.00%  0       java.lang.StringFactory.newStringFromChars
+2.20%     0.00%  0       libmonochrome.so[+1255ca5]
+2.20%     0.00%  0       mterp_op_invoke_interface_range
+2.20%     0.00%  0       mterp_op_invoke_virtual_range_quick
+2.20%     0.00%  0       kotlinx.coroutines.CancellableContinuationImpl.dispatchResume | kotlinx.coroutines.CancellableContinuationImpl.tryResume | kotlinx.coroutines.DispatchedTaskKt.dispatch | kotlinx.coroutines.DispatchedTaskKt.resumeUnconfined (+2)
+1.76%     1.76%  4       [kernel.kallsyms][+ffffffff8598a3b0]
+1.76%     1.76%  4       [kernel.kallsyms][+ffffffff859eb7c4]
+1.76%     1.76%  4       art::ReadBarrier::Mark(art::mirror::Object*)
+1.76%     1.76%  4       java.lang.String.replace
+1.76%     0.88%  2       memmove_generic
+1.76%     0.44%  1       android.os.Handler.sendMessageAtTime
+1.76%     0.44%  1       android.os.Handler.toString
+1.76%     0.44%  1       android.view.Choreographer$FrameDisplayEventReceiver.onVsync
+1.76%     0.44%  1       java.lang.String.getChars
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85a06eb7]
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85aa5224]
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85aa62f9]
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85aa8b29]
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85babb60]
+1.76%     0.00%  0       [kernel.kallsyms][+ffffffff85bc205b]
+1.76%     0.00%  0       android.app.Activity.dispatchKeyEvent
+1.76%     0.00%  0       android.view.DisplayEventReceiver.dispatchVsync
+1.76%     0.00%  0       android.view.InputEventSender.dispatchInputEventFinished
+1.76%     0.00%  0       android.view.View.draw
+1.76%     0.00%  0       android.view.ViewGroup.dispatchKeyEvent
+1.76%     0.00%  0       android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent
+1.76%     0.00%  0       android.view.ViewRootImpl$ViewPostImeInputStage.onProcess
+1.76%     0.00%  0       android.view.ViewRootImpl$ViewPostImeInputStage.processKeyEvent
+1.76%     0.00%  0       android.view.inputmethod.InputMethodManager$ImeInputEventSender.onInputEventFinished
+1.76%     0.00%  0       android.view.inputmethod.InputMethodManager$PendingEvent.run
+1.76%     0.00%  0       android.view.inputmethod.InputMethodManager.finishedInputEvent
+1.76%     0.00%  0       android.webkit.WebView.<init>
+1.76%     0.00%  0       android::NativeInputEventSender::handleEvent(int, int, void*)
+1.76%     0.00%  0       android::NativeInputEventSender::receiveFinishedSignals(_JNIEnv*)
+1.76%     0.00%  0       android_os_BinderProxy_transact(_JNIEnv*, _jobject*, int, _jobject*, _jobject*, int)
+1.76%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.C
+1.76%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.handlePlaybackInfo
+1.76%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.lambda$new$1
+1.76%     0.00%  0       androidx.media3.exoplayer.c.run
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.b
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.c
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.lambda$new$0
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.lambda$updateNotification$6
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.startForeground
+1.76%     0.00%  0       androidx.media3.session.MediaNotificationManager.updateNotificationInternal
+1.76%     0.00%  0       androidx.media3.session.d2.run
+1.76%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat$MediaSessionImplApi23.setPlaybackState
+1.76%     0.00%  0       androidx.media3.session.m.execute
+1.76%     0.00%  0       androidx.media3.session.y1.run
+1.76%     0.00%  0       art::ClassLinker::FindResolvedMethod(art::ObjPtr<art::mirror::Class>, art::ObjPtr<art::mirror::DexCache>, art::ObjPtr<art::mirror::ClassLoader>, unsigned int)
+1.76%     0.00%  0       bool art::interpreter::DoCall<true, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)
+1.76%     0.00%  0       com.android.internal.policy.DecorView.dispatchKeyEvent
+1.76%     0.00%  0       com.android.internal.policy.DecorView.superDispatchKeyEvent
+1.76%     0.00%  0       com.android.internal.policy.PhoneWindow.superDispatchKeyEvent
+1.76%     0.00%  0       kotlin.collections.AbstractMutableList.size | kotlin.collections.ArrayDeque.getSize | kotlinx.coroutines.flow.ReadonlyStateFlow.getValue | kotlinx.coroutines.flow.StateFlowImpl.setValue (+5)
+1.76%     0.00%  0       androidx.core.app.ComponentActivity.superDispatchKeyEvent
+1.76%     0.00%  0       androidx.core.app.ComponentActivity.dispatchKeyEvent
+1.76%     0.00%  0       kotlin.text.StringsKt__StringsJVMKt.replace | kotlin.text.StringsKt__StringsJVMKt.replace$default | moe.rukamori.archivetune.utils.potoken.ChallengeParserKt.base64ToByteArray | moe.rukamori.archivetune.utils.potoken.PoTokenException.<init> (+1)
+1.76%     0.00%  0       androidx.core.view.KeyEventDispatcher.actionBarOnMenuKeyEventPre28 | androidx.core.view.KeyEventDispatcher.activitySuperDispatchKeyEventPre28 | androidx.core.view.KeyEventDispatcher.dialogSuperDispatchKeyEventPre28 | androidx.core.view.KeyEventDispatcher.dispatchKeyEvent (+1)
+1.76%     0.00%  0       androidx.compose.ui.input.key.KeyEvent.box-impl | androidx.compose.ui.input.key.KeyInputNode.onPreKeyEvent-ZmokQxo
+1.76%     0.00%  0       androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui | androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui | androidx.compose.ui.Modifier$Node.getNode (+10)
+1.76%     0.00%  0       androidx.collection.ObjectList.getSize | androidx.compose.runtime.snapshots.Snapshot$Companion.notifyObjectsInitialized | androidx.compose.ui.graphics.AndroidCanvas.getInternalCanvas | androidx.compose.ui.graphics.AndroidCanvas.setInternalCanvas (+3)
+1.76%     0.00%  0       androidx.compose.ui.focus.FocusOwner.dispatchKeyEvent-YhN2O0w$default | androidx.compose.ui.input.pointer.PointerKeyboardModifiers.box-impl | androidx.compose.ui.platform.AndroidComposeView.dispatchKeyEvent | androidx.compose.ui.platform.ComposeViewContext.getWindowInfo$ui (+3)
+1.76%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.runtime.internal.Thread_jvmKt.currentThreadName | androidx.compose.runtime.snapshots.SnapshotKt.access$getThreadSnapshot$p | androidx.compose.runtime.snapshots.SnapshotKt.mergedReadObserver$default (+19)
+1.76%     0.00%  0       androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run | androidx.compose.ui.platform.AndroidUiDispatcher.access$getLock$p | androidx.compose.ui.platform.AndroidUiDispatcher.access$getToRunOnFrame$p | androidx.compose.ui.platform.AndroidUiDispatcher.access$setScheduledFrameDispatch$p (+1)
+1.76%     0.00%  0       androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch | androidx.compose.ui.platform.AndroidUiDispatcher.nextTask | androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch | kotlin.collections.ArrayDeque.removeFirstOrNull
+1.76%     0.00%  0       androidx.compose.ui.input.key.Key$Companion.getDirectionCenter-EK5gGoQ | androidx.compose.ui.input.key.Key$Companion.getDirectionDown-EK5gGoQ | androidx.compose.ui.input.key.Key$Companion.getDirectionUp-EK5gGoQ | androidx.compose.ui.input.key.Key$Companion.getEnter-EK5gGoQ (+53)
+1.32%     1.32%  3       libmonochrome.so[+120d182]
+1.32%     1.32%  3       okio.-Base64.decodeBase64ToArray | okio.ByteString$Companion.decodeBase64
+1.32%     0.44%  1       java.lang.AbstractStringBuilder.append
+1.32%     0.44%  1       androidx.compose.animation.core.EasingKt.getFastOutSlowInEasing | androidx.compose.foundation.layout.SizeKt.fillMaxSize$default | androidx.compose.foundation.lazy.grid.GridCells$Fixed.calculateCrossAxisCellSizes | androidx.compose.foundation.lazy.grid.LazyGridDslKt.rememberColumnWidthSums$lambda$0$0 (+83)
+1.32%     0.00%  0       MterpInvokeVirtual
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff85a07243]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff85a074be]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff85b8fa0a]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1e1f]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff85bc2553]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff8624f5bc]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff862fb0e6]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff862fb24a]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff862fb3a1]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff865630a7]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff86591776]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff86593c83]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff8659495b]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff86595f89]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff86800a0e]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff8680190e]
+1.32%     0.00%  0       [kernel.kallsyms][+ffffffff86a00245]
+1.32%     0.00%  0       __mmap2
+1.32%     0.00%  0       am0.doFrame
+1.32%     0.00%  0       android.app.IActivityManager$Stub$Proxy.setServiceForeground
+1.32%     0.00%  0       android.app.Service.startForeground
+1.32%     0.00%  0       android.os.MessageQueue.enqueueMessage
+1.32%     0.00%  0       android::Looper::wake()
+1.32%     0.00%  0       android::android_os_MessageQueue_nativeWake(_JNIEnv*, _jclass*, long long)
+1.32%     0.00%  0       androidx.media3.common.BasePlayer.seekToDefaultPositionInternal
+1.32%     0.00%  0       androidx.media3.common.BasePlayer.seekToNext
+1.32%     0.00%  0       androidx.media3.common.BasePlayer.seekToNextMediaItemInternal
+1.32%     0.00%  0       androidx.media3.common.ForwardingPlayer$ForwardingListener.onAvailableCommandsChanged
+1.32%     0.00%  0       androidx.media3.common.util.Util$Api29.startForeground
+1.32%     0.00%  0       androidx.media3.common.util.Util.setForegroundServiceNotification
+1.32%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.lambda$updateAvailableCommands$31
+1.32%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.seekTo
+1.32%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.t
+1.32%     0.00%  0       androidx.media3.exoplayer.d.invoke
+1.32%     0.00%  0       androidx.media3.exoplayer.n.invoke
+1.32%     0.00%  0       androidx.media3.session.DefaultActionFactory.createCustomActionFromCustomCommandButton
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.onAvailableCommandsChanged
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.access$600
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.dispatchRemoteControllerTaskToLegacyStub
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.dispatchRemoteControllerTaskWithoutReturn
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.handleAvailablePlayerCommandsChanged
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.l
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.lambda$onNotificationRefreshRequired$20
+1.32%     0.00%  0       androidx.media3.session.MediaSessionImpl.onNotificationRefreshRequired
+1.32%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast$1.onSuccess
+1.32%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub.updateLegacySessionPlaybackState
+1.32%     0.00%  0       androidx.media3.session.MediaSessionService$MediaSessionListener.onNotificationRefreshRequired
+1.32%     0.00%  0       art::ArtMethod* art::ClassLinker::ResolveMethod<(art::ClassLinker::ResolveMode)0>(unsigned int, art::Handle<art::mirror::DexCache>, art::Handle<art::mirror::ClassLoader>, art::ArtMethod*, art::InvokeType)
+1.32%     0.00%  0       bm0.a
+1.32%     0.00%  0       bs0.run
+1.32%     0.00%  0       com.android.webview.chromium.WebViewChromium.init
+1.32%     0.00%  0       com.google.common.util.concurrent.Futures$CallbackListener.run
+1.32%     0.00%  0       dq0.run
+1.32%     0.00%  0       ds0.a
+1.32%     0.00%  0       ds0.b
+1.32%     0.00%  0       java.lang.StringBuilder.toString
+1.32%     0.00%  0       mmap
+1.32%     0.00%  0       mmap64
+1.32%     0.00%  0       kotlinx.coroutines.CancellableContinuationKt.suspendCancellableCoroutine$$forInline | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView$Companion$getNewPoTokenGenerator$2.invokeSuspend | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.access$loadHtmlAndObtainBotguard | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.loadHtmlAndObtainBotguard
+1.32%     0.00%  0       androidx.collection.ArrayMap.<init> | androidx.collection.SimpleArrayMap.<init> | kotlinx.coroutines.CoroutineExceptionHandlerKt.CoroutineExceptionHandler | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.<init>
+1.32%     0.00%  0       androidx.compose.foundation.layout.WindowInsetsHolder.getSystemBars | androidx.compose.foundation.layout.WindowInsets_androidKt.getSystemBars | androidx.compose.material3.ColorScheme.getOnSecondary-0d7_KjU | androidx.compose.material3.ColorScheme.getSecondary-0d7_KjU (+63)
+1.32%     0.00%  0       mterp_op_invoke_virtual
+1.32%     0.00%  0       org.chromium.android_webview.AwContents.<init>
+1.32%     0.00%  0       org.chromium.base.task.PostTask.c
+1.32%     0.00%  0       pthread_cond_wait
+1.32%     0.00%  0       kotlinx.coroutines.CancellableContinuationImpl.completeResume
+1.32%     0.00%  0       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlinx.coroutines.CancellableContinuationImpl.alreadyResumedError | kotlinx.coroutines.CancellableContinuationImpl.detachChildIfNonReusable | kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core (+2)
+1.32%     0.00%  0       kotlin.text.StringsKt__StringsJVMKt.replace | kotlin.text.StringsKt__StringsJVMKt.replace$default
+1.32%     0.00%  0       androidx.compose.runtime.RecomposeScopeImpl.updateScope | androidx.navigation.NavController.getNavigatorProvider | androidx.navigation.compose.NavHostKt.NavHost | androidx.navigation.internal.NavControllerImpl.getNavigatorProvider$navigation_runtime_release
+1.32%     0.00%  0       moe.rukamori.archivetune.playback.PlayerConnection.getPlayer | moe.rukamori.archivetune.playback.PlayerConnection.getService | moe.rukamori.archivetune.ui.player.QueueKt.Queue_8Zwvo_g$lambda$58$10$0 | moe.rukamori.archivetune.ui.player.QueueKt.Queue_8Zwvo_g$lambda$58$5$0 (+19)
+1.32%     0.00%  0       kotlin.text.StringsKt__StringsJVMKt.replace | kotlin.text.StringsKt__StringsJVMKt.replace$default | moe.rukamori.archivetune.echo.utils.potoken.JavaScriptUtilKt.base64ToByteString | moe.rukamori.archivetune.echo.utils.potoken.PoTokenException.<init>
+1.32%     0.00%  0       moe.rukamori.archivetune.ui.player.PlayerKt.BottomSheetPlayer_k3FuEkE$lambda$166
+1.32%     0.00%  0       androidx.compose.runtime.RecomposeScopeImpl.updateScope | androidx.compose.runtime.internal.ComposableLambdaImpl.invoke | androidx.compose.runtime.internal.ComposableLambdaKt.differentBits | androidx.compose.runtime.internal.ComposableLambdaKt.sameBits
+1.32%     0.00%  0       androidx.work.impl.foreground.SystemForegroundService$Api29Impl.startForeground [DEDUPED]
+1.32%     0.00%  0       androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.getValue | androidx.compose.runtime.SnapshotMutableStateImpl$StateStateRecord.setValue | androidx.compose.runtime.SnapshotMutableStateImpl.getPolicy | androidx.compose.runtime.SnapshotMutableStateImpl.setValue (+2)
+1.32%     0.00%  0       kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator.tryResumeHasNext | kotlinx.coroutines.channels.BufferedChannel.access$bindCancellationFun | kotlinx.coroutines.channels.BufferedChannel.bindCancellationFun | kotlinx.coroutines.channels.BufferedChannel.tryResumeReceiver (+3)
+1.32%     0.00%  0       kotlinx.coroutines.channels.BufferedChannel.access$updateCellSend | kotlinx.coroutines.channels.BufferedChannel.updateCellSend | kotlinx.coroutines.channels.BufferedChannelKt.access$getDONE_RCV$p | kotlinx.coroutines.channels.BufferedChannelKt.access$getINTERRUPTED_RCV$p (+4)
+1.32%     0.00%  0       androidx.compose.runtime.GapComposer.getInserting | androidx.compose.runtime.GapComposer.skipToGroupEnd | androidx.compose.runtime.RecomposeScopeImpl.getReusing | androidx.compose.runtime.RecomposeScopeImpl.scopeSkipped (+1)
+1.32%     0.00%  0       androidx.compose.runtime.ProvidableCompositionLocal.provides | moe.rukamori.archivetune.MainActivity.onCreate$lambda$4$22 | moe.rukamori.archivetune.MainActivity.onCreate$lambda$4$50$10$207$3$1$3 | moe.rukamori.archivetune.ui.screens.settings.TvSettingsHomeKt.getLocalTvSettingsGraph
+1.32%     0.00%  0       androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endReplaceGroup | androidx.compose.ui.focus.FocusRequester$Companion.getDefault | androidx.compose.ui.focus.FocusRequester.access$getDefault$cp (+8)
+1.32%     0.00%  0       androidx.appfunctions.AppFunctionUriGrant.toPlatformClass$appfunctions | androidx.appfunctions.ExecuteAppFunctionResponse$Success.toPlatformExecuteAppFunctionResponse$lambda$0$0 | androidx.compose.foundation.gestures.DraggableKt.traverseParentDraggableGestures$lambda$0 | androidx.compose.foundation.layout.FlowLayoutKt.placeHelper_BmaY500$lambda$2 (+58)
+1.32%     0.00%  0       kotlinx.coroutines.internal.DispatchedContinuationKt.safeDispatch
+1.32%     0.00%  0       androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider | androidx.compose.runtime.CompositionLocalMapKt.contains | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endProvider (+9)
+0.88%     0.88%  2       [kernel.kallsyms][+ffffffff8584e4f5]
+0.88%     0.88%  2       [kernel.kallsyms][+ffffffff85bb2406]
+0.88%     0.88%  2       art::Signature::operator==(art::Signature const&) const
+0.88%     0.88%  2       art::mirror::Class::FindInterfaceMethod(std::__1::basic_string_view<char, std::__1::char_traits<char> >, art::Signature const&, art::PointerSize)
+0.88%     0.88%  2       java.lang.Object.hashCode
+0.88%     0.88%  2       java.util.ArrayList$Itr.next
+0.88%     0.88%  2       java.util.ArrayList.add
+0.88%     0.88%  2       androidx.compose.runtime.snapshots.SnapshotKt.readable | androidx.compose.runtime.snapshots.SnapshotKt.valid | androidx.compose.runtime.snapshots.StateRecord.getNext$runtime | androidx.compose.runtime.snapshots.StateRecord.getSnapshotId$runtime
+0.88%     0.88%  2       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::allocate(unsigned long, scudo::Chunk::Origin, unsigned long, bool)
+0.88%     0.88%  2       strlen_generic
+0.88%     0.44%  1       .xz1.get restrict
+0.88%     0.44%  1       art::(anonymous namespace)::ProcessEncodedAnnotation(art::(anonymous namespace)::ClassData const&, unsigned char const**) (.llvm.15580179568276212168)
+0.88%     0.44%  1       art::JNI<false>::GetStringCritical(_JNIEnv*, _jstring*, unsigned char*)
+0.88%     0.44%  1       java.lang.Object.toString
+0.88%     0.44%  1       java.lang.ref.Reference.get
+0.88%     0.44%  1       androidx.compose.foundation.text.TextFieldScrollerPosition.Saver$lambda$0 | androidx.compose.foundation.text.TextFieldScrollerPosition.getOffset | androidx.compose.foundation.text.TextFieldScrollerPosition.getOrientation | androidx.compose.material3.SwipeToDismissBoxState$Companion.Saver$lambda$0 (+36)
+0.88%     0.44%  1       kotlin.coroutines.jvm.internal.SuspendLambda.<init>
+0.88%     0.44%  1       kotlin.coroutines.ContinuationKt.startCoroutine | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.AbstractCoroutine.getContext | kotlinx.coroutines.AbstractCoroutine.start (+3)
+0.88%     0.00%  0       NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*)
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff859afa42]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff859eba99]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85a4e4bd]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85aa5247]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bb0d26]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bb12ba]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1d61]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bf2f98]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bf330a]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bf397f]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff85bf3a23]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff86242ee6]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff8624cdda]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff86306718]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff86390269]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff863904d9]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff86390672]
+0.88%     0.00%  0       [kernel.kallsyms][+ffffffff8663029f]
+0.88%     0.00%  0       android.media.session.ISession$Stub$Proxy.setPlaybackState
+0.88%     0.00%  0       android.media.session.MediaSession.setPlaybackState
+0.88%     0.00%  0       android.view.Choreographer.postFrameCallback
+0.88%     0.00%  0       android.webkit.WebView.loadDataWithBaseURL
+0.88%     0.00%  0       android::Parcel::continueWrite(unsigned int)
+0.88%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.k
+0.88%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.lambda$updatePlaybackInfo$19
+0.88%     0.00%  0       androidx.media3.exoplayer.analytics.PlaybackStatsListener.onEvents
+0.88%     0.00%  0       androidx.media3.session.MediaSessionImpl.access$400
+0.88%     0.00%  0       androidx.media3.session.MediaSessionImpl.lambda$handleAvailablePlayerCommandsChanged$24
+0.88%     0.00%  0       androidx.media3.session.MediaSessionImpl.z
+0.88%     0.00%  0       androidx.media3.session.l1.run
+0.88%     0.00%  0       androidx.media3.session.legacy.IMediaControllerCallback$Stub$Proxy.onPlaybackStateChanged
+0.88%     0.00%  0       androidx.media3.session.n1.run
+0.88%     0.00%  0       art::Class_getDeclaredAnnotation(_JNIEnv*, _jobject*, _jclass*)
+0.88%     0.00%  0       art::JValue art::InvokeWithJValues<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, jvalue const*)
+0.88%     0.00%  0       art::MemMap::MapAnonymous(char const*, unsigned char*, unsigned int, int, bool, bool, art::MemMap*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >*, bool)
+0.88%     0.00%  0       art::annotations::GetAnnotationForClass(art::Handle<art::mirror::Class>, art::Handle<art::mirror::Class>)
+0.88%     0.00%  0       art::gc::space::LargeObjectMapSpace::Alloc(art::Thread*, unsigned int, unsigned int*, unsigned int*, unsigned int*)
+0.88%     0.00%  0       art::mirror::Class::FindClassMethod(art::ObjPtr<art::mirror::DexCache>, unsigned int, art::PointerSize)
+0.88%     0.00%  0       art::mirror::Class::FindInterfaceMethod(art::ObjPtr<art::mirror::DexCache>, unsigned int, art::PointerSize)
+0.88%     0.00%  0       artQuickProxyInvokeHandler
+0.88%     0.00%  0       art_quick_lock_object
+0.88%     0.00%  0       art_quick_proxy_invoke_handler
+0.88%     0.00%  0       com.android.webview.chromium.WebViewChromium.loadDataWithBaseURL
+0.88%     0.00%  0       java.lang.Class.getAnnotation
+0.88%     0.00%  0       libmonochrome.so[+1223c41]
+0.88%     0.00%  0       libmonochrome.so[+13bdaf5]
+0.88%     0.00%  0       libmonochrome.so[+16164c6]
+0.88%     0.00%  0       libmonochrome.so[+1e260a1]
+0.88%     0.00%  0       androidx.compose.foundation.IndicationKt.getLocalIndication | androidx.compose.foundation.layout.WindowInsetsHolder.getDisplayCutout | androidx.compose.foundation.layout.WindowInsetsHolder.getIme | androidx.compose.foundation.layout.WindowInsetsHolder.getStatusBars (+62)
+0.88%     0.00%  0       kotlinx.coroutines.Dispatchers.getIO | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView$loadHtmlAndObtainBotguard$1.invokeSuspend | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.access$getWebView$p
+0.88%     0.00%  0       androidx.compose.foundation.layout.SizeKt.fillMaxSize$default | androidx.compose.runtime.ComposablesKt.getCurrentCompositeKeyHashCode | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endNode (+23)
+0.88%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.layout.Arrangement.spacedBy-0680j_4 | androidx.compose.foundation.layout.ColumnScope.weight$default | androidx.compose.foundation.layout.ColumnScopeInstance.weight (+29)
+0.88%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.layout.Arrangement.spacedBy-0680j_4 | androidx.compose.foundation.layout.BoxKt.Box | androidx.compose.foundation.layout.ColumnKt.Column (+40)
+0.88%     0.00%  0       non-virtual thunk to art::gc::space::LargeObjectMapSpace::Alloc(art::Thread*, unsigned int, unsigned int*, unsigned int*, unsigned int*)
+0.88%     0.00%  0       org.chromium.android_webview.AwContents.v
+0.88%     0.00%  0       org.chromium.content.browser.accessibility.captioning.CaptioningController.onRenderProcessChange
+0.88%     0.00%  0       pthread_cond_broadcast
+0.88%     0.00%  0       pthread_mutex_lock
+0.88%     0.00%  0       kotlinx.coroutines.internal.ThreadContextKt.threadContextElements
+0.88%     0.00%  0       androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui | androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui | androidx.compose.ui.Modifier$Node.getNode (+15)
+0.88%     0.00%  0       androidx.compose.ui.graphics.drawscope.CanvasDrawScope$drawContext$1.getGraphicsLayer | androidx.compose.ui.graphics.drawscope.CanvasDrawScope$drawContext$1.setGraphicsLayer | androidx.compose.ui.graphics.drawscope.CanvasDrawScope.getDrawContext | androidx.compose.ui.node.LayoutNode.getLayoutDirection (+3)
+0.88%     0.00%  0       kotlinx.coroutines.channels.BufferedChannel.access$findSegmentSend | kotlinx.coroutines.channels.BufferedChannel.access$getSendSegment$volatile$FU | kotlinx.coroutines.channels.BufferedChannel.access$getSendersAndCloseStatus$volatile$FU | kotlinx.coroutines.channels.BufferedChannel.access$isClosedForSend0 (+14)
+0.88%     0.00%  0       kotlinx.coroutines.CoroutineDispatcher.interceptContinuation
+0.88%     0.00%  0       moe.rukamori.archivetune.ui.screens.NavigationBuilderKt.navigationBuilder
+0.88%     0.00%  0       kotlin.coroutines.CoroutineContext$Element$DefaultImpls.fold | kotlinx.coroutines.ThreadContextElement$DefaultImpls.fold | kotlinx.coroutines.internal.ThreadLocalElement.fold [DEDUPED]
+0.88%     0.00%  0       kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default | kotlinx.coroutines.CancellableContinuationImpl.resumeUndispatched
+0.88%     0.00%  0       androidx.compose.runtime.snapshots.Snapshot$Companion.getCurrent | androidx.compose.runtime.snapshots.SnapshotKt.current | androidx.compose.runtime.snapshots.SnapshotKt.getLock
+0.88%     0.00%  0       kotlinx.coroutines.BuildersKt.launch$default | kotlinx.coroutines.BuildersKt__Builders_commonKt.launch$default
+0.88%     0.00%  0       kotlinx.coroutines.BuildersKt.withContext | kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext | kotlinx.coroutines.CoroutineContextKt.hasCopyableElements | kotlinx.coroutines.CoroutineContextKt.newCoroutineContext (+6)
+0.88%     0.00%  0       androidx.compose.ui.graphics.SimpleGraphicsLayerModifier.measure-3p2s80s | androidx.compose.ui.layout.MeasureScope.layout$default | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getWidth
+0.88%     0.00%  0       androidx.compose.foundation.lazy.layout.LazyLayoutBeyondBoundsProviderModifierNode.measure-3p2s80s | androidx.compose.ui.layout.MeasureScope.layout$default | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getWidth
+0.88%     0.00%  0       kotlinx.serialization.json.internal.AbstractJsonLexer.consumeString | kotlinx.serialization.json.internal.AbstractJsonLexer.takePeeked
+0.88%     0.00%  0       androidx.collection.MutableScatterSet.addAll | androidx.collection.ScatterSetKt.mutableScatterSetOf | androidx.compose.ui.graphics.layer.ChildLayerDependenciesTracker.access$getDependenciesSet$p | androidx.compose.ui.graphics.layer.ChildLayerDependenciesTracker.access$getDependency$p (+7)
+0.88%     0.00%  0       androidx.compose.ui.graphics.layer.GraphicsLayer.record-mL-hObY | androidx.compose.ui.graphics.layer.GraphicsLayer.recordInternal | androidx.compose.ui.graphics.layer.GraphicsLayer.setPosition-VbeCjmY | androidx.compose.ui.graphics.layer.GraphicsLayer.setSize-ozmzZPI
+0.88%     0.00%  0       r8.DefaultAnalyticsCollector$$ExternalSyntheticLambda24.invoke
+0.88%     0.00%  0       kotlin.coroutines.jvm.internal.ContinuationImpl.intercepted
+0.88%     0.00%  0       r8.MainActivity$$ExternalSyntheticLambda30.invoke
+0.88%     0.00%  0       kotlin.ResultKt.createFailure | kotlinx.coroutines.CancellableContinuationImpl.takeState$kotlinx_coroutines_core | kotlinx.coroutines.DispatchedTaskKt.resume
+0.88%     0.00%  0       androidx.collection.ObjectList.getSize | androidx.collection.ObjectListKt.emptyObjectList | androidx.collection.ScatterSetKt.mutableScatterSetOf | androidx.compose.runtime.NestedContentMap.clear (+21)
+0.88%     0.00%  0       androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance | androidx.compose.ui.geometry.Offset.unbox-impl | androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.getSize-YbymL2g | moe.rukamori.archivetune.MainActivity.onCreate$lambda$4$22 (+39)
+0.88%     0.00%  0       androidx.compose.ui.layout.LayoutNodeSubcompositionsState$Scope.setDensity | androidx.compose.ui.layout.LayoutNodeSubcompositionsState$Scope.setFontScale | androidx.compose.ui.layout.LayoutNodeSubcompositionsState$Scope.setLayoutDirection | androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createMeasurePolicy$1.measure-3p2s80s (+9)
+0.88%     0.00%  0       androidx.compose.runtime.CompositionImpl.addPendingInvalidationsLocked | androidx.compose.runtime.collection.ScatterSetWrapper.getSet$runtime
+0.88%     0.00%  0       androidx.compose.runtime.CompositionImpl.drainPendingModificationsLocked
+0.88%     0.00%  0       androidx.compose.runtime.CompositionImpl.recordModificationsOf | java.util.concurrent.atomic.AtomicReference.compareAndSet | kotlin.collections.ArraysKt___ArraysJvmKt.plus | kotlin.jvm.internal.Intrinsics.areEqual
+0.88%     0.00%  0       androidx.collection.MutableScatterSet.addAll | androidx.collection.MutableScatterSet.plusAssign | androidx.compose.runtime.Recomposer.recordComposerModifications | androidx.compose.runtime.collection.ScatterSetWrapperKt.wrapIntoSet
+0.88%     0.00%  0       androidx.compose.ui.graphics.TransformOrigin$Companion.getCenter-SzJe1aQ | androidx.compose.ui.graphics.TransformOrigin.access$getCenter$cp | androidx.compose.ui.graphics.layer.GraphicsLayer.getSize-YbymL2g | androidx.compose.ui.graphics.layer.GraphicsLayer.setPivotOffset-k-4lQ0M (+1)
+0.88%     0.00%  0       kotlin.DeepRecursiveKt.access$getUNDEFINED_RESULT$p | kotlin.DeepRecursiveKt.invoke | kotlin.DeepRecursiveScope.<init> | kotlin.DeepRecursiveScopeImpl.<init> (+9)
+0.88%     0.00%  0       kotlinx.serialization.json.internal.JsonTreeReader.readArray
+0.88%     0.00%  0       kotlinx.serialization.json.JsonLiteral.<init> | kotlinx.serialization.json.internal.JsonTreeReader.readValue
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable.getMeasuredSize-YbymL2g | androidx.compose.ui.node.InnerNodeCoordinator.performDraw | androidx.compose.ui.node.NodeCoordinator.drawBorder
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable.getMeasurementConstraints-msEJaDk | androidx.compose.ui.node.InnerNodeCoordinator.getLookaheadDelegate | androidx.compose.ui.node.InnerNodeCoordinator.measure-BRTryo0 (+7)
+0.88%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.layout.Arrangement.spacedBy-0680j_4 | androidx.compose.foundation.layout.RowScope.weight$default | androidx.compose.foundation.layout.RowScopeInstance.weight (+82)
+0.88%     0.00%  0       kotlinx.serialization.json.internal.StringJsonLexer.consumeKeyString | r8.StringJsonLexer.consumeKeyString
+0.88%     0.00%  0       androidx.compose.animation.AnimatedVisibilityKt.AnimatedVisibility | androidx.compose.runtime.RecomposeScopeImpl.updateScope
+0.88%     0.00%  0       kotlinx.serialization.json.JsonElementSerializer.deserialize
+0.88%     0.00%  0       androidx.core.app.NotificationCompat$Builder.build | androidx.core.app.NotificationCompat.getExtras | androidx.core.app.NotificationCompatBuilder.build | androidx.core.app.NotificationCompatBuilder.buildInternal
+0.88%     0.00%  0       androidx.compose.animation.AnimatedContentKt$AnimatedContentImpl$8$1$4$1.invoke | androidx.compose.animation.AnimatedEnterExitMeasurePolicy$measure$1.invoke | androidx.compose.animation.ColorVectorConverterKt$ColorToVector$1$2.invoke | androidx.compose.animation.ColorVectorConverterKt$ColorToVector$1$2.invoke-vNxB06k (+41)
+0.88%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.layout.SizeKt.fillMaxWidth$default | androidx.compose.foundation.lazy.LazyListIntervalContent.item$lambda$2 | androidx.compose.foundation.lazy.grid.LazyGridIntervalContent.item$lambda$3 (+37)
+0.88%     0.00%  0       androidx.compose.ui.layout.Placeable.getMeasurementConstraints-msEJaDk | androidx.compose.ui.node.LayoutNode.getMeasurePassDelegate$ui | androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui | androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui$default (+7)
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.Modifier$Node.getAggregateChildKindSet$ui | androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui (+16)
+0.88%     0.00%  0       androidx.compose.ui.node.LayoutNode.getLookaheadMeasurePending$ui | androidx.compose.ui.node.LayoutNode.isDeactivated | androidx.compose.ui.node.LayoutNodeLayoutDelegate.getLookaheadMeasurePending$ui | androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureIfNeeded
+0.88%     0.00%  0       kotlinx.coroutines.selects.SelectImplementation.doSelectSuspend
+0.88%     0.00%  0       androidx.compose.ui.layout.MeasureScope.layout$default | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getWidth | moe.rukamori.archivetune.ui.component.IosOverscrollNode.measure-3p2s80s
+0.88%     0.00%  0       kotlin.collections.CollectionsKt___CollectionsKt.joinTo
+0.88%     0.00%  0       kotlin.collections.CollectionsKt___CollectionsKt.joinTo$default
+0.88%     0.00%  0       androidx.compose.foundation.layout.SizeKt.fillMaxHeight$default | androidx.compose.material3.ColorScheme.getBackground-0d7_KjU | androidx.compose.material3.ColorScheme.getOnSurfaceVariant-0d7_KjU | androidx.compose.material3.ColorScheme.getPrimary-0d7_KjU (+28)
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector$MutableVectorList.getSize | androidx.compose.runtime.collection.MutableVector$MutableVectorList.size | androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable$PlacementScope.place-70tqf50 (+33)
+0.88%     0.00%  0       androidx.compose.ui.graphics.AndroidCanvas.getInternalCanvas | androidx.compose.ui.graphics.AndroidCanvas.setInternalCanvas | androidx.compose.ui.graphics.CanvasHolder.getAndroidCanvas | androidx.compose.ui.graphics.drawscope.CanvasDrawScope$drawContext$1.setGraphicsLayer (+2)
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getMeasuredSize-YbymL2g | androidx.compose.ui.layout.Placeable.getMeasurementConstraints-msEJaDk (+27)
+0.88%     0.00%  0       kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt.intercepted
+0.88%     0.00%  0       kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt.createCoroutineUnintercepted
+0.88%     0.00%  0       kotlinx.coroutines.flow.StateFlowImpl$collect$1.invokeSuspend
+0.88%     0.00%  0       androidx.activity.ComponentActivity.addObserverForBackInvoker | androidx.activity.ComponentActivity.getLifecycle | androidx.activity.ComponentActivity.onBackPressedDispatcher_delegate$lambda$0$1$0 | androidx.compose.ui.contentcapture.AndroidContentCaptureManager$ViewTranslationHelperMethods.onVirtualViewTranslationResponses$lambda$0 (+15)
+0.88%     0.00%  0       kotlin.text.StringsKt__AppendableKt.appendElement
+0.88%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.node.MeasureAndLayoutDelegate.dispatchOnPositionedCallbacks$default | androidx.compose.ui.node.MeasureAndLayoutDelegate.getHasPendingMeasureOrLayout | androidx.compose.ui.node.MeasureAndLayoutDelegate.getHasPendingOnPositionedCallbacks (+3)
+0.88%     0.00%  0       androidx.compose.ui.node.NodeCoordinator._get_drawBlock_$lambda$0 | androidx.compose.ui.node.NodeCoordinator.invalidateParentLayer$lambda$0
+0.88%     0.00%  0       androidx.compose.ui.layout.Placeable.getMeasuredSize-YbymL2g | androidx.compose.ui.node.LayoutModifierNodeCoordinator.getWrappedNonNull | androidx.compose.ui.node.LayoutModifierNodeCoordinator.performDraw | androidx.compose.ui.node.NodeCoordinator.drawBorder (+4)
+0.88%     0.00%  0       androidx.compose.ui.layout.ApproachMeasureScopeImpl.getApproachMeasureRequired$ui | androidx.compose.ui.layout.ApproachMeasureScopeImpl.getApproachNode | androidx.compose.ui.layout.ApproachMeasureScopeImpl.getLookaheadSize-YbymL2g | androidx.compose.ui.layout.ApproachMeasureScopeImpl.setApproachMeasureRequired$ui (+17)
+0.88%     0.00%  0       androidx.collection.ScatterSet.contains
+0.88%     0.00%  0       androidx.compose.foundation.layout.SizeNode.measure-3p2s80s | androidx.compose.ui.layout.MeasureScope.layout$default | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getWidth
+0.88%     0.00%  0       androidx.compose.ui.platform.AndroidUiDispatcher.dispatch
+0.88%     0.00%  0       androidx.compose.ui.Modifier$Node.getChild$ui | androidx.compose.ui.Modifier$Node.getKindSet$ui | androidx.compose.ui.layout.Placeable.getMeasuredSize-YbymL2g | androidx.compose.ui.node.DelegatingNode.getDelegate$ui (+4)
+0.88%     0.00%  0       androidx.compose.ui.graphics.drawscope.CanvasDrawScope$drawContext$1.setGraphicsLayer | androidx.compose.ui.graphics.drawscope.CanvasDrawScope.getDrawContext | androidx.compose.ui.graphics.layer.GraphicsLayer.getShadowElevation | androidx.compose.ui.node.NodeCoordinator.draw (+2)
+0.88%     0.00%  0       androidx.compose.foundation.layout.FillNode.measure-3p2s80s | androidx.compose.ui.layout.MeasureScope.layout$default | androidx.compose.ui.layout.Placeable.getHeight | androidx.compose.ui.layout.Placeable.getWidth
+0.88%     0.00%  0       kotlinx.serialization.json.Json.parseToJsonElement
+0.88%     0.00%  0       kotlinx.serialization.json.Json.getConfiguration | kotlinx.serialization.json.internal.StreamingJsonDecoder.decodeJsonElement
+0.88%     0.00%  0       kotlin.jvm.internal.Reflection.getOrCreateKotlinClass | kotlin.text.StringsKt__StringsKt.contains$default | kotlin.text.StringsKt__StringsKt.substringBefore$default | kotlinx.serialization.MissingFieldException.withNewMessageInternal$kotlinx_serialization_core (+10)
+0.88%     0.00%  0       kotlin.coroutines.CombinedContext.fold
+0.88%     0.00%  0       kotlin.collections.CollectionsKt__CollectionsKt.getLastIndex | kotlin.text.StringsKt__IndentKt.indentWidth$StringsKt__IndentKt | kotlin.text.StringsKt__IndentKt.replaceIndent | kotlin.text.StringsKt__IndentKt.trimIndent
+0.88%     0.00%  0       androidx.compose.ui.node.LayoutNode.draw$ui | androidx.compose.ui.node.LayoutNode.getOuterCoordinator$ui | androidx.compose.ui.node.NodeChain.getOuterCoordinator$ui
+0.88%     0.00%  0       androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider | androidx.compose.runtime.CompositionLocalMapKt.updateCompositionMap$default | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endProviders (+14)
+0.88%     0.00%  0       read
+0.88%     0.00%  0       we.b
+0.88%     0.00%  0       xe.e
+0.44%     0.44%  1       .bh2.get restrict
+0.44%     0.44%  1       ExecuteMterpImpl
+0.44%     0.44%  1       MterpNewInstance
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff8584e511]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff8598ab5b]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85a332d1]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85a5ba81]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85aa6664]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85aa9d52]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85b907af]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85bab45d]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85bc6bad]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85bdfc30]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85bf2f68]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85bf8b1b]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85c02640]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85c502c7]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85c50440]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85c56220]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85de13ff]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff85dfc00a]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff8623fae2]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff862442bf]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff86248594]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff8624b509]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff86252ab9]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff863066b0]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff86599d64]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff86a0009d]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffff86a46190]
+0.44%     0.44%  1       [kernel.kallsyms][+ffffffffc02a873d]
+0.44%     0.44%  1       _ZNSt3__110__function6__funcIZN3artL33GetHiddenapiAccessContextFunctionEPNS2_6ThreadEE3$_0NS_9allocatorIS5_EEFNS2_9hiddenapi13AccessContextEvEE7destroyEv$ac2eb853624242cd1660a1c0d3aedc94
+0.44%     0.44%  1       __libc_shared_globals()
+0.44%     0.44%  1       __x86.get_pc_thunk.bx
+0.44%     0.44%  1       android.icu.util.Currency.getInstance
+0.44%     0.44%  1       android::RefBase::incStrong(void const*) const
+0.44%     0.44%  1       androidx.core.graphics.drawable.IconCompat.e
+0.44%     0.44%  1       androidx.media3.common.BasePlayer.getCurrentMediaItem
+0.44%     0.44%  1       art::CharsetUtils_toUtf8Bytes(_JNIEnv*, _jclass*, _jstring*, int, int)
+0.44%     0.44%  1       art::IndirectReferenceTable::GetChecked(void*) const
+0.44%     0.44%  1       art::JNI<false>::ReleaseStringChars(_JNIEnv*, _jstring*, unsigned short const*)
+0.44%     0.44%  1       art::MemMap::MemMap(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned char*, unsigned int, void*, unsigned int, int, bool, unsigned int)
+0.44%     0.44%  1       art::Reference_getReferent(_JNIEnv*, _jobject*)
+0.44%     0.44%  1       art_quick_alloc_array_resolved16_region_tlab
+0.44%     0.44%  1       art_quick_alloc_array_resolved32_region_tlab
+0.44%     0.44%  1       art_quick_alloc_object_initialized_region_tlab
+0.44%     0.44%  1       clock_gettime
+0.44%     0.44%  1       java.lang.Byte.byteValue [DEDUPED]
+0.44%     0.44%  1       java.lang.Character.codePointAt
+0.44%     0.44%  1       java.lang.Character.isWhitespace
+0.44%     0.44%  1       java.lang.Class.getName
+0.44%     0.44%  1       java.lang.StringFactory.newStringFromBytes
+0.44%     0.44%  1       java.lang.System.identityHashCode
+0.44%     0.44%  1       java.lang.ThreadLocal$ThreadLocalMap.set
+0.44%     0.44%  1       java.util.ArrayList$Itr.hasNext [DEDUPED]
+0.44%     0.44%  1       java.util.ArrayList.get
+0.44%     0.44%  1       java.util.TreeSet.add
+0.44%     0.44%  1       libmonochrome.so[+1102cf5]
+0.44%     0.44%  1       libmonochrome.so[+11479ba]
+0.44%     0.44%  1       libmonochrome.so[+11eea52]
+0.44%     0.44%  1       libmonochrome.so[+11ef4e0]
+0.44%     0.44%  1       libmonochrome.so[+11f252c]
+0.44%     0.44%  1       libmonochrome.so[+1202681]
+0.44%     0.44%  1       libmonochrome.so[+1203ceb]
+0.44%     0.44%  1       libmonochrome.so[+120a224]
+0.44%     0.44%  1       libmonochrome.so[+120b760]
+0.44%     0.44%  1       libmonochrome.so[+120b90d]
+0.44%     0.44%  1       libmonochrome.so[+120dcf2]
+0.44%     0.44%  1       libmonochrome.so[+120dd67]
+0.44%     0.44%  1       libmonochrome.so[+120dfa1]
+0.44%     0.44%  1       libmonochrome.so[+121c24d]
+0.44%     0.44%  1       libmonochrome.so[+12217e1]
+0.44%     0.44%  1       libmonochrome.so[+1237849]
+0.44%     0.44%  1       libmonochrome.so[+12513a1]
+0.44%     0.44%  1       libmonochrome.so[+126123a]
+0.44%     0.44%  1       libmonochrome.so[+1266c4c]
+0.44%     0.44%  1       libmonochrome.so[+126a07d]
+0.44%     0.44%  1       libmonochrome.so[+126ac60]
+0.44%     0.44%  1       libmonochrome.so[+126bc46]
+0.44%     0.44%  1       libmonochrome.so[+127000a]
+0.44%     0.44%  1       libmonochrome.so[+1270526]
+0.44%     0.44%  1       libmonochrome.so[+127d45f]
+0.44%     0.44%  1       libmonochrome.so[+1287085]
+0.44%     0.44%  1       libmonochrome.so[+1319043]
+0.44%     0.44%  1       libmonochrome.so[+1337879]
+0.44%     0.44%  1       libmonochrome.so[+1c8b92e]
+0.44%     0.44%  1       libmonochrome.so[+1d66029]
+0.44%     0.44%  1       libmonochrome.so[+1f85eb5]
+0.44%     0.44%  1       libmonochrome.so[+25eaecf]
+0.44%     0.44%  1       libmonochrome.so[+25eb55f]
+0.44%     0.44%  1       libmonochrome.so[+3554540]
+0.44%     0.44%  1       libmonochrome.so[+876050]
+0.44%     0.44%  1       libmonochrome.so[+8a98f9]
+0.44%     0.44%  1       libmonochrome.so[+98c5f4]
+0.44%     0.44%  1       libmonochrome.so[+daee41]
+0.44%     0.44%  1       libmonochrome.so[+f3b666]
+0.44%     0.44%  1       memcmp_sse4
+0.44%     0.44%  1       memset_generic
+0.44%     0.44%  1       minikin::HyphenatorMap::lookupInternal(minikin::Locale const&)
+0.44%     0.44%  1       minikin::Layout::appendLayout(minikin::LayoutPiece const&, unsigned int, float)
+0.44%     0.44%  1       moe.rukamori.archivetune.models.PlayerOutputDevice.getDefaultName [DEDUPED]
+0.44%     0.44%  1       pthread_getspecific
+0.44%     0.44%  1       pthread_mutex_trylock
+0.44%     0.44%  1       kotlin.collections.AbstractMutableList.size | kotlin.collections.ArrayDeque.removeFirst
+0.44%     0.44%  1       kotlinx.serialization.json.internal.AbstractJsonLexer.appendRange
+0.44%     0.44%  1       kotlin.text.StringsKt__StringsJVMKt.startsWith
+0.44%     0.44%  1       androidx.compose.runtime.CompositionImpl.invalidateChecked | androidx.compose.runtime.CompositionImpl.isComposing | androidx.compose.runtime.CompositionImpl.tryImminentInvalidation | androidx.compose.runtime.GapComposer.isComposing$runtime (+5)
+0.44%     0.44%  1       androidx.compose.ui.graphics.layer.GraphicsLayerV29.draw
+0.44%     0.44%  1       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlinx.coroutines.JobSupport.removeNode$kotlinx_coroutines_core | kotlinx.coroutines.internal.LockFreeLinkedListNode.remove
+0.44%     0.44%  1       androidx.compose.runtime.composer.gapbuffer.SlotReader.groupKey
+0.44%     0.44%  1       kotlinx.coroutines.scheduling.DefaultIoScheduler.dispatch
+0.44%     0.44%  1       shallowTextClone(UText*, UText const*, UErrorCode*)
+0.44%     0.44%  1       u_isdigit_66
+0.44%     0.44%  1       void art::StackVisitor::WalkStack<(art::StackVisitor::CountTransitions)0>(bool)
+0.44%     0.00%  0       .<init> const
+0.44%     0.00%  0       BitmapProcShaderContext::shadeSpan(int, int, unsigned int*, int)
+0.44%     0.00%  0       Bitmap_writeToParcel(_JNIEnv*, _jobject*, long long, int, _jobject*)
+0.44%     0.00%  0       Character_isDigitImpl(_JNIEnv*, _jclass*, int)
+0.44%     0.00%  0       JV.<init>
+0.44%     0.00%  0       MatcherNative_setInputImpl(_JNIEnv*, _jclass*, long long, _jstring*, int, int)
+0.44%     0.00%  0       MatcherState::updateInput(_JNIEnv*, _jstring*)
+0.44%     0.00%  0       Nh.a
+0.44%     0.00%  0       SkARGB32_Shader_Blitter::blitRect(int, int, int, int)
+0.44%     0.00%  0       SkBaseDevice::drawImageRect(SkImage const*, SkRect const*, SkRect const&, SkPaint const&, SkCanvas::SrcRectConstraint)
+0.44%     0.00%  0       SkBitmapDevice::drawBitmap(SkBitmap const&, SkMatrix const&, SkRect const*, SkPaint const&)
+0.44%     0.00%  0       SkBitmapDevice::drawBitmapRect(SkBitmap const&, SkRect const*, SkRect const&, SkPaint const&, SkCanvas::SrcRectConstraint)
+0.44%     0.00%  0       SkCanvas::drawImageRect(SkImage const*, SkRect const&, SkRect const&, SkPaint const*, SkCanvas::SrcRectConstraint)
+0.44%     0.00%  0       SkCanvas::onDrawImageRect(SkImage const*, SkRect const*, SkRect const&, SkPaint const*, SkCanvas::SrcRectConstraint)
+0.44%     0.00%  0       SkDraw::drawBitmap(SkBitmap const&, SkMatrix const&, SkRect const*, SkPaint const&) const
+0.44%     0.00%  0       SkDraw::drawRect(SkRect const&, SkPaint const&, SkMatrix const*, SkRect const*) const
+0.44%     0.00%  0       SkScan::FillIRect(SkIRect const&, SkRegion const*, SkBlitter*)
+0.44%     0.00%  0       SkScan::FillRect(SkRect const&, SkRasterClip const&, SkBlitter*)
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff858f4b94]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8590dfa8]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8598a3cd]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8598a8a7]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8598ab3d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff859f4471]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff859f45e6]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85a3164d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85a33d80]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85a4e97e]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85a5b5db]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85aa66e7]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa2cd]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa568]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85aaa6e2]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85adfb49]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85adfc7e]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85ae0b84]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b47a6f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b7a47b]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b7a5f4]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b88f1f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b8b458]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b8b4db]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85b8c8c1]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bab29c]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85baba6d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85babf1c]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85badc34]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1023]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1a4f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb1d97]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb21d8]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb2f37]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb334d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb4f74]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb51ee]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bb94a8]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bc23f4]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bf3528]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bf37fd]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bf389b]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85bf887b]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85c02a8d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85c159b5]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85c56191]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85c58db5]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85dd41e3]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85dd428e]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85dd69d3]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85ddbf9d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85de3676]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85df520d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85df69ea]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85df6d95]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff85df7449]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86242e69]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8624a92f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8624bc90]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8624c80d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8624e79f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862ce167]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862d097c]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862dbc9c]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862f8d68]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862f8f0e]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862f99da]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff862f9f45]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863256c9]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863479a2]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86349540]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86349733]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8639492b]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86394a72]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86394e53]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86397e9a]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86398238]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863a95ff]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863ab3b2]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863b83dd]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863b8b86]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863bc76d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863bd7d0]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff863bdce4]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8642bd55]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8642c4df]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8646ac4f]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86597c9d]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86597eb2]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8659b010]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8659c200]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8662fc81]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86630004]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff8680171e]
+0.44%     0.00%  0       [kernel.kallsyms][+ffffffff86802bf9]
+0.44%     0.00%  0       _JNIEnv::CallObjectMethod(_jobject*, _jmethodID*, ...)
+0.44%     0.00%  0       __sendto
+0.44%     0.00%  0       __sendto_chk
+0.44%     0.00%  0       _jobject* art::Thread::CreateInternalStackTrace<false>(art::ScopedObjectAccessAlreadyRunnable const&) const
+0.44%     0.00%  0       android.app.AppOpsManager.pauseNotedAppOpsCollection
+0.44%     0.00%  0       android.app.ContextImpl.startForegroundService
+0.44%     0.00%  0       android.app.ContextImpl.startServiceCommon
+0.44%     0.00%  0       android.app.IActivityManager$Stub$Proxy.getIntentSenderWithFeature
+0.44%     0.00%  0       android.app.IActivityManager$Stub$Proxy.startService
+0.44%     0.00%  0       android.app.Notification$Builder.<init>
+0.44%     0.00%  0       android.app.Notification$Builder.build
+0.44%     0.00%  0       android.app.Notification.reduceImageSizes
+0.44%     0.00%  0       android.app.Notification.writeToParcel
+0.44%     0.00%  0       android.app.Notification.writeToParcelImpl
+0.44%     0.00%  0       android.app.PendingIntent.buildServicePendingIntent
+0.44%     0.00%  0       android.app.PendingIntent.getService
+0.44%     0.00%  0       android.content.ContextWrapper.startForegroundService
+0.44%     0.00%  0       android.content.Intent.setAction
+0.44%     0.00%  0       android.content.pm.BaseParceledListSlice.writeToParcel
+0.44%     0.00%  0       android.content.pm.ParceledListSlice.writeElement
+0.44%     0.00%  0       android.content.pm.ParceledListSlice.writeToParcel
+0.44%     0.00%  0       android.content.res.AssetManager.getResourceValue
+0.44%     0.00%  0       android.content.res.AssetManager.openXmlBlockAsset
+0.44%     0.00%  0       android.content.res.Resources.getBoolean
+0.44%     0.00%  0       android.content.res.Resources.getXml
+0.44%     0.00%  0       android.content.res.Resources.loadXmlResourceParser
+0.44%     0.00%  0       android.content.res.ResourcesImpl.getValue
+0.44%     0.00%  0       android.content.res.ResourcesImpl.loadXmlResourceParser
+0.44%     0.00%  0       android.graphics.BaseCanvas.drawBitmap
+0.44%     0.00%  0       android.graphics.BaseRecordingCanvas.drawTextRun
+0.44%     0.00%  0       android.graphics.Bitmap.createBitmap
+0.44%     0.00%  0       android.graphics.Bitmap.createScaledBitmap
+0.44%     0.00%  0       android.graphics.Canvas.drawBitmap
+0.44%     0.00%  0       android.graphics.HardwareRenderer.syncAndDrawFrame
+0.44%     0.00%  0       android.graphics.drawable.Icon.scaleDownIfNecessary
+0.44%     0.00%  0       android.graphics.drawable.Icon.writeToParcel
+0.44%     0.00%  0       android.graphics.text.LineBreaker.computeLineBreaks
+0.44%     0.00%  0       android.icu.text.DecimalFormatSymbols.<init>
+0.44%     0.00%  0       android.icu.text.DecimalFormatSymbols.initialize
+0.44%     0.00%  0       android.icu.text.DecimalFormatSymbols.setDigitStrings
+0.44%     0.00%  0       android.media.MediaDescription.writeToParcel
+0.44%     0.00%  0       android.media.session.ISession$Stub$Proxy.setQueue
+0.44%     0.00%  0       android.media.session.MediaSession$QueueItem.writeToParcel
+0.44%     0.00%  0       android.media.session.MediaSession.setQueue
+0.44%     0.00%  0       android.net.Uri$StringUri.writeToParcel
+0.44%     0.00%  0       android.os.BaseBundle.writeToParcelInner
+0.44%     0.00%  0       android.os.Bundle.writeToParcel
+0.44%     0.00%  0       android.os.Handler.sendMessage
+0.44%     0.00%  0       android.os.Parcel$ReadWriteHelper.writeString16
+0.44%     0.00%  0       android.os.Parcel$ReadWriteHelper.writeString8
+0.44%     0.00%  0       android.os.Parcel.writeArrayMapInternal
+0.44%     0.00%  0       android.os.Parcel.writeBundle
+0.44%     0.00%  0       android.os.Parcel.writeString
+0.44%     0.00%  0       android.os.Parcel.writeStrongBinder
+0.44%     0.00%  0       android.os.Parcel.writeValue
+0.44%     0.00%  0       android.os.ThreadLocalWorkSource.restore
+0.44%     0.00%  0       android.text.Layout.draw
+0.44%     0.00%  0       android.text.Layout.drawText
+0.44%     0.00%  0       android.text.StaticLayout$Builder.build
+0.44%     0.00%  0       android.text.StaticLayout.<init>
+0.44%     0.00%  0       android.text.StaticLayout.generate
+0.44%     0.00%  0       android.text.TextLine.draw
+0.44%     0.00%  0       android.text.TextLine.drawRun
+0.44%     0.00%  0       android.text.TextLine.drawTextRun
+0.44%     0.00%  0       android.text.TextLine.handleRun
+0.44%     0.00%  0       android.text.TextLine.handleText
+0.44%     0.00%  0       android.view.Choreographer$FrameHandler.handleMessage
+0.44%     0.00%  0       android.view.Choreographer.doScheduleVsync
+0.44%     0.00%  0       android.view.ImeFocusController.onProcessImeInputStage
+0.44%     0.00%  0       android.view.InputEventReceiver.dispatchInputEvent
+0.44%     0.00%  0       android.view.InputEventSender.sendInputEvent
+0.44%     0.00%  0       android.view.View.<init>
+0.44%     0.00%  0       android.view.ViewGroup.<init>
+0.44%     0.00%  0       android.view.ViewRootImpl$ImeInputStage.onProcess
+0.44%     0.00%  0       android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent
+0.44%     0.00%  0       android.view.ViewRootImpl.deliverInputEvent
+0.44%     0.00%  0       android.view.ViewRootImpl.doProcessInputEvents
+0.44%     0.00%  0       android.view.ViewRootImpl.enqueueInputEvent
+0.44%     0.00%  0       android.view.inputmethod.InputMethodManager.dispatchInputEvent
+0.44%     0.00%  0       android.view.inputmethod.InputMethodManager.sendInputEventOnMainLooperLocked
+0.44%     0.00%  0       android.webkit.WebView.destroy
+0.44%     0.00%  0       android.webkit.WebView.setOverScrollMode
+0.44%     0.00%  0       android::Canvas::drawText(unsigned short const*, int, int, int, int, int, float, float, minikin::Bidi, android::Paint const&, android::Typeface const*, minikin::MeasuredText*)
+0.44%     0.00%  0       android::CanvasJNI::drawBitmapRect(_JNIEnv*, _jobject*, long long, long long, float, float, float, float, float, float, float, float, long long, int, int)
+0.44%     0.00%  0       android::CanvasJNI::drawTextRunChars(_JNIEnv*, _jobject*, long long, _jcharArray*, int, int, int, int, float, float, unsigned char, long long, long long)
+0.44%     0.00%  0       android::FileMap::~FileMap()
+0.44%     0.00%  0       android::IPCThreadState::clearCallingIdentity()
+0.44%     0.00%  0       android::InputChannel::sendMessage(android::InputMessage const*)
+0.44%     0.00%  0       android::InputPublisher::publishKeyEvent(unsigned int, int, int, int, int, std::__1::array<unsigned char, 32u>, int, int, int, int, int, int, long long, long long)
+0.44%     0.00%  0       android::Looper::pushResponse(int, android::Looper::Request const&)
+0.44%     0.00%  0       android::MinikinUtils::doLayout(android::Paint const*, minikin::Bidi, android::Typeface const*, unsigned short const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, minikin::MeasuredText*)
+0.44%     0.00%  0       android::NativeInputEventReceiver::consumeEvents(_JNIEnv*, bool, long long, bool*)
+0.44%     0.00%  0       android::NativeInputEventReceiver::handleEvent(int, int, void*)
+0.44%     0.00%  0       android::NativeInputEventSender::sendKeyEvent(unsigned int, android::KeyEvent const*)
+0.44%     0.00%  0       android::NativeOpenXmlAsset(_JNIEnv*, _jobject*, long long, int, _jstring*)
+0.44%     0.00%  0       android::Parcel::writeBlob(unsigned int, bool, android::Parcel::WritableBlob*)
+0.44%     0.00%  0       android::Parcel::writeInplace(unsigned int)
+0.44%     0.00%  0       android::Parcel::writeInterfaceToken(android::String16 const&)
+0.44%     0.00%  0       android::Parcel::writeString8(char const*, unsigned int)
+0.44%     0.00%  0       android::SkiaCanvas::drawBitmap(android::Bitmap&, float, float, float, float, float, float, float, float, android::Paint const*)
+0.44%     0.00%  0       android::_CompressedAsset::close()
+0.44%     0.00%  0       android::_CompressedAsset::~_CompressedAsset()
+0.44%     0.00%  0       android::android_os_Parcel_writeInterfaceToken(_JNIEnv*, _jclass*, long long, _jstring*)
+0.44%     0.00%  0       android::android_os_Parcel_writeString16(_JNIEnv*, _jclass*, long long, _jstring*)
+0.44%     0.00%  0       android::android_os_Parcel_writeString8(_JNIEnv*, _jclass*, long long, _jstring*)
+0.44%     0.00%  0       android::android_os_Parcel_writeStrongBinder(_JNIEnv*, _jclass*, long long, _jobject*)
+0.44%     0.00%  0       android::android_view_ThreadedRenderer_syncAndDrawFrame(_JNIEnv*, _jobject*, long long, _jlongArray*, int)
+0.44%     0.00%  0       android::ibinderForJavaObject(_JNIEnv*, _jobject*)
+0.44%     0.00%  0       android::nComputeLineBreaks(_JNIEnv*, _jclass*, long long, _jcharArray*, long long, int, float, int, float, _jfloatArray*, float, int)
+0.44%     0.00%  0       android::nativeSendKeyEvent(_JNIEnv*, _jclass*, long long, int, _jobject*)
+0.44%     0.00%  0       android::uirenderer::renderthread::DrawFrameTask::postAndWait()
+0.44%     0.00%  0       android_fdsan_exchange_owner_tag
+0.44%     0.00%  0       android_os_Binder_clearCallingIdentity()
+0.44%     0.00%  0       androidx.media3.common.ForwardingPlayer$ForwardingListener.onMediaItemTransition
+0.44%     0.00%  0       androidx.media3.common.ForwardingPlayer$ForwardingListener.onPlaybackStateChanged
+0.44%     0.00%  0       androidx.media3.common.ForwardingPlayer$ForwardingListener.onTimelineChanged
+0.44%     0.00%  0       androidx.media3.common.Tracks$Group.isSelected
+0.44%     0.00%  0       androidx.media3.common.Tracks.isTypeSelected
+0.44%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.lambda$new$0
+0.44%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.lambda$updatePlaybackInfo$17
+0.44%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.p
+0.44%     0.00%  0       androidx.media3.exoplayer.ExoPlayerImpl.s
+0.44%     0.00%  0       androidx.media3.exoplayer.analytics.DefaultPlaybackSessionManager.updateSessionsWithTimelineChange
+0.44%     0.00%  0       androidx.media3.exoplayer.analytics.PlaybackStatsListener$PlaybackStatsTracker.onEvents
+0.44%     0.00%  0       androidx.media3.exoplayer.analytics.PlaybackStatsListener.maybeAddSessions
+0.44%     0.00%  0       androidx.media3.exoplayer.f.invoke
+0.44%     0.00%  0       androidx.media3.exoplayer.o.invoke
+0.44%     0.00%  0       androidx.media3.session.CommandButton.copyWithSlots
+0.44%     0.00%  0       androidx.media3.session.CommandButton.getMediaButtonPreferencesFromCustomLayout
+0.44%     0.00%  0       androidx.media3.session.CustomCommandPendingIntentBuilder.build
+0.44%     0.00%  0       androidx.media3.session.DefaultActionFactory.createMediaActionPendingIntent
+0.44%     0.00%  0       androidx.media3.session.MediaControllerImplBase.onAvailableCommandsChangedFromPlayer
+0.44%     0.00%  0       androidx.media3.session.MediaControllerImplBase.resolveMediaButtonPreferences
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.dispatchControllerTaskOnHandler
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.g
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.l
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.lambda$dispatchControllerTaskOnHandler$18
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.lambda$onAvailableCommandsChangedFromPlayer$7
+0.44%     0.00%  0       androidx.media3.session.MediaControllerStub.onAvailableCommandsChangedFromPlayer
+0.44%     0.00%  0       androidx.media3.session.MediaSession.setCustomLayout
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.i
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.l
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.lambda$onMediaItemTransition$1
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.lambda$onTimelineChanged$11
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.onMediaItemTransition
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl$PlayerListener.onTimelineChanged
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.F
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.I
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.dispatchOnPeriodicSessionPositionInfoChanged
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.lambda$handleAvailablePlayerCommandsChanged$25
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.lambda$setCustomLayout$4
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.notifyPeriodicSessionPositionInfoChangesOnHandler
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.r
+0.44%     0.00%  0       androidx.media3.session.MediaSessionImpl.setCustomLayout
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.a
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.handleBitmapFuturesAllCompletedAndSetQueue
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.lambda$updateQueue$0
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.onAvailableCommandsChangedFromPlayer
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.onDeviceInfoChanged
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.onMediaItemTransition
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.onTimelineChanged
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.setMediaButtonPreferences
+0.44%     0.00%  0       androidx.media3.session.MediaSessionLegacyStub$ControllerLegacyCbForBroadcast.updateQueue
+0.44%     0.00%  0       androidx.media3.session.MediaSessionStub$Controller2Cb.onAvailableCommandsChangedFromPlayer
+0.44%     0.00%  0       androidx.media3.session.PlaybackPendingIntentBuilder.build
+0.44%     0.00%  0       androidx.media3.session.PlaybackPendingIntentBuilder.createMediaButtonIntentInternal
+0.44%     0.00%  0       androidx.media3.session.d.run
+0.44%     0.00%  0       androidx.media3.session.f1.run
+0.44%     0.00%  0       androidx.media3.session.g.run
+0.44%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat$MediaSessionImplApi23.setPlaybackToLocal
+0.44%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat$MediaSessionImplApi23.setQueue
+0.44%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat.setPlaybackState
+0.44%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat.setPlaybackToLocal
+0.44%     0.00%  0       androidx.media3.session.legacy.MediaSessionCompat.setQueue
+0.44%     0.00%  0       androidx.media3.session.z1.run
+0.44%     0.00%  0       art::ClassLinker::FindClass(art::Thread*, char const*, art::Handle<art::mirror::ClassLoader>)
+0.44%     0.00%  0       art::ClassLinker::LookupResolvedMethod(unsigned int, art::ObjPtr<art::mirror::DexCache>, art::ObjPtr<art::mirror::ClassLoader>)
+0.44%     0.00%  0       art::Class_classForName(_JNIEnv*, _jclass*, _jstring*, unsigned char, _jobject*)
+0.44%     0.00%  0       art::Class_getDeclaredField(_JNIEnv*, _jobject*, _jstring*)
+0.44%     0.00%  0       art::InternTable::Insert(art::ObjPtr<art::mirror::String>, bool, bool)
+0.44%     0.00%  0       art::InternTable::InternWeak(art::ObjPtr<art::mirror::String>)
+0.44%     0.00%  0       art::InternTable::Table::Find(art::ObjPtr<art::mirror::String>)
+0.44%     0.00%  0       art::InvokeProxyInvocationHandler(art::ScopedObjectAccessAlreadyRunnable&, char const*, _jobject*, _jobject*, std::__1::vector<jvalue, std::__1::allocator<jvalue> >&)
+0.44%     0.00%  0       art::JNI<false>::CallObjectMethodV(_JNIEnv*, _jobject*, _jmethodID*, char*)
+0.44%     0.00%  0       art::JNI<false>::CallStaticObjectMethodA(_JNIEnv*, _jclass*, _jmethodID*, jvalue const*)
+0.44%     0.00%  0       art::JNI<false>::GetStringChars(_JNIEnv*, _jstring*, unsigned char*)
+0.44%     0.00%  0       art::JNI<false>::IsInstanceOf(_JNIEnv*, _jobject*, _jclass*)
+0.44%     0.00%  0       art::JValue art::InvokeWithJValues<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, jvalue const*)
+0.44%     0.00%  0       art::JavaVMExt::DecodeGlobal(void*)
+0.44%     0.00%  0       art::MemMap::TargetMMap(void*, unsigned int, int, int, int, long)
+0.44%     0.00%  0       art::Monitor::GetHashCode()
+0.44%     0.00%  0       art::Monitor::MonitorEnter(art::Thread*, art::ObjPtr<art::mirror::Object>, bool)
+0.44%     0.00%  0       art::Monitor::TryLock(art::Thread*, bool)
+0.44%     0.00%  0       art::NanoTime()
+0.44%     0.00%  0       art::Object_identityHashCodeNative(_JNIEnv*, _jclass*, _jobject*)
+0.44%     0.00%  0       art::String_fastSubstring(_JNIEnv*, _jobject*, int, int)
+0.44%     0.00%  0       art::String_intern(_JNIEnv*, _jobject*)
+0.44%     0.00%  0       art::Thread::DecodeJObject(_jobject*) const
+0.44%     0.00%  0       art::Thread::ThrowNewExceptionF(char const*, char const*, ...)
+0.44%     0.00%  0       art::Thread::ThrowNewWrappedException(char const*, char const*)
+0.44%     0.00%  0       art::Throwable_nativeFillInStackTrace(_JNIEnv*, _jclass*)
+0.44%     0.00%  0       art::gc::Heap::IncrementDisableThreadFlip(art::Thread*)
+0.44%     0.00%  0       art::mirror::Object* art::gc::Heap::AllocLargeObject<false, art::mirror::SetStringCountAndValueVisitorFromCharArray>(art::Thread*, art::ObjPtr<art::mirror::Class>*, unsigned int, art::mirror::SetStringCountAndValueVisitorFromCharArray const&)
+0.44%     0.00%  0       art::mirror::Object* art::gc::Heap::AllocLargeObject<true, art::mirror::SetStringCountAndValueVisitorFromString>(art::Thread*, art::ObjPtr<art::mirror::Class>*, unsigned int, art::mirror::SetStringCountAndValueVisitorFromString const&)
+0.44%     0.00%  0       art::mirror::Object::IdentityHashCode()
+0.44%     0.00%  0       art::mirror::String::Intern()
+0.44%     0.00%  0       artInstanceOfFromCode
+0.44%     0.00%  0       artLockObjectFromCode
+0.44%     0.00%  0       artLookupResolvedMethod
+0.44%     0.00%  0       art_quick_imt_conflict_trampoline
+0.44%     0.00%  0       art_quick_instance_of
+0.44%     0.00%  0       com.android.icu.util.regex.MatcherNative.setInput
+0.44%     0.00%  0       com.android.webview.chromium.WebViewChromium.<init>
+0.44%     0.00%  0       com.android.webview.chromium.WebViewChromium.destroy
+0.44%     0.00%  0       com.android.webview.chromium.WebViewChromium.setWebViewClient
+0.44%     0.00%  0       com.android.webview.chromium.WebViewChromiumFactoryProvider.createWebView
+0.44%     0.00%  0       com.google.common.primitives.ImmutableIntArray.equals
+0.44%     0.00%  0       ea.didFinishNavigation
+0.44%     0.00%  0       free
+0.44%     0.00%  0       getuid
+0.44%     0.00%  0       icu_66::RegexMatcher::reset(UText*)
+0.44%     0.00%  0       jJ.a
+0.44%     0.00%  0       jJ.c
+0.44%     0.00%  0       java.lang.Class.forName
+0.44%     0.00%  0       java.lang.ClassNotFoundException.<init>
+0.44%     0.00%  0       java.lang.Integer.toHexString
+0.44%     0.00%  0       java.lang.Long.toString
+0.44%     0.00%  0       java.lang.String.format
+0.44%     0.00%  0       java.lang.String.getBytes
+0.44%     0.00%  0       java.lang.String.substring
+0.44%     0.00%  0       java.lang.ThreadLocal.get
+0.44%     0.00%  0       java.lang.ThreadLocal.set
+0.44%     0.00%  0       java.lang.Throwable.fillInStackTrace
+0.44%     0.00%  0       java.lang.reflect.Proxy.newProxyInstance
+0.44%     0.00%  0       java.lang.reflect.WeakCache.get
+0.44%     0.00%  0       java.text.DecimalFormat.<init>
+0.44%     0.00%  0       java.text.DecimalFormatSymbols.<init>
+0.44%     0.00%  0       java.text.DecimalFormatSymbols.getIcuDecimalFormatSymbols
+0.44%     0.00%  0       java.text.DecimalFormatSymbols.initialize
+0.44%     0.00%  0       java.util.Arrays.copyOf
+0.44%     0.00%  0       java.util.Currency.getInstance
+0.44%     0.00%  0       java.util.Formatter$FormatSpecifierParser.<init>
+0.44%     0.00%  0       java.util.Formatter.format
+0.44%     0.00%  0       java.util.Formatter.parse
+0.44%     0.00%  0       java.util.regex.Matcher.reset
+0.44%     0.00%  0       java.util.regex.Matcher.resetForInput
+0.44%     0.00%  0       java.util.regex.Pattern.matcher
+0.44%     0.00%  0       jniGetReferent
+0.44%     0.00%  0       libcore.reflect.AnnotationFactory.createAnnotation
+0.44%     0.00%  0       libmonochrome.so[+11efb14]
+0.44%     0.00%  0       libmonochrome.so[+11f2857]
+0.44%     0.00%  0       libmonochrome.so[+11f41d2]
+0.44%     0.00%  0       libmonochrome.so[+120acbf]
+0.44%     0.00%  0       libmonochrome.so[+120b6d9]
+0.44%     0.00%  0       libmonochrome.so[+120b9be]
+0.44%     0.00%  0       libmonochrome.so[+120bbaa]
+0.44%     0.00%  0       libmonochrome.so[+120e53b]
+0.44%     0.00%  0       libmonochrome.so[+1211a70]
+0.44%     0.00%  0       libmonochrome.so[+122282b]
+0.44%     0.00%  0       libmonochrome.so[+1228920]
+0.44%     0.00%  0       libmonochrome.so[+1228e32]
+0.44%     0.00%  0       libmonochrome.so[+1256b8d]
+0.44%     0.00%  0       libmonochrome.so[+125c79f]
+0.44%     0.00%  0       libmonochrome.so[+125f6de]
+0.44%     0.00%  0       libmonochrome.so[+1dc4474]
+0.44%     0.00%  0       libmonochrome.so[+1e261ab]
+0.44%     0.00%  0       malloc
+0.44%     0.00%  0       minikin::Layout::doLayout(minikin::U16StringPiece const&, minikin::Range const&, minikin::Bidi, minikin::MinikinPaint const&, minikin::StartHyphenEdit, minikin::EndHyphenEdit)
+0.44%     0.00%  0       minikin::Layout::doLayoutRunCached(minikin::U16StringPiece const&, minikin::Range const&, bool, minikin::MinikinPaint const&, unsigned int, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::Layout*, float*)
+0.44%     0.00%  0       minikin::Layout::doLayoutWord(unsigned short const*, unsigned int, unsigned int, unsigned int, bool, minikin::MinikinPaint const&, unsigned int, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::Layout*, float*)
+0.44%     0.00%  0       minikin::LayoutAppendFunctor::operator()(minikin::LayoutPiece const&, minikin::MinikinPaint const&)
+0.44%     0.00%  0       minikin::breakIntoLines(minikin::U16StringPiece const&, minikin::BreakStrategy, minikin::HyphenationFrequency, bool, minikin::MeasuredText const&, minikin::LineWidth const&, minikin::TabStops const&)
+0.44%     0.00%  0       minikin::breakLineGreedy(minikin::U16StringPiece const&, minikin::MeasuredText const&, minikin::LineWidth const&, minikin::TabStops const&, bool)
+0.44%     0.00%  0       moe.rukamori.archivetune.echo.utils.potoken.PoTokenGenerator$getWebClientPoToken$2$1$1.invokeSuspend | moe.rukamori.archivetune.echo.utils.potoken.PoTokenGenerator.access$getWebPoTokenGenerator$p [DEDUPED]
+0.44%     0.00%  0       kotlinx.coroutines.CancellableContinuationKt.suspendCancellableCoroutine$$forInline | moe.rukamori.archivetune.echo.utils.potoken.JavaScriptUtilKt.stringToU8 | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView$generatePoToken$2.invokeSuspend | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.access$addPoTokenEmitter (+2)
+0.44%     0.00%  0       kotlinx.coroutines.CoroutineScopeKt.cancel$default | moe.rukamori.archivetune.echo.utils.potoken.PoTokenWebView.close
+0.44%     0.00%  0       moe.rukamori.archivetune.innertube.utils.UtilsKt.sha1 | moe.rukamori.archivetune.innertube.utils.UtilsKt.toHex
+0.44%     0.00%  0       kotlin.ResultKt.createFailure | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlin.jvm.internal.Intrinsics.areEqual | kotlin.text.StringsKt__StringsJVMKt.startsWith$default (+13)
+0.44%     0.00%  0       moe.rukamori.archivetune.playback.MusicService$onCreate$29.invoke
+0.44%     0.00%  0       moe.rukamori.archivetune.playback.MusicService$onCreate$29.invokeSuspend | moe.rukamori.archivetune.playback.MusicService.access$ensurePresenceManager | moe.rukamori.archivetune.playback.MusicService.access$updateNotification | moe.rukamori.archivetune.playback.MusicService.requestDiscordSync$default
+0.44%     0.00%  0       moe.rukamori.archivetune.playback.MusicService$onEvents$4$lbEnabled$1.create
+0.44%     0.00%  0       kotlinx.coroutines.Dispatchers.getIO | moe.rukamori.archivetune.playback.MusicService$onEvents$4.invokeSuspend | moe.rukamori.archivetune.playback.MusicService.access$getScope$p | moe.rukamori.archivetune.playback.MusicService.access$resolvePresenceSong
+0.44%     0.00%  0       kotlinx.coroutines.flow.ReadonlyStateFlow.getValue | moe.rukamori.archivetune.constants.MediaSessionConstants.getCommandToggleLike | moe.rukamori.archivetune.constants.MediaSessionConstants.getCommandToggleRepeatMode | moe.rukamori.archivetune.constants.MediaSessionConstants.getCommandToggleShuffle (+6)
+0.44%     0.00%  0       moe.rukamori.archivetune.playback.MusicService.beginHistorySession$default | moe.rukamori.archivetune.playback.MusicService.handleDeviceMuteStateChanged$default | moe.rukamori.archivetune.playback.MusicService.onEvents | moe.rukamori.archivetune.playback.PlaybackStreamRecoveryTracker.onMediaItemChanged (+2)
+0.44%     0.00%  0       kotlin.collections.AbstractList.iterator | kotlin.collections.CollectionsKt___CollectionsKt.any | kotlin.collections.CollectionsKt___CollectionsKt.map | kotlin.collections.CollectionsKt___CollectionsKt.mapTo (+28)
+0.44%     0.00%  0       kotlinx.coroutines.channels.ChannelResult.isFailure-impl | moe.rukamori.archivetune.playback.MusicService.requestDiscordSync
+0.44%     0.00%  0       androidx.compose.foundation.gestures.DraggableKt.DraggableState | androidx.compose.foundation.layout.ColumnKt.Column | androidx.compose.runtime.ComposablesKt.ReusableComposeNode | androidx.compose.runtime.ComposerKt.cache (+13)
+0.44%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.IndicationKt.getLocalIndication | androidx.compose.foundation.layout.BoxKt.Box | androidx.compose.foundation.layout.ColumnKt.Column (+35)
+0.44%     0.00%  0       androidx.compose.foundation.BackgroundKt.background-bw27NRU$default | androidx.compose.foundation.layout.BoxKt.Box | androidx.compose.foundation.layout.ColumnKt.Column | androidx.compose.runtime.ComposablesKt.ReusableComposeNode (+17)
+0.44%     0.00%  0       kotlin.jvm.internal.Ref$ObjectRef.<init> | kotlinx.coroutines.CancellableContinuationKt.suspendCancellableCoroutine$$forInline | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine$Companion$create$2.invokeSuspend | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.startBootstrap
+0.44%     0.00%  0       moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine$dispatchBridgeCallback$1.invokeSuspend | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.access$getClosed$p
+0.44%     0.00%  0       kotlinx.coroutines.Dispatchers.getIO | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine$startBootstrap$1.invokeSuspend | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.access$getWebView$p
+0.44%     0.00%  0       moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$destroyEngineLocked$2.invokeSuspend | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator.access$getEngine$p [DEDUPED]
+0.44%     0.00%  0       moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.onBotGuardReady$lambda$0 | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.postToBotGuard
+0.44%     0.00%  0       kotlin.ResultKt.createFailure | kotlin.collections.CollectionsKt___CollectionsKt.forEach | kotlinx.coroutines.CoroutineScopeKt.cancel$default | moe.rukamori.archivetune.utils.potoken.BotGuardTokenGenerator$BotGuardEngine.close (+1)
+0.44%     0.00%  0       mterp_op_new_instance
+0.44%     0.00%  0       munmap
+0.44%     0.00%  0       operator delete(void*)
+0.44%     0.00%  0       org.chromium.android_webview.AwContents.M
+0.44%     0.00%  0       org.chromium.android_webview.AwContents.S
+0.44%     0.00%  0       org.chromium.base.LocaleUtils.getDefaultLocaleListString
+0.44%     0.00%  0       org.chromium.content.browser.webcontents.WebContentsObserverProxy.didFinishNavigation
+0.44%     0.00%  0       org.chromium.content.browser.webcontents.WebContentsObserverProxy.didStopLoading
+0.44%     0.00%  0       androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.layoutText-K40F9xA$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.layoutWithConstraints-K40F9xA | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.newLayoutWillBeDifferent-K40F9xA | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.recordHistory-4ETZmGE (+7)
+0.44%     0.00%  0       moe.rukamori.archivetune.innertube.PlaybackAuthState.getFingerprint
+0.44%     0.00%  0       androidx.compose.runtime.composer.gapbuffer.SlotTable.getAnchors$runtime | androidx.compose.runtime.composer.gapbuffer.SlotTable.getCalledByMap$runtime | androidx.compose.runtime.composer.gapbuffer.SlotTable.getGroups | androidx.compose.runtime.composer.gapbuffer.SlotTable.getGroupsSize (+4)
+0.44%     0.00%  0       androidx.appfunctions.ExtensionAppFunctionService$onExecuteFunction$job$1.create | androidx.appfunctions.PlatformAppFunctionService$onExecuteFunction$job$1.create | androidx.appfunctions.internal.AppFunctionExecutionDispatcher$dispatchExecuteAppFunction$job$1.create | androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1$1.create (+28)
+0.44%     0.00%  0       androidx.compose.runtime.composer.gapbuffer.changelist.Operation$UpdateNode.execute
+0.44%     0.00%  0       kotlinx.coroutines.channels.ConflatedBufferedChannel.send | kotlinx.coroutines.channels.ConflatedBufferedChannel.send$suspendImpl | kotlinx.coroutines.internal.OnUndeliveredElementKt.callUndeliveredElementCatchingException$default
+0.44%     0.00%  0       kotlinx.coroutines.channels.ConflatedBufferedChannel.trySend-JP2dKIU
+0.44%     0.00%  0       kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.flow.internal.SendingCollector.emit
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutModifierNodeKt.invalidateMeasurement
+0.44%     0.00%  0       androidx.collection.MutableIntObjectMap.put | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endReplaceGroup | androidx.compose.ui.graphics.AndroidImageBitmap_androidKt.asImageBitmap (+73)
+0.44%     0.00%  0       androidx.compose.runtime.ComputedValueHolder.readValue
+0.44%     0.00%  0       kotlinx.coroutines.CancellableContinuationImpl.resumeImpl$kotlinx_coroutines_core$default | kotlinx.coroutines.CancellableContinuationImpl.resumeWith | kotlinx.coroutines.CompletedExceptionally.<init> | kotlinx.coroutines.CompletionStateKt.toState
+0.44%     0.00%  0       kotlinx.coroutines.CancellableContinuationImpl.getStateDebugRepresentation | kotlinx.coroutines.CancellableContinuationImpl.toString
+0.44%     0.00%  0       androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItemProvider.getPlaceables-3p2s80s | r8.zzzn.getPlaceables-3p2s80s
+0.44%     0.00%  0       androidx.navigation.NamedNavArgument.component1 | androidx.navigation.NamedNavArgument.component2 | androidx.navigation.NavDestinationBuilder.argument | androidx.navigation.NavGraphBuilder.destination (+8)
+0.44%     0.00%  0       androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.recordHistory-4ETZmGE | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.update-L6sJoHM | androidx.compose.foundation.text.modifiers.TextStringSimpleElement.update | androidx.compose.foundation.text.modifiers.TextStringSimpleNode.clearSubstitution (+7)
+0.44%     0.00%  0       r8.BottomSheetMenuKt$$ExternalSyntheticOutline0.m
+0.44%     0.00%  0       kotlinx.coroutines.CoroutineScopeKt.cancel
+0.44%     0.00%  0       kotlin.text.Regex.containsMatchIn
+0.44%     0.00%  0       androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2.emit
+0.44%     0.00%  0       androidx.compose.foundation.DefaultDebugIndication$DefaultDebugIndicationInstance$onAttach$1$1.emit | androidx.compose.foundation.DefaultDebugIndication$DefaultDebugIndicationInstance.access$isFocused$p | androidx.compose.foundation.DefaultDebugIndication$DefaultDebugIndicationInstance.access$isHovered$p | androidx.compose.foundation.DefaultDebugIndication$DefaultDebugIndicationInstance.access$isPressed$p (+40)
+0.44%     0.00%  0       androidx.compose.ui.focus.FocusDirection.unbox-impl | androidx.compose.ui.platform.AndroidComposeView.indirectPointerNavigationGestureDetector$lambda$0 | androidx.compose.ui.platform.AndroidComposeView.snapshotObserver$lambda$0 | androidx.compose.ui.platform.AndroidComposeView.textInputSession$lambda$0 (+8)
+0.44%     0.00%  0       kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.flow.internal.SafeCollector.checkContext | kotlinx.coroutines.flow.internal.SafeCollector.emit | kotlinx.coroutines.flow.internal.SafeCollector.exceptionTransparencyViolated (+2)
+0.44%     0.00%  0       kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.flow.internal.SafeCollector.emit
+0.44%     0.00%  0       kotlinx.serialization.json.internal.AbstractJsonLexer.appendEsc | kotlinx.serialization.json.internal.AbstractJsonLexer.appendEscape | kotlinx.serialization.json.internal.AbstractJsonLexer.consumeString | kotlinx.serialization.json.internal.AbstractJsonLexer.decodedString (+1)
+0.44%     0.00%  0       kotlin.text.StringsKt__StringsJVMKt.decodeToString
+0.44%     0.00%  0       androidx.collection.MutableObjectFloatMap.<init> | androidx.collection.ObjectFloatMapKt.mutableObjectFloatMapOf | androidx.collection.SparseArrayCompat.indexOfKey | androidx.collection.SparseArrayCompat.replace (+84)
+0.44%     0.00%  0       kotlin.text.CharsKt__CharJVMKt.isWhitespace
+0.44%     0.00%  0       androidx.room.util.DBUtil.performSuspending | androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$1.<init> | androidx.room.util.DBUtil__DBUtil_androidKt.performSuspending
+0.44%     0.00%  0       kotlinx.coroutines.flow.internal.SafeCollectorKt$emitFun$1.invoke
+0.44%     0.00%  0       moe.rukamori.archivetune.extensions.CoroutineExtKt$sam$kotlinx_coroutines_flow_FlowCollector$0.emit
+0.44%     0.00%  0       androidx.collection.ScatterSetKt.mutableScatterSetOf | androidx.compose.ui.graphics.AndroidCanvas.getInternalCanvas | androidx.compose.ui.graphics.AndroidCanvas_androidKt.getNativeCanvas | androidx.compose.ui.graphics.AndroidPaint.getInternalPaint$ui_graphics (+19)
+0.44%     0.00%  0       androidx.appfunctions.AppFunctionException.toPlatformClass | androidx.appfunctions.AppFunctionService$onExecuteFunction$functionExecutionJob$1.invokeSuspend | androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1.invokeSuspend | androidx.compose.animation.core.MutationInterruptedException.<init> (+62)
+0.44%     0.00%  0       androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.<init> | androidx.collection.SimpleArrayMap.<init> | androidx.compose.animation.core.AnimatableKt.Animatable$default | androidx.compose.material.ripple.StateLayer.<init> (+98)
+0.44%     0.00%  0       androidx.compose.foundation.lazy.layout.LazySaveableStateHolder.SaveableStateProvider | androidx.compose.runtime.RecomposeScopeImpl.updateScope
+0.44%     0.00%  0       androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getDidOverflow$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getLayoutSize-YbymL2g$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getParagraph$foundation | androidx.compose.foundation.text.modifiers.TextStringSimpleNode$TextSubstitutionValue.getLayoutCache (+23)
+0.44%     0.00%  0       androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getLayoutSize-YbymL2g$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getObserveFontChanges$foundation | androidx.compose.foundation.text.modifiers.ParagraphLayoutCache.getParagraph$foundation | androidx.compose.foundation.text.modifiers.TextStringSimpleNode$TextSubstitutionValue.getLayoutCache (+11)
+0.44%     0.00%  0       androidx.core.app.NotificationCompat$Action.<init>
+0.44%     0.00%  0       androidx.compose.animation.core.Animatable.asState | androidx.compose.animation.core.AnimateAsStateKt.animateValueAsState | androidx.compose.animation.core.AnimationSpecKt.spring | androidx.compose.animation.core.SpringSpec.getDampingRatio (+2)
+0.44%     0.00%  0       androidx.compose.runtime.composer.gapbuffer.changelist.Operation.executeWithComposeStackTrace | androidx.compose.runtime.composer.gapbuffer.changelist.Operation.getInts | androidx.compose.runtime.composer.gapbuffer.changelist.Operation.getObjects | androidx.compose.runtime.composer.gapbuffer.changelist.OperationKt.access$attachComposeStackTrace (+7)
+0.44%     0.00%  0       kotlin.coroutines.jvm.internal.ContinuationImpl.releaseIntercepted
+0.44%     0.00%  0       kotlinx.coroutines.JobNode.dispose
+0.44%     0.00%  0       kotlinx.serialization.json.internal.JsonToStringWriter.toString
+0.44%     0.00%  0       kotlinx.coroutines.flow.FlowKt__ChannelsKt$emitAllImpl$1.invokeSuspend | kotlinx.coroutines.flow.FlowKt__ChannelsKt.access$emitAllImpl$FlowKt__ChannelsKt
+0.44%     0.00%  0       androidx.navigation.NavDeepLink$Builder.build | androidx.navigation.NavDeepLink.getUriPattern | androidx.navigation.NavDestination$Companion.createRoute | androidx.navigation.NavDestination.addArgument (+11)
+0.44%     0.00%  0       androidx.compose.ui.semantics.SemanticsNode$fakeSemanticsNode$fakeNode$1.applySemantics [DEDUPED]
+0.44%     0.00%  0       androidx.collection.SetWrapper.isEmpty | androidx.compose.runtime.CompositionImpl.applyChanges
+0.44%     0.00%  0       androidx.compose.runtime.CompositionImpl.applyChangesInLocked | androidx.compose.runtime.PausedCompositionImpl.getPausableApplier$runtime | androidx.compose.runtime.PausedCompositionImpl.getRememberManager$runtime | androidx.compose.runtime.composer.gapbuffer.changelist.ChangeList.execute (+4)
+0.44%     0.00%  0       androidx.compose.runtime.CompositionImpl.invalidate | androidx.compose.runtime.CompositionImpl.isComposing | androidx.compose.runtime.CompositionImpl.observer | androidx.compose.runtime.CompositionImpl.tryImminentInvalidation (+6)
+0.44%     0.00%  0       r8.GenericDocument$Builder$$ExternalSyntheticOutline0.m
+0.44%     0.00%  0       androidx.compose.runtime.composer.gapbuffer.changelist.ChangeList.executeAndFlushAllPendingChanges
+0.44%     0.00%  0       androidx.compose.foundation.gestures.AbstractScrollableNode.getNestedScrollDispatcher | androidx.compose.foundation.gestures.ScrollableNode$createMouseWheelScrollingLogic$1.invoke | androidx.compose.foundation.gestures.ScrollableNode$createMouseWheelScrollingLogic$1.invoke-sF-c-tU | androidx.compose.foundation.gestures.ScrollableNode$createTrackpadScrollingLogic$1.invoke (+9)
+0.44%     0.00%  0       kotlin.jvm.internal.Ref$LongRef.<init> | kotlin.jvm.internal.Ref$ObjectRef.<init> | kotlinx.coroutines.flow.FlowKt__DelayKt$debounceInternal$1.invokeSuspend | kotlinx.coroutines.selects.OnTimeout.getSelectClause (+6)
+0.44%     0.00%  0       androidx.compose.ui.text.android.StaticLayoutFactory.create | androidx.compose.ui.text.android.StaticLayoutFactory23.create | androidx.compose.ui.text.android.StaticLayoutFactory26.setJustificationMode | androidx.compose.ui.text.android.StaticLayoutFactory28.setUseLineSpacingFromFallbacks (+3)
+0.44%     0.00%  0       androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior | androidx.compose.foundation.gestures.Scrollable_androidKt.rememberPlatformDefaultFlingBehavior | androidx.compose.foundation.layout.PaddingKt.PaddingValues-0680j_4 | androidx.compose.foundation.lazy.LazyDslKt.LazyColumn (+1)
+0.44%     0.00%  0       androidx.compose.runtime.RecomposeScopeImpl.invalidate | androidx.compose.runtime.internal.ComposableLambdaImpl.trackWrite | androidx.compose.runtime.internal.ComposableLambdaImpl.update
+0.44%     0.00%  0       androidx.compose.ui.text.android.BoringLayoutFactory.create | androidx.compose.ui.text.android.BoringLayoutFactory.isFallbackLineSpacingEnabled | androidx.compose.ui.text.android.BoringLayoutFactory33.create | androidx.compose.ui.text.android.BoringLayoutFactory33.isFallbackLineSpacingEnabled (+31)
+0.44%     0.00%  0       androidx.compose.ui.geometry.Size.box-impl | androidx.compose.ui.text.AndroidParagraph.<init> | androidx.compose.ui.text.AndroidParagraph.calculateLineHeight | androidx.compose.ui.text.AndroidParagraph.constructTextLayout$default (+46)
+0.44%     0.00%  0       androidx.compose.ui.text.AndroidParagraph.access$paint | androidx.compose.ui.text.AndroidParagraph.getDidExceedMaxLines | androidx.compose.ui.text.AndroidParagraph.getHeight | androidx.compose.ui.text.AndroidParagraph.paint (+5)
+0.44%     0.00%  0       androidx.compose.ui.text.AndroidParagraph.constructTextLayout | androidx.compose.ui.text.AndroidParagraph.getTextPaint$ui_text | androidx.compose.ui.text.AndroidParagraphIntrinsics.getLayoutIntrinsics$ui_text | androidx.compose.ui.text.AndroidParagraphIntrinsics.getStyle (+6)
+0.44%     0.00%  0       androidx.compose.ui.text.AndroidParagraph$paint$4.<init> | androidx.compose.ui.text.AndroidParagraph.getTextPaint$ui_text | androidx.compose.ui.text.AndroidParagraph.paint-LG529CI | androidx.compose.ui.text.AndroidParagraph.withTranslationRun (+3)
+0.44%     0.00%  0       androidx.compose.foundation.BackgroundNode.draw | androidx.compose.foundation.BackgroundNode.drawOutline | androidx.compose.foundation.BackgroundNode.drawRect | androidx.compose.foundation.BackgroundNode.getOutline (+3)
+0.44%     0.00%  0       kotlinx.coroutines.selects.SelectImplementation$doSelectSuspend$1.invokeSuspend | kotlinx.coroutines.selects.SelectImplementation.access$doSelectSuspend [DEDUPED]
+0.44%     0.00%  0       androidx.compose.runtime.collection.MutableVector.getSize | androidx.compose.ui.node.LayoutNode.getLayoutDelegate$ui | androidx.compose.ui.node.LayoutNode.getLookaheadMeasurePending$ui | androidx.compose.ui.node.LayoutNodeLayoutDelegate.getAlignmentLinesOwner$ui (+10)
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.getLayoutState$ui | androidx.compose.ui.node.LayoutNode.isDeactivated | androidx.compose.ui.node.LayoutNode.markMeasurePending$ui | androidx.compose.ui.node.LayoutNodeLayoutDelegate.getLayoutState$ui (+3)
+0.44%     0.00%  0       androidx.compose.foundation.pager.DefaultPagerState.Saver$lambda$0 | androidx.compose.foundation.pager.PagerScrollPosition.getCurrentPage | androidx.compose.foundation.pager.PagerScrollPosition.getCurrentPageOffsetFraction | androidx.compose.foundation.pager.PagerState.getCurrentPage (+46)
+0.44%     0.00%  0       kotlinx.coroutines.selects.SelectImplementation$ClauseData.invokeBlock | kotlinx.coroutines.selects.SelectImplementation$ClauseData.processResult | kotlinx.coroutines.selects.SelectImplementation.complete | kotlinx.coroutines.selects.SelectImplementation.getState$volatile$FU
+0.44%     0.00%  0       java.util.concurrent.atomic.AtomicReferenceFieldUpdater.compareAndSet | kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt.getCOROUTINE_SUSPENDED | kotlinx.coroutines.CancellableContinuationImpl.invokeOnCancellationInternal$kotlinx_coroutines_core | kotlinx.coroutines.CancellableContinuationKt.invokeOnCancellation (+5)
+0.44%     0.00%  0       kotlinx.coroutines.channels.BufferedChannel.access$findSegmentSend | kotlinx.coroutines.channels.BufferedChannel.access$getSendSegment$volatile$FU | kotlinx.coroutines.channels.BufferedChannel.access$isClosedForSend0 | kotlinx.coroutines.channels.BufferedChannel.access$prepareSenderForSuspension (+9)
+0.44%     0.00%  0       timber.log.Timber$Forest.d | timber.log.Timber.access$getTreeArray$cp
+0.44%     0.00%  0       androidx.compose.foundation.AbstractClickableNode$focusableNode$1.invoke | androidx.compose.foundation.AbstractClickableNode.access$onFocusChange | androidx.compose.foundation.AbstractClickableNode.onFocusChange | androidx.compose.ui.text.AndroidParagraph$paint$4.invoke (+42)
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.getCanMultiMeasure$ui | androidx.compose.ui.node.LayoutNode.getIntrinsicsUsageByParent$ui | androidx.compose.ui.node.LayoutNode.getLayoutState$ui | androidx.compose.ui.node.LayoutNodeLayoutDelegate.getLayoutNode$ui (+7)
+0.44%     0.00%  0       androidx.compose.ui.graphics.Color.unbox-impl | moe.rukamori.archivetune.ui.tv.TvRailNowPlayingKt$TvRailNowPlaying$3$1$8$10.invoke | moe.rukamori.archivetune.ui.tv.TvRailNowPlayingKt$TvRailNowPlaying$3$1$8$10.invoke-ek8zF_U | moe.rukamori.archivetune.ui.tv.TvRailNowPlayingKt$TvRailNowPlaying$3$1$8$2.invoke (+3)
+0.44%     0.00%  0       androidx.compose.runtime.GapComposer.apply | androidx.compose.runtime.GapComposer.getInserting | androidx.compose.runtime.composer.gapbuffer.changelist.ChangeList.pushUpdateNode | androidx.compose.runtime.composer.gapbuffer.changelist.ComposerChangeListWriter.pushApplierOperationPreamble (+2)
+0.44%     0.00%  0       androidx.compose.runtime.GapComposer.consume
+0.44%     0.00%  0       androidx.compose.runtime.GapComposer.forceFreshInsertTable | androidx.compose.runtime.GapComposer.getSourceMarkersEnabled$runtime | androidx.compose.runtime.composer.gapbuffer.SlotTable.collectCalledByInformation
+0.44%     0.00%  0       androidx.compose.ui.node.DepthSortedSetsForDifferentPasses.add | androidx.compose.ui.node.LayoutNode.getLookaheadRoot$ui
+0.44%     0.00%  0       androidx.compose.animation.core.AnimationVector1D.getValue | androidx.compose.animation.core.AnimationVector2D.getV1 | androidx.compose.animation.core.AnimationVector2D.getV2 | androidx.compose.animation.core.VectorConvertersKt.DpOffsetToVector$lambda$0 (+39)
+0.44%     0.00%  0       androidx.compose.foundation.lazy.LazyListInterval.getItem | androidx.compose.foundation.lazy.LazyListIntervalContent.getIntervals | androidx.compose.foundation.lazy.LazyListItemProviderImpl.Item$lambda$0 | androidx.compose.foundation.lazy.LazyListItemProviderImpl.getItemScope (+31)
+0.44%     0.00%  0       androidx.compose.foundation.lazy.LazyItemScopeImpl.<init> | androidx.compose.foundation.lazy.LazyLayoutSemanticStateKt.LazyLayoutSemanticState | androidx.compose.foundation.lazy.LazyListBeyondBoundsModifierKt.rememberLazyListBeyondBoundsState | androidx.compose.foundation.lazy.LazyListItemProviderKt$rememberLazyListItemProviderLambda$1$1.<init> (+20)
+0.44%     0.00%  0       okhttp3.MediaType$Companion.parse | okhttp3.RequestBody$Companion.create | okhttp3.internal.Internal.chooseCharset
+0.44%     0.00%  0       androidx.compose.ui.Modifier$Node.isAttached | androidx.compose.ui.Modifier$Node.setKindSet$ui | androidx.compose.ui.Modifier$Node.setUpdatedNodeAwaitingAttachForInvalidation$ui | androidx.compose.ui.node.BackwardsCompatNode.setElement (+3)
+0.44%     0.00%  0       java.util.concurrent.atomic.AtomicReference.compareAndSet | kotlin.jvm.internal.Intrinsics.areEqual | kotlinx.coroutines.JobKt.ensureActive | kotlinx.coroutines.JobKt__JobKt.ensureActive (+5)
+0.44%     0.00%  0       kotlin.collections.ArraysKt___ArraysKt.joinTo | kotlin.collections.ArraysKt___ArraysKt.joinToString | kotlin.collections.ArraysKt___ArraysKt.joinToString$default
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.getLayoutState$ui | androidx.compose.ui.node.LayoutNode.getLookaheadMeasurePending$ui | androidx.compose.ui.node.LayoutNode.getLookaheadRoot$ui | androidx.compose.ui.node.LayoutNode.isDeactivated (+9)
+0.44%     0.00%  0       androidx.compose.ui.platform.AndroidComposeView.getScrollCaptureInProgress | androidx.compose.ui.scrollcapture.ScrollCapture.getScrollCaptureInProgress
+0.44%     0.00%  0       androidx.compose.foundation.lazy.LazyListItemProviderImpl.Item | androidx.compose.foundation.lazy.LazyListState.getPinnedItems$foundation | androidx.compose.runtime.RecomposeScopeImpl.updateScope
+0.44%     0.00%  0       androidx.compose.foundation.style.StyleInnerNode.measure_3p2s80s$lambda$5 | androidx.compose.material3.BottomSheetKt.BottomSheetImpl_l84tTqM$lambda$6$0$0 | androidx.compose.material3.BottomSheetKt.calculatePartiallyExpandedOffset | androidx.compose.material3.BottomSheetKt.isPartiallyExpandedAnchorAvailable (+6)
+0.44%     0.00%  0       androidx.compose.runtime.Stack.clear-impl | androidx.compose.runtime.Stack.isEmpty-impl | androidx.compose.runtime.Stack.isNotEmpty-impl | androidx.compose.runtime.Stack.toArray-impl (+4)
+0.44%     0.00%  0       androidx.compose.foundation.layout.SizeKt.fillMaxHeight$default | androidx.compose.foundation.layout.SizeKt.fillMaxWidth$default | androidx.compose.runtime.GapComposer.endGroup | androidx.compose.runtime.GapComposer.endReplaceGroup (+19)
+0.44%     0.00%  0       kotlin.collections.AbstractMutableList.size | kotlin.collections.ArrayDeque.getSize | kotlin.text.StringsKt__StringsJVMKt.startsWith$default | kotlin.text.StringsKt__StringsKt.contains$default (+2)
+0.44%     0.00%  0       kotlinx.coroutines.channels.ChannelCoroutine.send
+0.44%     0.00%  0       androidx.compose.foundation.lazy.LazyListItemProviderImpl.getContentType | androidx.compose.foundation.lazy.LazyListKt$rememberLazyListMeasurePolicy$1$1$measuredItemProvider$1.createItem-X9ElhV4 | androidx.compose.foundation.lazy.LazyListMeasuredItemProvider.getAndMeasure-0kLqBqw | androidx.compose.foundation.lazy.LazyListState.getItemAnimator$foundation (+1)
+0.44%     0.00%  0       kotlinx.coroutines.channels.ChannelsKt.cancelConsumed | kotlinx.coroutines.channels.ChannelsKt__Channels_commonKt.cancelConsumed | kotlinx.coroutines.flow.FlowKt.ensureActive | kotlinx.coroutines.flow.FlowKt__ChannelsKt$emitAllImpl$1.<init> (+2)
+0.44%     0.00%  0       androidx.compose.animation.core.EasingKt.getFastOutSlowInEasing | androidx.compose.material3.FloatingActionButtonKt.FloatingActionButton_lF_WlFE$lambda$1$0 | androidx.compose.runtime.snapshots.GlobalSnapshot._init_$lambda$0 | androidx.compose.runtime.snapshots.SnapshotKt.access$getGlobalWriteObservers$p (+32)
+0.44%     0.00%  0       androidx.collection.IntListKt.emptyIntList | androidx.compose.animation.core.AnimationState.getValue | androidx.compose.foundation.lazy.LazyItemScopeImpl.setMaxSize | androidx.compose.foundation.lazy.LazyListIntervalContent.getHeaderIndexes (+52)
+0.44%     0.00%  0       androidx.room.coroutines.FlowUtil$createFlow$$inlined$map$1$2.emit
+0.44%     0.00%  0       androidx.compose.foundation.layout.BoxWithConstraintsScopeImpl.align | androidx.compose.foundation.layout.SizeKt.fillMaxSize$default | androidx.compose.foundation.layout.SizeKt.fillMaxWidth$default | androidx.compose.runtime.GapComposer.endGroup (+16)
+0.44%     0.00%  0       androidx.compose.animation.ColorVectorConverterKt$ColorToVector$1.invoke | androidx.compose.animation.SingleValueAnimationKt.animateColorAsState-euL9pac | androidx.compose.animation.core.VectorConvertersKt.TwoWayConverter | androidx.compose.ui.graphics.Color.box-impl
+0.44%     0.00%  0       kotlin.text.StringsKt__StringsKt.isBlank
+0.44%     0.00%  0       kotlin.text.StringsKt__StringsKt.replaceRange | r8.StringsKt.replaceRange
+0.44%     0.00%  0       androidx.compose.runtime.saveable.RememberSaveableKt.rememberSaveable
+0.44%     0.00%  0       androidx.compose.runtime.ComposablesKt.getCurrentCompositeKeyHashCode | androidx.compose.runtime.GapComposer.getCompositeKeyHashCode | androidx.compose.runtime.saveable.RememberSaveableKt.rememberSaveable | androidx.compose.runtime.saveable.SaveableHolder.getValueIfInputsDidntChange (+1)
+0.44%     0.00%  0       androidx.compose.foundation.lazy.layout.LazyLayoutItemContentFactoryKt.SkippableItem-JVlU9Rs | androidx.compose.runtime.RecomposeScopeImpl.updateScope
+0.44%     0.00%  0       androidx.compose.runtime.SnapshotStateKt.rememberUpdatedState | androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt.rememberUpdatedState
+0.44%     0.00%  0       androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$2.invoke | androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider$showTextContextMenu$2.invoke | androidx.compose.foundation.text.contextmenu.provider.BasicTextContextMenuProvider$showTextContextMenu$2.invoke | androidx.compose.ui.text.font.AsyncFontListLoader$load$2$typeface$1.invoke (+4)
+0.44%     0.00%  0       androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$2.invokeSuspend | androidx.compose.foundation.gestures.AnchoredDraggableState.access$setCurrentValue | androidx.compose.foundation.gestures.AnchoredDraggableState.access$setSettledValue | androidx.compose.foundation.gestures.AnchoredDraggableState.getConfirmValueChange$foundation (+30)
+0.44%     0.00%  0       androidx.compose.ui.text.android.CanvasCompatM.drawTextRun | androidx.compose.ui.text.android.CanvasCompatQ.drawTextRun | androidx.compose.ui.text.android.TextAndroidCanvas.drawTextRun
+0.44%     0.00%  0       androidx.compose.runtime.composer.gapbuffer.SlotTable.openWriter
+0.44%     0.00%  0       androidx.compose.runtime.Applier.apply
+0.44%     0.00%  0       androidx.compose.foundation.lazy.layout.LazyLayoutPinnableItem.get_parentPinnableContainer | androidx.compose.foundation.lazy.layout.LazyLayoutPinnableItem.setIndex | androidx.compose.foundation.lazy.layout.LazyLayoutPinnableItem.setParentPinnableContainer | androidx.compose.foundation.lazy.layout.LazyLayoutPinnableItem.set_parentPinnableContainer (+4)
+0.44%     0.00%  0       androidx.navigation.NavDeepLink.<init> | androidx.navigation.NavDeepLink.parsePath | kotlin.LazyKt__LazyJVMKt.lazy | kotlin.ranges.IntProgression.getFirst (+3)
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.invalidateMeasurements$ui | androidx.compose.ui.node.LayoutNode.isVirtual
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.getIntrinsicsUsageByParent$ui | androidx.compose.ui.node.LayoutNode.getMeasurePassDelegate$ui | androidx.compose.ui.node.LayoutNode.isVirtual | androidx.compose.ui.node.LayoutNode.requestRemeasure$ui (+6)
+0.44%     0.00%  0       androidx.collection.ObjectList.getSize | androidx.compose.ui.Actual_jvmAndAndroidKt.areObjectsOfSameType | androidx.compose.ui.CombinedModifier.getInner$ui | androidx.compose.ui.CombinedModifier.getOuter$ui (+27)
+0.44%     0.00%  0       androidx.compose.ui.node.LayoutNode.getModifier | androidx.compose.ui.node.LayoutNode.isDeactivated | androidx.compose.ui.node.LayoutNode.isVirtual | androidx.compose.ui.node.LayoutNode.setModifier
+0.44%     0.00%  0       androidx.compose.runtime.internal.ComposableLambdaKt.rememberComposableLambda
+0.44%     0.00%  0       androidx.compose.runtime.Updater.reconcile-impl
+0.44%     0.00%  0       androidx.compose.ui.node.DepthSortedSet.add
+0.44%     0.00%  0       realloc
+0.44%     0.00%  0       scudo::Allocator<scudo::AndroidConfig, &(scudo_malloc_postinit)>::reallocate(void*, unsigned long, unsigned long)
+0.44%     0.00%  0       scudo_free
+0.44%     0.00%  0       scudo_malloc
+0.44%     0.00%  0       scudo_realloc
+0.44%     0.00%  0       sendto
+0.44%     0.00%  0       ucstrTextClone(UText*, UText const*, signed char, UErrorCode*)
+0.44%     0.00%  0       utext_clone_66
+0.44%     0.00%  0       v8.b
+0.44%     0.00%  0       void art::Monitor::Lock<(art::LockReason)1>(art::Thread*)
+0.44%     0.00%  0       void filter_scale<&(clamp(int, int)), &(clamp(int, int)), &(extract_low_bits_clamp_clamp(int, int)), true>(SkBitmapProcState const&, unsigned int*, int, int, int)
+0.44%     0.00%  0       void minikin::LayoutCache::getOrCreate<minikin::LayoutAppendFunctor>(minikin::U16StringPiece const&, minikin::Range const&, minikin::MinikinPaint const&, bool, minikin::StartHyphenEdit, minikin::EndHyphenEdit, minikin::LayoutAppendFunctor&)

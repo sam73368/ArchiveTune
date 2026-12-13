@@ -1,0 +1,140 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 22
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 2395
+Event count: 5987500000
+
+Overhead  Sample  Tid    Command
+13.36%    320     3716   RenderThread
+10.73%    257     3683   HeapTaskDaemon
+9.48%     227     3672   moe.rukamori.archivetune.debug
+6.01%     144     3751   ExoPlayer:Playb
+5.26%     126     3855   Chrome_InProcGp
+4.38%     105     3682   Jit thread pool
+2.71%     65      12465  DefaultDispatch
+2.55%     61      3805   Chrome_IOThread
+2.38%     57      12450  DefaultDispatch
+2.34%     56      12530  MediaCodec_loop
+1.88%     45      12523  ExoPlayer:Loade
+1.84%     44      3684   ReferenceQueueD
+1.84%     44      12443  ExoPlayer:Loade
+1.63%     39      10103  DefaultDispatch
+1.25%     30      10052  DefaultDispatch
+1.21%     29      12492  youtube.com/...
+1.09%     26      12444  DefaultDispatch
+1.09%     26      12446  DefaultDispatch
+1.04%     25      12448  DefaultDispatch
+0.92%     22      12493  youtube.com/...
+0.84%     20      3738   sic.youtube.com
+0.84%     20      10055  DefaultDispatch
+0.79%     19      12468  DefaultDispatch
+0.71%     17      10036  DefaultDispatch
+0.67%     16      10271  MediaCodec_loop
+0.67%     16      12294  DefaultDispatch
+0.67%     16      12486  youtube.com/...
+0.63%     15      12295  DefaultDispatch
+0.63%     15      12445  DefaultDispatch
+0.63%     15      12449  DefaultDispatch
+0.58%     14      10081  DefaultDispatch
+0.58%     14      12488  youtube.com/...
+0.54%     13      3854   pool-3-thread-3
+0.54%     13      10064  DefaultDispatch
+0.54%     13      12296  DefaultDispatch
+0.50%     12      10035  DefaultDispatch
+0.50%     12      12447  DefaultDispatch
+0.50%     12      12453  DefaultDispatch
+0.46%     11      3853   pool-3-thread-2
+0.46%     11      10272  HwBinder:3672_1
+0.46%     11      12487  youtube.com/...
+0.46%     11      12504  MediaCodec_loop
+0.42%     10      4510   GrallocUploadTh
+0.42%     10      10050  DefaultDispatch
+0.42%     10      10175  www.youtube.com
+0.42%     10      12452  DefaultDispatch
+0.38%     9       3689   Profile Saver
+0.38%     9       3816   NetworkService
+0.38%     9       12459  DefaultDispatch
+0.38%     9       12485  youtube.com/...
+0.33%     8       10073  ExoPlayer:Loade
+0.33%     8       12463  DefaultDispatch
+0.33%     8       12480  youtube.com/...
+0.29%     7       10212  ThreadPoolForeg
+0.29%     7       12454  binimum.org/...
+0.29%     7       12458  /genius.com/...
+0.29%     7       12467  DefaultDispatch
+0.25%     6       3809   ThreadPoolForeg
+0.25%     6       10181  .googleapis.com
+0.25%     6       12271  youtube.com/...
+0.25%     6       12451  DefaultDispatch
+0.25%     6       12456  s://lrc.red/...
+0.25%     6       12462  i.boidu.dev/...
+0.25%     6       12474  /genius.com/...
+0.21%     5       3833   pool-3-thread-1
+0.21%     5       10065  DefaultDispatch
+0.21%     5       11346  Okio Watchdog
+0.21%     5       12454  mpmusic.org/...
+0.21%     5       12472  n.boidu.dev/...
+0.21%     5       12474  binimum.org/...
+0.21%     5       12491  youtube.com/...
+0.17%     4       3691   at-crash-log
+0.17%     4       3873   JavaBridge
+0.17%     4       4493   pool-3-thread-4
+0.17%     4       12455  e.kugou.com/...
+0.17%     4       12457  galobiz.com/...
+0.17%     4       12469  axsenix.org/...
+0.17%     4       12471  i.boidu.dev/...
+0.17%     4       12493  gleapis.com/...
+0.17%     4       12496  or.ajay.app/...
+0.13%     3       3856   Chrome_ChildIOT
+0.13%     3       10054  DefaultDispatch
+0.13%     3       10192  www.youtube.com
+0.13%     3       10196  .o08 TaskRunner
+0.13%     3       10196  leapis.com ping
+0.13%     3       10196  outube.com ping
+0.13%     3       12455  s.kugou.com/...
+0.13%     3       12469  c.apple.com/...
+0.13%     3       12469  galobiz.com/...
+0.13%     3       12470  binimum.org/...
+0.13%     3       12492  gleapis.com/...
+0.13%     3       12495  outube.com ping
+0.08%     2       9865   www.youtube.com
+0.08%     2       10196  nnection closer
+0.08%     2       11428  .o08 TaskRunner
+0.08%     2       11428  leapis.com ping
+0.08%     2       11428  outube.com ping
+0.08%     2       12456  axsenix.org/...
+0.08%     2       12456  c.apple.com/...
+0.08%     2       12458  s://lrc.red/...
+0.08%     2       12480  .o08 Dispatcher
+0.08%     2       12483  nnection closer
+0.08%     2       12485  gleapis.com/...
+0.08%     2       12494  .o08 TaskRunner
+0.08%     2       12494  nnection closer
+0.04%     1       3724   DefaultExecutor
+0.04%     1       3767   pool-2-thread-2
+0.04%     1       3800   ThreadPoolServi
+0.04%     1       3829   pool-2-thread-3
+0.04%     1       10168  .o08 TaskRunner
+0.04%     1       10168  nnection closer
+0.04%     1       10180  .o08 TaskRunner
+0.04%     1       10180  yAndAckSettings
+0.04%     1       10196  api.binimum.org
+0.04%     1       10196  galobiz.com/...
+0.04%     1       10196  or.ajay.app/...
+0.04%     1       11428  lus.binimum.org
+0.04%     1       11428  r8.o08 lrc.red
+0.04%     1       11428  yAndAckSettings
+0.04%     1       12271  .o08 Dispatcher
+0.04%     1       12484  .o08 TaskRunner
+0.04%     1       12484  s.simpmusic.org
+0.04%     1       12486  gleapis.com/...
+0.04%     1       12486  likeapi.com/...
+0.04%     1       12487  gleapis.com/...
+0.04%     1       12488  .o08 Dispatcher
+0.04%     1       12493  likeapi.com/...
+0.04%     1       12494  leapis.com ping
+0.04%     1       12495  c.apple.com/...
+0.04%     1       12495  nnection closer
+0.04%     1       12501  .o08 TaskRunner
+0.04%     1       12501  outube.com ping
+0.04%     1       12502  aavncdn.com/...

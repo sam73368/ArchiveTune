@@ -1,0 +1,4485 @@
+{
+  "home_after_row_end": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 3743.6,
+    "threads_running_ms": {
+      "chivetune.debug#3672": 4.4,
+      "DefaultDispatch#3698": 0.7,
+      "DefaultExecutor#3724": 0.4,
+      "at-crash-log#3691": 0.1,
+      "DefaultDispatch#3849": 0.0,
+      "None#5640": 0.0,
+      "None#5022": 0.0,
+      "None#4935": 0.0,
+      "None#4934": 0.0,
+      "None#4510": 0.0,
+      "None#4507": 0.0,
+      "None#4506": 0.0
+    },
+    "main_top_level": [
+      {
+        "name": "ViewPostImeInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=220188000000 id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=220821000000 id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=220188000000 id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=220821000000 id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "n": 6,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "processInputEventForCompatibility",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePostImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePostImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 4,
+        "total_ms": 1.0,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ImeInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfc838d55",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfee9e25b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xda8ad687",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xdca18304",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "home_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 14507.7,
+    "threads_running_ms": {
+      "RenderThread#3716": 6021.1,
+      "GrallocUploadTh#4510": 352.7,
+      "chivetune.debug#3672": 329.1,
+      "usercontent.com#3871": 150.0,
+      "HeapTaskDaemon#3683": 132.9,
+      "DefaultDispatch#3693": 121.1,
+      "DefaultDispatch#3852": 107.3,
+      "DefaultDispatch#3704": 106.7,
+      "DefaultDispatch#3698": 88.3,
+      "DefaultDispatch#3851": 68.2,
+      "DefaultDispatch#3849": 65.5,
+      "DefaultDispatch#3847": 59.1
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 201,
+        "total_ms": 6704.7,
+        "worst_ms": 142.9
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 10,
+        "total_ms": 83.6,
+        "worst_ms": 34.0
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 1,
+        "total_ms": 15.7,
+        "worst_ms": 15.7
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-28 (81) at boolean androi",
+        "n": 2,
+        "total_ms": 9.6,
+        "worst_ms": 9.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd9c0261d",
+        "n": 1,
+        "total_ms": 6.3,
+        "worst_ms": 6.3
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-10 (24) at boolean androi",
+        "n": 4,
+        "total_ms": 5.8,
+        "worst_ms": 5.8
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 10,
+        "total_ms": 5.1,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-6 (15) at void r8.tw.n0(r",
+        "n": 3,
+        "total_ms": 4.2,
+        "worst_ms": 4.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf243868f",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdd1280e7",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf4a972de",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe46a334f",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc05c3cd5",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4151fd9",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe59c86d7",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe9297181",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf04e88ab",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf2e9c140",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd69e3d48",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe5a3f5a0",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 158,
+        "total_ms": 6386.5,
+        "worst_ms": 142.6
+      },
+      {
+        "name": "draw",
+        "n": 158,
+        "total_ms": 6381.9,
+        "worst_ms": 142.5
+      },
+      {
+        "name": "animation",
+        "n": 162,
+        "total_ms": 312.3,
+        "worst_ms": 44.3
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 139,
+        "total_ms": 242.9,
+        "worst_ms": 44.2
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 136,
+        "total_ms": 85.0,
+        "worst_ms": 21.2
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 130,
+        "total_ms": 72.6,
+        "worst_ms": 18.3
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 77,
+        "total_ms": 60.5,
+        "worst_ms": 21.3
+      },
+      {
+        "name": "compose:lazy:prefetch:nested",
+        "n": 10,
+        "total_ms": 58.0,
+        "worst_ms": 30.1
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 158,
+        "total_ms": 56.1,
+        "worst_ms": 18.4
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 162,
+        "total_ms": 45.1,
+        "worst_ms": 6.0
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 106,
+        "total_ms": 23.5,
+        "worst_ms": 18.1
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 28,
+        "total_ms": 19.2,
+        "worst_ms": 6.2
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 10,
+        "total_ms": 19.2,
+        "worst_ms": 5.4
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 76,
+        "total_ms": 16.9,
+        "worst_ms": 4.3
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 49,
+        "total_ms": 16.6,
+        "worst_ms": 4.3
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 73,
+        "total_ms": 14.9,
+        "worst_ms": 3.2
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 7,
+        "total_ms": 14.5,
+        "worst_ms": 10.3
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 97,
+        "total_ms": 11.5,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3851)",
+        "n": 4,
+        "total_ms": 9.6,
+        "worst_ms": 9.5
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 103,
+        "total_ms": 9.4,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 58,
+        "total_ms": 8.2,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3704)",
+        "n": 6,
+        "total_ms": 5.8,
+        "worst_ms": 5.7
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3698)",
+        "n": 6,
+        "total_ms": 4.3,
+        "worst_ms": 4.1
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 70,
+        "total_ms": 3.7,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 19,
+        "total_ms": 3.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 73,
+        "total_ms": 2.6,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 94,
+        "total_ms": 2.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 50,
+        "total_ms": 1.4,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 51,
+        "total_ms": 0.5,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3852)",
+        "n": 8,
+        "total_ms": 0.5,
+        "worst_ms": 0.3
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 142.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 134.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 125.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 114.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 107.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 88.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 80.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 75.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 75.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.1
+      }
+    ]
+  },
+  "home_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 18139.2,
+    "threads_running_ms": {
+      "RenderThread#3716": 11479.0,
+      "chivetune.debug#3672": 684.5,
+      "ExoPlayer:Playb#3751": 387.7,
+      "MediaCodec_loop#10271": 202.0,
+      "HeapTaskDaemon#3683": 71.8,
+      "PerfDiagnostics#3733": 44.4,
+      "Jit thread pool#3682": 34.8,
+      "Profile Saver#3689": 33.4,
+      "HwBinder:3672_1#10272": 28.6,
+      "ReferenceQueueD#3684": 17.0,
+      "DefaultDispatch#10035": 8.4,
+      "GPU completion#4934": 5.8
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 331,
+        "total_ms": 13585.8,
+        "worst_ms": 131.0
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 15,
+        "total_ms": 185.9,
+        "worst_ms": 40.1
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 2,
+        "total_ms": 17.9,
+        "worst_ms": 10.4
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 21,
+        "total_ms": 13.2,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4d81fee",
+        "n": 1,
+        "total_ms": 4.8,
+        "worst_ms": 4.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc3e49983",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd095159f",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd7eadd0a",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe47c8fb1",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf465b268",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc1ffa6d6",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcf70c4e5",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcec4a330",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe975b40b",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xebf3a526",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd7bf5351",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc3dec98f",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfea94205",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xca9ea18f",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc9671743",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 283,
+        "total_ms": 13102.5,
+        "worst_ms": 130.8
+      },
+      {
+        "name": "draw",
+        "n": 283,
+        "total_ms": 13018.5,
+        "worst_ms": 130.8
+      },
+      {
+        "name": "animation",
+        "n": 301,
+        "total_ms": 474.1,
+        "worst_ms": 48.6
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 272,
+        "total_ms": 380.0,
+        "worst_ms": 48.6
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 252,
+        "total_ms": 228.4,
+        "worst_ms": 21.4
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 283,
+        "total_ms": 190.6,
+        "worst_ms": 53.9
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 217,
+        "total_ms": 139.6,
+        "worst_ms": 30.1
+      },
+      {
+        "name": "compose:lazy:prefetch:nested",
+        "n": 15,
+        "total_ms": 128.8,
+        "worst_ms": 33.4
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 106,
+        "total_ms": 110.4,
+        "worst_ms": 30.3
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 189,
+        "total_ms": 87.3,
+        "worst_ms": 53.5
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 165,
+        "total_ms": 73.2,
+        "worst_ms": 21.3
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 300,
+        "total_ms": 71.8,
+        "worst_ms": 10.0
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 16,
+        "total_ms": 57.5,
+        "worst_ms": 18.3
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 20,
+        "total_ms": 23.0,
+        "worst_ms": 6.5
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 123,
+        "total_ms": 21.1,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 106,
+        "total_ms": 19.4,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 32,
+        "total_ms": 19.0,
+        "worst_ms": 4.5
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 106,
+        "total_ms": 18.8,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 171,
+        "total_ms": 16.8,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 165,
+        "total_ms": 13.8,
+        "worst_ms": 3.5
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 109,
+        "total_ms": 12.6,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 106,
+        "total_ms": 7.8,
+        "worst_ms": 3.5
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 193,
+        "total_ms": 7.6,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 162,
+        "total_ms": 4.9,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "compose:lazy:prefetch:resolve-nested",
+        "n": 106,
+        "total_ms": 3.7,
+        "worst_ms": 3.1
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 16,
+        "total_ms": 2.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 113,
+        "total_ms": 2.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ImeInputStage id=0xe9a15038",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 35,
+        "total_ms": 0.3,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3733)",
+        "n": 2,
+        "total_ms": 0.3,
+        "worst_ms": 0.2
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 131.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 124.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 124.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 115.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 107.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 101.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 101.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 96.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 93.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 92.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 89.9
+      }
+    ]
+  },
+  "home_right": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 12024.2,
+    "threads_running_ms": {
+      "RenderThread#3716": 6636.6,
+      "GrallocUploadTh#4510": 245.5,
+      "chivetune.debug#3672": 227.5,
+      "DefaultDispatch#3698": 176.4,
+      "DefaultDispatch#3849": 69.0,
+      "PerfDiagnostics#3733": 24.3,
+      "o08 i.ytimg.com#3745": 23.9,
+      "DefaultDispatch#3852": 17.0,
+      ".o08 Dispatcher#4506": 8.3,
+      ".o08 TaskRunner#4507": 3.5,
+      "GPU completion#4934": 2.8,
+      ".ytimg.com ping#5022": 2.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 225,
+        "total_ms": 7540.9,
+        "worst_ms": 119.8
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 9,
+        "total_ms": 14.5,
+        "worst_ms": 3.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf5ef735f",
+        "n": 1,
+        "total_ms": 3.4,
+        "worst_ms": 3.4
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 8,
+        "total_ms": 1.7,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xed9b72ec",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfc858f84",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc16da468",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xccd051ca",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc26677b5",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdfc9be58",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc918843d",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdaccd19c",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc228ae18",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xddc6163d",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "monitor contention with owner GoogleApiHandler (61) at r8.kb2 r8.agd.a(r8.wdd, r",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd0da934f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=168519000000 id=0xee58058b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=164741000000 id=0xc26677b5",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-26 (82) at boolean androi",
+        "n": 3,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xee58058b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 177,
+        "total_ms": 7168.9,
+        "worst_ms": 119.6
+      },
+      {
+        "name": "draw",
+        "n": 177,
+        "total_ms": 7162.9,
+        "worst_ms": 119.5
+      },
+      {
+        "name": "animation",
+        "n": 200,
+        "total_ms": 336.0,
+        "worst_ms": 42.2
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 173,
+        "total_ms": 229.1,
+        "worst_ms": 42.0
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 200,
+        "total_ms": 60.3,
+        "worst_ms": 26.2
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 40,
+        "total_ms": 53.2,
+        "worst_ms": 25.9
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 106,
+        "total_ms": 34.9,
+        "worst_ms": 3.6
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 177,
+        "total_ms": 27.6,
+        "worst_ms": 3.9
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 9,
+        "total_ms": 7.5,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 101,
+        "total_ms": 7.4,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 13,
+        "total_ms": 6.5,
+        "worst_ms": 2.6
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 20,
+        "total_ms": 5.7,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 31,
+        "total_ms": 4.2,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 9,
+        "total_ms": 4.1,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 9,
+        "total_ms": 2.3,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 9,
+        "total_ms": 2.2,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 78,
+        "total_ms": 2.2,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 40,
+        "total_ms": 1.9,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 8,
+        "total_ms": 1.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 10,
+        "total_ms": 1.5,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 38,
+        "total_ms": 1.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 13,
+        "total_ms": 1.0,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 9,
+        "total_ms": 0.5,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 20,
+        "total_ms": 0.4,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3752)",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3849)",
+        "n": 6,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3698)",
+        "n": 7,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xee58058b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfbaf63e1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc26677b5",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 119.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 108.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 97.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 76.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 75.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 75.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 74.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.0
+      }
+    ]
+  },
+  "home_row_end": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 22458.6,
+    "threads_running_ms": {
+      "RenderThread#3716": 5149.0,
+      "chivetune.debug#3672": 240.1,
+      "DefaultDispatch#3849": 114.0,
+      "GrallocUploadTh#4510": 101.9,
+      "DefaultDispatch#3698": 74.2,
+      "PerfDiagnostics#3733": 20.3,
+      "usercontent.com#3871": 13.2,
+      ".o08 Dispatcher#4499": 8.1,
+      "MemoryInfra#3806": 3.7,
+      "GPU completion#4934": 3.1,
+      "DefaultExecutor#3724": 2.1,
+      "vercel.app ping#5022": 1.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 185,
+        "total_ms": 6353.9,
+        "worst_ms": 106.5
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 3,
+        "total_ms": 16.6,
+        "worst_ms": 14.3
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-7 (82) at void r8.tw.n0(r",
+        "n": 1,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfbfc4449",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd45d6f37",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf1402525",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xea0712a6",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9fdce89",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 3,
+        "total_ms": 0.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfdc2495c",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf99d4aea",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd8c29204",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdbe35df2",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfaeefb52",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc399e594",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf88363fb",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe79dcdc5",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc037b66d",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc305681a",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc63dafff",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 138,
+        "total_ms": 6135.6,
+        "worst_ms": 106.2
+      },
+      {
+        "name": "draw",
+        "n": 138,
+        "total_ms": 6127.8,
+        "worst_ms": 106.2
+      },
+      {
+        "name": "animation",
+        "n": 144,
+        "total_ms": 215.5,
+        "worst_ms": 41.3
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 135,
+        "total_ms": 160.2,
+        "worst_ms": 41.3
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 144,
+        "total_ms": 51.4,
+        "worst_ms": 11.6
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 72,
+        "total_ms": 37.8,
+        "worst_ms": 8.1
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 95,
+        "total_ms": 25.0,
+        "worst_ms": 3.5
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 138,
+        "total_ms": 23.7,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 9,
+        "total_ms": 12.0,
+        "worst_ms": 5.9
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 60,
+        "total_ms": 11.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "compose:lazy:prefetch:nested",
+        "n": 1,
+        "total_ms": 11.5,
+        "worst_ms": 11.5
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 91,
+        "total_ms": 4.8,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 88,
+        "total_ms": 3.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 46,
+        "total_ms": 3.3,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 3,
+        "total_ms": 2.7,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3849)",
+        "n": 2,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 8,
+        "total_ms": 1.7,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 9,
+        "total_ms": 1.4,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 14,
+        "total_ms": 1.4,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 9,
+        "total_ms": 1.4,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 34,
+        "total_ms": 0.9,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 27,
+        "total_ms": 0.7,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 3,
+        "total_ms": 0.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 14,
+        "total_ms": 0.5,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 24,
+        "total_ms": 0.3,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 9,
+        "total_ms": 0.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 16,
+        "total_ms": 0.2,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "compose:lazy:prefetch:resolve-nested",
+        "n": 9,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 60,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd267d240",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 106.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 84.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 81.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 81.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 76.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 74.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 74.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 71.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 70.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 70.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 69.6
+      }
+    ]
+  },
+  "home_up": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 15010.0,
+    "threads_running_ms": {
+      "RenderThread#3716": 6688.2,
+      "chivetune.debug#3672": 415.2,
+      "GrallocUploadTh#4510": 202.6,
+      "DefaultDispatch#3698": 194.4,
+      "DefaultDispatch#3849": 187.1,
+      "usercontent.com#3871": 81.1,
+      "HeapTaskDaemon#3683": 51.1,
+      "PerfDiagnostics#3733": 29.2,
+      "Jit thread pool#3682": 15.3,
+      ".o08 Dispatcher#4499": 10.2,
+      "GPU completion#4934": 9.5,
+      ".o08 Dispatcher#4506": 6.7
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 232,
+        "total_ms": 7543.9,
+        "worst_ms": 131.0
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 19,
+        "total_ms": 77.7,
+        "worst_ms": 17.5
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=184382000000 id=0xd7759ec2",
+        "n": 1,
+        "total_ms": 24.5,
+        "worst_ms": 24.5
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 8,
+        "total_ms": 9.4,
+        "worst_ms": 2.1
+      },
+      {
+        "name": "monitor contention with owner GoogleApiHandler (61) at r8.kb2 r8.agd.a(r8.wdd, r",
+        "n": 1,
+        "total_ms": 9.0,
+        "worst_ms": 9.0
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 3,
+        "total_ms": 4.9,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe5b25bec",
+        "n": 1,
+        "total_ms": 2.6,
+        "worst_ms": 2.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeafc6cf1",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeba63df7",
+        "n": 1,
+        "total_ms": 1.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc51fe394",
+        "n": 1,
+        "total_ms": 1.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc402c275",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeee30ca1",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf3b00ad5",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe7a8592b",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdf8dffaf",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfca0d344",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd41158e5",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9036138",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe6f127b8",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe2baad82",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 177,
+        "total_ms": 7086.0,
+        "worst_ms": 130.7
+      },
+      {
+        "name": "draw",
+        "n": 177,
+        "total_ms": 7080.5,
+        "worst_ms": 130.6
+      },
+      {
+        "name": "animation",
+        "n": 213,
+        "total_ms": 446.8,
+        "worst_ms": 47.4
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 192,
+        "total_ms": 326.3,
+        "worst_ms": 47.4
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 188,
+        "total_ms": 94.5,
+        "worst_ms": 13.1
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 140,
+        "total_ms": 81.6,
+        "worst_ms": 10.8
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 213,
+        "total_ms": 63.6,
+        "worst_ms": 9.9
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 177,
+        "total_ms": 40.2,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 63,
+        "total_ms": 39.1,
+        "worst_ms": 10.9
+      },
+      {
+        "name": "compose:lazy:prefetch:nested",
+        "n": 8,
+        "total_ms": 32.1,
+        "worst_ms": 10.2
+      },
+      {
+        "name": "NativePreImeInputStage id=0xd7759ec2",
+        "n": 1,
+        "total_ms": 24.4,
+        "worst_ms": 24.4
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 19,
+        "total_ms": 24.3,
+        "worst_ms": 5.2
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 97,
+        "total_ms": 20.2,
+        "worst_ms": 3.7
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 112,
+        "total_ms": 19.3,
+        "worst_ms": 3.0
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 28,
+        "total_ms": 17.9,
+        "worst_ms": 2.4
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 70,
+        "total_ms": 16.0,
+        "worst_ms": 2.1
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 63,
+        "total_ms": 15.9,
+        "worst_ms": 2.3
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 121,
+        "total_ms": 13.9,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 63,
+        "total_ms": 13.5,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 11,
+        "total_ms": 11.7,
+        "worst_ms": 5.7
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 76,
+        "total_ms": 10.4,
+        "worst_ms": 3.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3752)",
+        "n": 2,
+        "total_ms": 9.3,
+        "worst_ms": 9.0
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 97,
+        "total_ms": 5.4,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 157,
+        "total_ms": 5.4,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 19,
+        "total_ms": 3.5,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 63,
+        "total_ms": 2.5,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 116,
+        "total_ms": 2.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 73,
+        "total_ms": 0.9,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 41,
+        "total_ms": 0.8,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "compose:lazy:prefetch:resolve-nested",
+        "n": 62,
+        "total_ms": 0.4,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 131.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 111.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 107.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 105.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 98.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 80.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 80.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 78.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 76.9
+      }
+    ]
+  },
+  "idle_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 10481.6,
+    "threads_running_ms": {
+      "RenderThread#3716": 466.5,
+      "ExoPlayer:Playb#3751": 248.9,
+      "MediaCodec_loop#10271": 128.3,
+      "chivetune.debug#3672": 52.5,
+      "HwBinder:3672_1#10272": 15.6,
+      "Jit thread pool#3682": 4.9,
+      "DefaultExecutor#3724": 4.5,
+      "MemoryInfra#3806": 4.2,
+      "DefaultDispatch#10050": 2.7,
+      "DefaultDispatch#10035": 1.7,
+      "DefaultDispatch#10064": 1.2,
+      "Binder:3672_5#4074": 1.1
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 72,
+        "total_ms": 23.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "monitor contention with owner kotlinx.coroutines.DefaultExecutor (41) at void r8",
+        "n": 2,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "monitor contention with owner kotlinx.coroutines.DefaultExecutor (41) at boolean",
+        "n": 2,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 21,
+        "total_ms": 16.5,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "draw",
+        "n": 21,
+        "total_ms": 15.8,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "animation",
+        "n": 21,
+        "total_ms": 6.5,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 21,
+        "total_ms": 5.8,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 21,
+        "total_ms": 5.2,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 10,
+        "total_ms": 2.8,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 21,
+        "total_ms": 2.7,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 10,
+        "total_ms": 2.3,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 21,
+        "total_ms": 1.8,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 21,
+        "total_ms": 0.7,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 10,
+        "total_ms": 0.5,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3724)",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 10092.7,
+    "threads_running_ms": {
+      "RenderThread#3716": 813.5,
+      "chivetune.debug#3672": 117.0,
+      "Profile Saver#3689": 16.2,
+      "Jit thread pool#3682": 5.0,
+      "PerfDiagnostics#3733": 4.2,
+      "DefaultDispatch#7088": 1.2,
+      "GPU completion#4934": 1.1,
+      "DefaultExecutor#3724": 0.8,
+      "DefaultDispatch#7087": 0.5,
+      "Okio Watchdog#3718": 0.2,
+      "at-crash-log#3691": 0.2,
+      "HWC release#4935": 0.1
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 97,
+        "total_ms": 627.8,
+        "worst_ms": 28.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe6d7c41e",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe21d8176",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc82c46bd",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfb269899",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc2b144d8",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xece6d6dc",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4feaf06",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe177e886",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdbbe68da",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdb1e5734",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdaa589b7",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8b67a77",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=301217000000 id=0xe6d7c41e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-4 (17) at boolean android",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=296765000000 id=0xdaa589b7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=296135000000 id=0xdbbe68da",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=299301000000 id=0xe21d8176",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=294875000000 id=0xe8b67a77",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=298046000000 id=0xece6d6dc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 64,
+        "total_ms": 473.6,
+        "worst_ms": 27.2
+      },
+      {
+        "name": "draw",
+        "n": 64,
+        "total_ms": 472.1,
+        "worst_ms": 27.2
+      },
+      {
+        "name": "animation",
+        "n": 77,
+        "total_ms": 152.9,
+        "worst_ms": 25.8
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 60,
+        "total_ms": 108.0,
+        "worst_ms": 25.5
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 76,
+        "total_ms": 41.9,
+        "worst_ms": 5.9
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 96,
+        "total_ms": 25.6,
+        "worst_ms": 3.8
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 64,
+        "total_ms": 12.7,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 24,
+        "total_ms": 11.0,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 64,
+        "total_ms": 8.2,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 20,
+        "total_ms": 5.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 84,
+        "total_ms": 2.7,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 56,
+        "total_ms": 2.4,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 72,
+        "total_ms": 0.9,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 56,
+        "total_ms": 0.9,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 4,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 4,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 7088)",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe6d7c41e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe8b67a77",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdaa589b7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdbbe68da",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xece6d6dc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc82c46bd",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe21d8176",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd4feaf06",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe177e886",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc2b144d8",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdb1e5734",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfb269899",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcd54be52",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_idle_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 8475.6,
+    "threads_running_ms": {
+      "ExoPlayer:Playb#3751": 170.6,
+      "RenderThread#3716": 143.3,
+      "MediaCodec_loop#10271": 102.3,
+      "chivetune.debug#3672": 40.1,
+      "HwBinder:3672_1#10272": 14.2,
+      "Profile Saver#3689": 12.2,
+      "DefaultExecutor#3724": 2.9,
+      "DefaultDispatch#10064": 2.3,
+      "DefaultDispatch#10050": 2.1,
+      "DefaultDispatch#10035": 1.6,
+      "Jit thread pool#3682": 1.5,
+      "DefaultDispatch#10065": 1.2
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 59,
+        "total_ms": 19.8,
+        "worst_ms": 2.6
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 17,
+        "total_ms": 14.6,
+        "worst_ms": 2.1
+      },
+      {
+        "name": "draw",
+        "n": 17,
+        "total_ms": 13.9,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 17,
+        "total_ms": 6.0,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "animation",
+        "n": 17,
+        "total_ms": 4.6,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 17,
+        "total_ms": 3.6,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 9,
+        "total_ms": 3.1,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 9,
+        "total_ms": 2.6,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 17,
+        "total_ms": 1.9,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 17,
+        "total_ms": 1.8,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 17,
+        "total_ms": 0.7,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 9,
+        "total_ms": 0.5,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_right": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 6308.7,
+    "threads_running_ms": {
+      "chivetune.debug#3672": 13.2,
+      "DefaultDispatch#7087": 0.8,
+      "DefaultExecutor#3724": 0.5,
+      "DefaultDispatch#7088": 0.4,
+      "Jit thread pool#3682": 0.3,
+      "at-crash-log#3691": 0.1,
+      "None#7089": 0.0,
+      "None#5640": 0.0,
+      "None#5022": 0.0,
+      "None#4935": 0.0,
+      "None#4934": 0.0,
+      "None#4510": 0.0
+    },
+    "main_top_level": [
+      {
+        "name": "ViewPostImeInputStage id=0xc6cad8b0",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeb4c2163",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc8c07e4c",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd46f2a4b",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd8b6f257",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdfebc843",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=309788000000 id=0xd46f2a4b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=309159000000 id=0xeb4c2163",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=307273000000 id=0xc8c07e4c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=308527000000 id=0xc6cad8b0",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=307904000000 id=0xdfebc843",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "n": 13,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=310423000000 id=0xd8b6f257",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=309788000000 id=0xd0323b1b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeee7b557",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=308527000000 id=0xeee7b557",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd0323b1b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf2d62235",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=309159000000 id=0xf2d62235",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe51055a3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 12,
+        "total_ms": 6.1,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 12,
+        "total_ms": 1.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xd46f2a4b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xeb4c2163",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc8c07e4c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc6cad8b0",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdfebc843",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd8b6f257",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd0323b1b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xeee7b557",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf2d62235",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe51055a3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf5886146",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc96209bb",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 12,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 12,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd46f2a4b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeb4c2163",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc6cad8b0",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdfebc843",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc8c07e4c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd8b6f257",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd0323b1b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeee7b557",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc96209bb",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xf2d62235",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xf5886146",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xe51055a3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xd46f2a4b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xc6cad8b0",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "open_page": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 16312.0,
+    "threads_running_ms": {
+      "RenderThread#3716": 906.1,
+      "chivetune.debug#3672": 44.2,
+      "hwuiTask1#3742": 4.0,
+      "DefaultExecutor#3724": 4.0,
+      "hwuiTask0#3741": 3.6,
+      "PerfDiagnostics#3733": 3.6,
+      "DefaultDispatch#7724": 1.9,
+      "GPU completion#4934": 0.9,
+      "Binder:3672_1#3687": 0.9,
+      "DefaultDispatch#7721": 0.5,
+      "Jit thread pool#3682": 0.5,
+      "at-crash-log#3691": 0.3
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 89,
+        "total_ms": 904.1,
+        "worst_ms": 136.3
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (47) at void r8.uf8.onFrameMetrics",
+        "n": 2,
+        "total_ms": 0.5,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "activityResume",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=453203000000 id=0xf85da123",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x101 eventTimeNano=458299000000 id=0xe1b199e2",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=457026000000 id=0xd1afa9f6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=456403000000 id=0xcc9cc613",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=454476000000 id=0xdc1bf233",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=453845000000 id=0xf4c6c080",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=457659000000 id=0xed5ca897",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455115000000 id=0xe8628edd",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455766000000 id=0xecab1f8c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=457659000000 id=0xd8542041",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=453203000000 id=0xcec10791",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=456403000000 id=0xd20e95cd",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=453845000000 id=0xd1b3eeb2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=454476000000 id=0xf6fb6e19",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x101 eventTimeNano=458299000000 id=0xe5a3afc1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455766000000 id=0xcb7cd7b5",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455115000000 id=0xd8bd8c12",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 45,
+        "total_ms": 836.6,
+        "worst_ms": 136.1
+      },
+      {
+        "name": "draw",
+        "n": 45,
+        "total_ms": 834.2,
+        "worst_ms": 136.1
+      },
+      {
+        "name": "animation",
+        "n": 15,
+        "total_ms": 64.2,
+        "worst_ms": 61.9
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 45,
+        "total_ms": 47.8,
+        "worst_ms": 41.1
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 31,
+        "total_ms": 4.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "insets_animation",
+        "n": 14,
+        "total_ms": 2.6,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3733)",
+        "n": 2,
+        "total_ms": 0.5,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "dispatchApplyInsets",
+        "n": 4,
+        "total_ms": 0.4,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xf85da123",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe1b199e2",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd1afa9f6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcc9cc613",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdc1bf233",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xed5ca897",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf4c6c080",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 18,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe8628edd",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xecab1f8c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcec10791",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd20e95cd",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd1b3eeb2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf6fb6e19",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe5a3afc1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcb7cd7b5",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 136.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 109.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 94.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 68.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 63.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 57.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 53.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 52.2
+      }
+    ]
+  },
+  "rail_toggle": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 44005.5,
+    "threads_running_ms": {
+      "RenderThread#3716": 10385.7,
+      "chivetune.debug#3672": 554.9,
+      "HeapTaskDaemon#3683": 132.9,
+      "PerfDiagnostics#3733": 43.7,
+      "Profile Saver#3689": 29.1,
+      "GrallocUploadTh#4510": 22.0,
+      "ReferenceQueueD#3684": 12.9,
+      "DefaultDispatch#3849": 10.1,
+      "GPU completion#4934": 5.8,
+      "DefaultExecutor#3724": 3.8,
+      "DefaultDispatch#3698": 2.9,
+      "usercontent.com#3871": 1.3
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 375,
+        "total_ms": 12479.9,
+        "worst_ms": 104.2
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 2,
+        "total_ms": 3.6,
+        "worst_ms": 3.4
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 2,
+        "total_ms": 2.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd7b2ae8f",
+        "n": 1,
+        "total_ms": 2.4,
+        "worst_ms": 2.4
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 2,
+        "total_ms": 1.6,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 7,
+        "total_ms": 1.5,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcc40bbf7",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf41dae75",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xee5aff23",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeaafd70a",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe4fae3c2",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 2,
+        "total_ms": 0.7,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd1196a39",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfb675e69",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf3ff208c",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4df6c30",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc893e235",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xda4a7396",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe5302d3f",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe87e6e4a",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 301,
+        "total_ms": 11527.8,
+        "worst_ms": 103.9
+      },
+      {
+        "name": "draw",
+        "n": 301,
+        "total_ms": 11516.4,
+        "worst_ms": 103.9
+      },
+      {
+        "name": "animation",
+        "n": 303,
+        "total_ms": 895.5,
+        "worst_ms": 56.4
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 292,
+        "total_ms": 676.4,
+        "worst_ms": 56.4
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 302,
+        "total_ms": 205.6,
+        "worst_ms": 51.0
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 244,
+        "total_ms": 172.6,
+        "worst_ms": 31.2
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 301,
+        "total_ms": 134.9,
+        "worst_ms": 31.4
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 213,
+        "total_ms": 114.9,
+        "worst_ms": 25.6
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 67,
+        "total_ms": 52.2,
+        "worst_ms": 50.3
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 90,
+        "total_ms": 25.5,
+        "worst_ms": 2.3
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 230,
+        "total_ms": 20.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 161,
+        "total_ms": 18.0,
+        "worst_ms": 5.3
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 184,
+        "total_ms": 13.9,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 227,
+        "total_ms": 11.2,
+        "worst_ms": 3.1
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 152,
+        "total_ms": 10.3,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 20,
+        "total_ms": 5.9,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 6,
+        "total_ms": 4.5,
+        "worst_ms": 3.4
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 119,
+        "total_ms": 4.1,
+        "worst_ms": 2.8
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 4,
+        "total_ms": 1.9,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 7,
+        "total_ms": 1.3,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 66,
+        "total_ms": 1.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 4,
+        "total_ms": 1.1,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 4,
+        "total_ms": 1.0,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 17,
+        "total_ms": 0.4,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3733)",
+        "n": 2,
+        "total_ms": 0.3,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 6,
+        "total_ms": 0.2,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (47) at void r8.uf8.onFrameMetrics",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 90,
+        "total_ms": 0.2,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf549047b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 45,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 104.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 99.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 93.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 81.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 78.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 76.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 75.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 73.0
+      }
+    ]
+  },
+  "settings_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 10955.5,
+    "threads_running_ms": {
+      "RenderThread#3716": 3538.1,
+      "chivetune.debug#3672": 555.5,
+      "HeapTaskDaemon#3683": 104.2,
+      "ReferenceQueueD#3684": 23.0,
+      "PerfDiagnostics#3733": 21.7,
+      "Profile Saver#3689": 18.6,
+      "ExoPlayer:Simpl#7872": 4.2,
+      "ExoPlayer:Simpl#7871": 3.5,
+      "GPU completion#4934": 3.4,
+      "DefaultDispatch#7727": 3.4,
+      "Jit thread pool#3682": 3.3,
+      "DefaultExecutor#3724": 3.0
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 253,
+        "total_ms": 4153.4,
+        "worst_ms": 123.8
+      },
+      {
+        "name": "compose:lazy:prefetch:idle_frame",
+        "n": 4,
+        "total_ms": 10.3,
+        "worst_ms": 7.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd9a106ae",
+        "n": 1,
+        "total_ms": 3.9,
+        "worst_ms": 3.9
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 4,
+        "total_ms": 1.3,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 3,
+        "total_ms": 1.1,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 8,
+        "total_ms": 1.0,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf373b077",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd201f9b6",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf8bb7178",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd980e8a3",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdd9fd146",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcec931cd",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 4,
+        "total_ms": 0.6,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8068c7f",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf1918528",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd1b5f731",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xff009645",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeae9fd11",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=336948000000 id=0xf8bb7178",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 168,
+        "total_ms": 3684.8,
+        "worst_ms": 96.1
+      },
+      {
+        "name": "draw",
+        "n": 168,
+        "total_ms": 3676.4,
+        "worst_ms": 96.1
+      },
+      {
+        "name": "animation",
+        "n": 223,
+        "total_ms": 465.0,
+        "worst_ms": 29.8
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 122,
+        "total_ms": 314.2,
+        "worst_ms": 37.4
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 179,
+        "total_ms": 243.1,
+        "worst_ms": 28.5
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 168,
+        "total_ms": 228.2,
+        "worst_ms": 38.2
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 223,
+        "total_ms": 214.9,
+        "worst_ms": 29.6
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 482,
+        "total_ms": 156.0,
+        "worst_ms": 26.9
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 116,
+        "total_ms": 54.4,
+        "worst_ms": 27.8
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 110,
+        "total_ms": 37.0,
+        "worst_ms": 4.3
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 189,
+        "total_ms": 29.3,
+        "worst_ms": 6.4
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 328,
+        "total_ms": 27.7,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "TextAnnotatedStringNode:measure",
+        "n": 68,
+        "total_ms": 16.3,
+        "worst_ms": 5.5
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 108,
+        "total_ms": 9.7,
+        "worst_ms": 5.8
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 24,
+        "total_ms": 9.1,
+        "worst_ms": 3.8
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 257,
+        "total_ms": 8.1,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "compose:lazy:prefetch:measure",
+        "n": 5,
+        "total_ms": 8.0,
+        "worst_ms": 6.5
+      },
+      {
+        "name": "compose:lazy:prefetch:execute:urgent",
+        "n": 1,
+        "total_ms": 7.4,
+        "worst_ms": 7.4
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 12,
+        "total_ms": 4.9,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 94,
+        "total_ms": 2.9,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "compose:lazy:prefetch:compose",
+        "n": 4,
+        "total_ms": 1.7,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "PausedComposition:applyChanges",
+        "n": 8,
+        "total_ms": 1.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Compose:deactivate",
+        "n": 8,
+        "total_ms": 0.9,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 103,
+        "total_ms": 0.8,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "compose:lazy:prefetch:apply",
+        "n": 4,
+        "total_ms": 0.7,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "computePalette",
+        "n": 131,
+        "total_ms": 0.5,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Compose:recordChanges",
+        "n": 8,
+        "total_ms": 0.3,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "FullSuspendCheck",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:unobserve",
+        "n": 20,
+        "total_ms": 0.2,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Compose:Composer.dispose",
+        "n": 68,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 123.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 82.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 72.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 61.2
+      }
+    ]
+  },
+  "tab_switch": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 63881.8,
+    "threads_running_ms": {
+      "RenderThread#3716": 4333.8,
+      "chivetune.debug#3672": 555.5,
+      "HeapTaskDaemon#3683": 105.5,
+      "PerfDiagnostics#3733": 19.7,
+      "ReferenceQueueD#3684": 13.5,
+      "Profile Saver#3689": 10.4,
+      "DefaultExecutor#3724": 7.5,
+      "GPU completion#4934": 6.8,
+      "Jit thread pool#3682": 5.7,
+      "DefaultDispatch#7724": 5.2,
+      "DefaultDispatch#7721": 4.3,
+      "Binder:3672_3#3714": 2.0
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 323,
+        "total_ms": 5181.2,
+        "worst_ms": 222.1
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 4,
+        "total_ms": 19.9,
+        "worst_ms": 19.7
+      },
+      {
+        "name": "monitor contention with owner Binder:3672_3 (37) at boolean android.os.MessageQu",
+        "n": 1,
+        "total_ms": 11.3,
+        "worst_ms": 11.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe286eb21",
+        "n": 1,
+        "total_ms": 6.2,
+        "worst_ms": 6.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe25f5e59",
+        "n": 1,
+        "total_ms": 3.7,
+        "worst_ms": 3.7
+      },
+      {
+        "name": "AndroidOwner:outOfFrameExecutor",
+        "n": 3,
+        "total_ms": 2.0,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc6c93f1f",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc85066cc",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xde68ca95",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc85b3d17",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc414e59b",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf924807b",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd2d5c1bc",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdd46dd34",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe24927f9",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8dca7a3",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe961d39f",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc99d1778",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd106c9c4",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd197fb3e",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 178,
+        "total_ms": 4639.5,
+        "worst_ms": 221.9
+      },
+      {
+        "name": "draw",
+        "n": 178,
+        "total_ms": 4406.2,
+        "worst_ms": 221.8
+      },
+      {
+        "name": "animation",
+        "n": 165,
+        "total_ms": 459.1,
+        "worst_ms": 84.2
+      },
+      {
+        "name": "Recomposer:recompose",
+        "n": 146,
+        "total_ms": 219.8,
+        "worst_ms": 19.1
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 178,
+        "total_ms": 175.1,
+        "worst_ms": 23.1
+      },
+      {
+        "name": "Compose:recompose",
+        "n": 378,
+        "total_ms": 159.1,
+        "worst_ms": 18.8
+      },
+      {
+        "name": "Recomposer:animation",
+        "n": 132,
+        "total_ms": 150.3,
+        "worst_ms": 24.6
+      },
+      {
+        "name": "AndroidOwner:measureAndLayout",
+        "n": 125,
+        "total_ms": 121.0,
+        "worst_ms": 22.8
+      },
+      {
+        "name": "TextStringSimpleNode::measure",
+        "n": 304,
+        "total_ms": 52.3,
+        "worst_ms": 22.2
+      },
+      {
+        "name": "insets_animation",
+        "n": 18,
+        "total_ms": 42.5,
+        "worst_ms": 19.6
+      },
+      {
+        "name": "AndroidOwner:draw",
+        "n": 157,
+        "total_ms": 42.2,
+        "worst_ms": 7.6
+      },
+      {
+        "name": "FocusOwnerImpl:dispatchKeyEvent",
+        "n": 82,
+        "total_ms": 30.3,
+        "worst_ms": 6.2
+      },
+      {
+        "name": "Compose:applyChanges",
+        "n": 311,
+        "total_ms": 23.3,
+        "worst_ms": 4.4
+      },
+      {
+        "name": "TextLayout:initLayout",
+        "n": 275,
+        "total_ms": 23.3,
+        "worst_ms": 13.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3714)",
+        "n": 1,
+        "total_ms": 11.3,
+        "worst_ms": 11.3
+      },
+      {
+        "name": "Compose:onForgotten",
+        "n": 89,
+        "total_ms": 7.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "FocusTransactions:requestFocus",
+        "n": 11,
+        "total_ms": 6.4,
+        "worst_ms": 3.0
+      },
+      {
+        "name": "Compose:onPositionedCallbacks",
+        "n": 126,
+        "total_ms": 4.0,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Compose:sideeffects",
+        "n": 199,
+        "total_ms": 2.5,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Compose:onRemembered",
+        "n": 75,
+        "total_ms": 1.6,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "dispatchApplyInsets",
+        "n": 8,
+        "total_ms": 0.9,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "AsyncImagePainter.onRemembered",
+        "n": 14,
+        "total_ms": 0.2,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 114,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3733)",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe109c94d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc99d1778",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdc4f3ce7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf4c9da3a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "computePalette",
+        "n": 23,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc21ebf57",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 222.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 194.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 178.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 135.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 118.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 104.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 99.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 96.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 94.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 89.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 82.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 76.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 71.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 63.6
+      }
+    ]
+  }
+}

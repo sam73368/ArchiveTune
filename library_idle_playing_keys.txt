@@ -1,0 +1,2 @@
+--------- beginning of main
+12-13 19:49:00.215  3672  3672 I TvPerf  : key=22 us=635 handled=true focus=rr alloc_kb=956229 gc=31

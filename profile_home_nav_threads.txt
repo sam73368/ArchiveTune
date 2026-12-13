@@ -1,0 +1,19 @@
+Cmdline: /system/bin/simpleperf record --app moe.rukamori.archivetune.debug --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-clock -f 400 --call-graph dwarf,16384 --duration 16
+Arch: x86
+Event: cpu-clock (type 1, config 0)
+Samples: 3579
+Event count: 8947500000
+
+Overhead  Sample  Tid    Command
+87.87%    3145    3716   RenderThread
+4.78%     171     3672   moe.rukamori.archivetune.debug
+3.83%     137     3751   ExoPlayer:Playb
+2.26%     81      10271  MediaCodec_loop
+0.42%     15      10272  HwBinder:3672_1
+0.34%     12      3733   PerfDiagnostics
+0.14%     5       3682   Jit thread pool
+0.14%     5       3683   HeapTaskDaemon
+0.14%     5       3689   Profile Saver
+0.03%     1       3724   DefaultExecutor
+0.03%     1       10054  DefaultDispatch
+0.03%     1       10055  DefaultDispatch
