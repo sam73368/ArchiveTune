@@ -132,7 +132,7 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
-import com.valentinilk.shimmer.shimmer
+import moe.rukamori.archivetune.ui.component.shimmer.loadingShimmer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
@@ -815,7 +815,7 @@ fun ArtistScreen(
                                 Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = ArtistHeroMinHeight)
-                                    .shimmer()
+                                    .loadingShimmer()
                                     .background(MaterialTheme.colorScheme.surfaceContainerLow),
                         ) {
                             Column(
@@ -1212,7 +1212,7 @@ fun ArtistScreen(
                                                 Modifier
                                                     .size(width = 120.dp, height = 144.dp)
                                                     .clip(RoundedCornerShape(8.dp))
-                                                    .shimmer()
+                                                    .loadingShimmer()
                                                     .background(MaterialTheme.colorScheme.surfaceContainerLow),
                                         )
                                     }

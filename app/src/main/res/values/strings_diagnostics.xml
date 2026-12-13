@@ -6,4 +6,7 @@
     <string name="diagnostics_saved">Saved to %1$s</string>
     <string name="diagnostics_save_failed">Unable to save the file</string>
     <string name="save_logs_to_downloads">Save to Downloads</string>
+    <string name="perf_test_mode_title">Performance test mode</string>
+    <string name="perf_test_mode_description">Turns off every interface animation: lists jump straight to the selected item and screens appear without fading. For slow devices only. Applies after the app restarts</string>
+    <string name="perf_test_mode_restart">Restart the app to apply</string>
 </resources>

@@ -6,4 +6,7 @@
     <string name="diagnostics_saved">Enregistré dans %1$s</string>
     <string name="diagnostics_save_failed">Impossible d\'enregistrer le fichier</string>
     <string name="save_logs_to_downloads">Enregistrer dans Téléchargements</string>
+    <string name="perf_test_mode_title">Mode test performances</string>
+    <string name="perf_test_mode_description">Désactive toutes les animations de l\'interface : les listes sautent directement à l\'élément choisi et les écrans apparaissent sans fondu. Réservé aux appareils lents. S\'applique au redémarrage de l\'application</string>
+    <string name="perf_test_mode_restart">Redémarre l\'application pour appliquer</string>
 </resources>

@@ -88,7 +88,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.exoplayer.offline.Download
 import androidx.navigation.NavController
 import com.kyant.backdrop.Backdrop
-import com.valentinilk.shimmer.shimmer
+import moe.rukamori.archivetune.ui.component.shimmer.loadingShimmer
 import moe.rukamori.archivetune.LocalDatabase
 import moe.rukamori.archivetune.LocalDownloadUtil
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
@@ -612,7 +612,7 @@ fun AlbumScreen(
                                             Modifier
                                                 .fillMaxWidth()
                                                 .heightIn(min = 560.dp)
-                                                .shimmer()
+                                                .loadingShimmer()
                                                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
                                     ) {
                                         Column(

@@ -62,6 +62,7 @@ internal class MusicServiceWidgetUpdater(
     private var progressJob: Job? = null
 
     fun update() {
+        if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) return
         stateJob?.cancel()
         stateJob =
             scope.launch(SilentHandler) {
@@ -70,6 +71,7 @@ internal class MusicServiceWidgetUpdater(
     }
 
     fun updateProgressTracking() {
+        if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) return
         progressJob?.cancel()
         if (player.isPlaying && player.duration > 0) {
             progressJob =

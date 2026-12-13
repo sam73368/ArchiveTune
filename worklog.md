@@ -7275,3 +7275,20 @@ Stage Summary:
 - Emulator (same build, profile run): the main thread uses about 23 ms of CPU per D-pad press on home (20 presses: 0.46 s) and about 240 ms per page open and back; the RenderThread (software GPU) uses 18 times more, so the emulator stays useless for absolute timing. On the main thread, home navigation splits into composition of the rows coming into view (about a third), lazy prefetch (about 14 %), layout and draw (about 17 %) and key handling (under 3 %). R8's class merging makes the retraced names ambiguous; the retrace now keeps the real owner of merged methods and lists at most 4 candidates.
 - Allocation per key press on the emulator: home down 2.0 MB (includes loading more sections), home up 1.1 MB, home right 0.6 MB, settings 0.9 MB, rail 0.3 MB. Samy's log gives about 1.6 MB per press on the Fire TV (90 MB in 46 s), and about 10 MB for one screen opening. Next step needs the Fire TV's frame breakdown per screen, which the logs export now contains.
 
+---
+Task ID: LITE-53
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Samy: "much better", but choppiness comes back when a song starts, and on an artist's albums page with music playing the app froze about 3 s and cut the song. Also asked for a developer option ("performance test mode") with the no-animation list scrolling, off by default.
+
+Work Log:
+- First complete diagnostic from the Fire TV (AFTMA08C15 "karat", Android 11, 32-bit, 1920x1080, heap class 192 MB): 2053 frames in 100 s (about 20 fps sustained), 2 blocking GCs totalling 2.5 s.
+- Artist pages: a steady stream of frames every 25-30 ms with the main thread idle (`anim`/`draw` about 1 ms) and the RenderThread busy (`gl` 15-20 ms): an infinite shimmer placeholder (more albums loading) redrew the window. `ShimmerHost`, the screens' own `shimmer()` calls and `HomeShimmerBox` are static on TV now.
+- The 3 s freeze: a 617 ms draw, then a NativeAlloc GC of 2.28 s (blocking), during which a main-thread coroutine resumed after `delay` took 1674 ms, the D-pad key waited 2.2 s and ExoPlayer did not feed the audio sink for up to 980 ms. The young GCs around it freed 30-49 MB of large objects (about 245 KB each) within 2 s, and the log shows Ktor's `ByteChannel.awaitContent` resuming on `Dispatchers.Main.immediate`: the artist view models call `YouTube` from `viewModelScope`, so every browse response (artist page, inline carousels, album pages, MusicBrainz kinds) was read and decoded on the main thread. Core (`sam73368/core` branch `v18-merge`, `9e35870`): `YouTube` now runs every call on `Dispatchers.IO` through a private member `runCatchingCancellable`; the one non-local `return` inside such a block (`getMediaInfo`) became `getOrThrow()`. Gitlink bumped.
+- Song start: pressing play took 766 ms inside `dispatchKeyEvent` (MusicService player listeners run synchronously on the main thread) and an ExoPlayer listener flush took 630 ms at startup. The widget updater (Glance id lookups on the main thread at every state change) is skipped on TV; the harness now profiles two song changes (`profile_next_song_*`) to find the rest.
+- Performance test mode: developer options switch (FR "Mode test performances"), `SharedPreferences`-backed, applied at the next start through a `Recomposer` with `MotionDurationScale` 0.
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Pending CI.
+

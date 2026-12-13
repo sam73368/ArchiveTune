@@ -270,6 +270,25 @@ fun DebugSettings(navController: NavController) {
                 }
 
                 item {
+                    var perfTestMode by remember {
+                        mutableStateOf(moe.rukamori.archivetune.utils.PerfTestMode.isEnabled(diagnosticsContext))
+                    }
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.perf_test_mode_title)) },
+                        description = stringResource(R.string.perf_test_mode_description),
+                        icon = { Icon(painterResource(R.drawable.speed), null) },
+                        checked = perfTestMode,
+                        onCheckedChange = { enabled ->
+                            perfTestMode = enabled
+                            moe.rukamori.archivetune.utils.PerfTestMode.setEnabled(diagnosticsContext, enabled)
+                            android.widget.Toast
+                                .makeText(diagnosticsContext, R.string.perf_test_mode_restart, android.widget.Toast.LENGTH_LONG)
+                                .show()
+                        },
+                    )
+                }
+
+                item {
                     PreferenceEntry(
                         title = { Text(stringResource(R.string.diagnostics_export_title)) },
                         description =

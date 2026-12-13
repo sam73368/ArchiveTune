@@ -452,6 +452,11 @@ if PROFILE:
             time.sleep(1)
 
     profile("open_page", open_pages, 30)
+    profile(
+        "next_song",
+        lambda: (sh("input keyevent KEYCODE_MEDIA_NEXT"), time.sleep(9), sh("input keyevent KEYCODE_MEDIA_NEXT")),
+        22,
+    )
 
 apk_dir = os.path.dirname(sh(f"pm path {PKG}").strip().replace("package:", "", 1))
 odex = sh(f"ls -l {apk_dir}/oat/*/")

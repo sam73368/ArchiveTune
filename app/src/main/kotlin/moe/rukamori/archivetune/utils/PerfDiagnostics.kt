@@ -242,7 +242,7 @@ object PerfDiagnostics {
         val preferences = runCatching { kotlinx.coroutines.runBlocking { context.dataStore.data.first() } }.getOrNull()
         appendLine(
             "TV: ${TvPerformance.isTelevision} performance mode=${TvPerformance.isActive(preferences)} lite=${LiteMode.isLite}" +
-                " hardware bitmaps=${LiteMode.hardwareBitmapsAllowed}",
+                " hardware bitmaps=${LiteMode.hardwareBitmapsAllowed} test mode=${PerfTestMode.isEnabled(context)}",
         )
         val metrics = context.resources.displayMetrics
         appendLine("Display: ${metrics.widthPixels}x${metrics.heightPixels} density=${metrics.density} dpi=${metrics.densityDpi}")

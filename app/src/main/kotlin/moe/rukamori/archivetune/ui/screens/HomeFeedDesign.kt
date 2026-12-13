@@ -148,6 +148,10 @@ fun HomeShimmerBox(modifier: Modifier = Modifier, shape: Shape = HomeBlockShape)
         MaterialTheme.colorScheme.onSurfaceVariant
             .copy(alpha = 0.16f)
             .compositeOver(base)
+    if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) {
+        Box(modifier.clip(shape).background(base))
+        return
+    }
     val sweep =
         rememberInfiniteTransition(label = "home_skeleton").animateFloat(
             initialValue = 0f,

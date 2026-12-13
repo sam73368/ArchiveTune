@@ -889,7 +889,13 @@ class MainActivity : ComponentActivity() {
                 }
         }
 
-        setContent {
+        val perfTestParent =
+            if (moe.rukamori.archivetune.utils.PerfTestMode.isEnabled(this)) {
+                moe.rukamori.archivetune.utils.PerfTestMode.createRecomposer(this)
+            } else {
+                null
+            }
+        setContent(parent = perfTestParent) {
             val updateChannel by rememberEnumPreference(UpdateChannelKey, defaultValue = defaultUpdateChannel)
 
             val effectiveUpdateChannel = if (isCanaryBuild) UpdateChannel.CANARY else updateChannel

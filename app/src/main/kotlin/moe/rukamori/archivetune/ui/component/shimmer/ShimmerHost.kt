@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import com.valentinilk.shimmer.defaultShimmerTheme
 import com.valentinilk.shimmer.shimmer
+import moe.rukamori.archivetune.utils.TvPerformance
 
 private val ShimmerFadeBrush =
     Brush.verticalGradient(listOf(Color.Black, Color.Transparent))
@@ -40,7 +41,7 @@ fun ShimmerHost(
         verticalArrangement = verticalArrangement,
         modifier =
             modifier
-                .shimmer()
+                .loadingShimmer()
                 .graphicsLayer(alpha = 0.99f)
                 .drawWithContent {
                     drawContent()
@@ -52,6 +53,9 @@ fun ShimmerHost(
         content = content,
     )
 }
+
+@Composable
+fun Modifier.loadingShimmer(): Modifier = if (TvPerformance.isTelevision) this else shimmer()
 
 val ShimmerTheme =
     defaultShimmerTheme.copy(
