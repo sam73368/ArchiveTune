@@ -143,21 +143,63 @@ def key_times(text):
     }
 
 
+def focused_node():
+    xml = dump()
+    try:
+        root = ET.fromstring(xml)
+    except Exception:
+        return None
+    for e in root.iter("node"):
+        if e.get("focused") == "true":
+            label = e.get("text") or e.get("content-desc") or ""
+            for child in e.iter("node"):
+                if not label:
+                    label = child.get("text") or child.get("content-desc") or ""
+            return {"bounds": e.get("bounds"), "label": label[:60], "class": e.get("class")}
+    return None
+
+
+def start_trace(name):
+    out = sh(
+        f"perfetto --background -o /data/misc/perfetto-traces/{name}.pftrace -b 160mb -t 120s "
+        f"sched freq gfx view input am wm dalvik -a {PKG}"
+    )
+    match = re.search(r"(\d+)", out or "")
+    return match.group(1) if match else None
+
+
+def stop_trace(name, pid):
+    if not pid:
+        return
+    sh(f"kill -TERM {pid}")
+    for attempt in range(20):
+        time.sleep(1)
+        if not sh(f"ls /proc/{pid} 2>/dev/null").strip():
+            break
+    adb("pull", f"/data/misc/perfetto-traces/{name}.pftrace", os.path.join(OUT, f"{name}.pftrace"))
+    sh(f"rm -f /data/misc/perfetto-traces/{name}.pftrace")
+
+
 def scenario(name, action):
     sh(f"dumpsys gfxinfo {PKG} reset")
     adb("logcat", "-c")
+    trace_pid = start_trace(name)
+    time.sleep(1.0)
     started = time.time()
     action()
     time.sleep(1.5)
+    stop_trace(name, trace_pid)
     gfx = sh(f"dumpsys gfxinfo {PKG} framestats")
     open(os.path.join(OUT, f"{name}_gfx.txt"), "w").write(gfx)
-    logs = adb("logcat", "-d", "-s", "TvPerf:D")
+    logs = adb("logcat", "-d", "-s", "TvPerf:I")
     open(os.path.join(OUT, f"{name}_keys.txt"), "w").write(logs)
     entry = {
         "seconds": round(time.time() - started, 1),
         "summary": parse_summary(gfx),
         "phases": parse_framestats(gfx),
         "keys": key_times(logs),
+        "focus": focused_node(),
+        "window_focus": (re.search(r"mCurrentFocus=.*", sh("dumpsys window windows | grep mCurrentFocus")) or [""])[0][:160],
     }
     results[name] = entry
     screenshot(name)
@@ -205,6 +247,10 @@ scenario("home_down", lambda: press("KEYCODE_DPAD_DOWN", 14))
 scenario("home_right", lambda: press("KEYCODE_DPAD_RIGHT", 10))
 scenario("home_up", lambda: press("KEYCODE_DPAD_UP", 14))
 
+scenario("home_row_end", lambda: press("KEYCODE_DPAD_RIGHT", 30, "0.05"))
+scenario("home_after_row_end", lambda: press("KEYCODE_DPAD_UP", 2))
+scenario("rail_toggle", rail_toggles)
+
 go_rail(2)
 press("KEYCODE_DPAD_RIGHT")
 time.sleep(2)
@@ -215,6 +261,14 @@ go_rail(3)
 press("KEYCODE_DPAD_RIGHT")
 time.sleep(2)
 scenario("settings_down", lambda: press("KEYCODE_DPAD_DOWN", 12))
+
+
+def rail_toggles():
+    for attempt in range(5):
+        press("KEYCODE_DPAD_LEFT", 8, "0.05")
+        time.sleep(1.2)
+        press("KEYCODE_DPAD_RIGHT")
+        time.sleep(1.2)
 
 
 def tab_switches():
