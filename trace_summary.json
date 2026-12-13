@@ -1,0 +1,4427 @@
+{
+  "home_after_row_end": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 3849.6,
+    "threads_running_ms": {
+      "chivetune.debug#3332": 5.8,
+      "DefaultDispatch#3412": 1.0,
+      "DefaultExecutor#3377": 0.8,
+      "DefaultDispatch#3379": 0.6,
+      "DefaultDispatch#3413": 0.6,
+      "DefaultDispatch#3359": 0.4,
+      "at-crash-log#3350": 0.1,
+      "DefaultDispatch#3357": 0.1,
+      "None#4863": 0.0,
+      "None#4862": 0.0,
+      "None#4415": 0.0,
+      "None#4412": 0.0
+    },
+    "main_top_level": [
+      {
+        "name": "ViewPostImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=210845000000 id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-1 (60) at boolean android",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=211530000000 id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=210845000000 id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=211530000000 id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "n": 5,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "processInputEventForCompatibility",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "EarlyPostImeInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePostImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePostImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "SyntheticInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "ImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3412)",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfe639602",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfa8b7e03",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfa0ca813",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xfbde9bd2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "home_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 16884.7,
+    "threads_running_ms": {
+      "RenderThread#3369": 7742.7,
+      "Jit thread pool#3341": 1795.3,
+      "chivetune.debug#3332": 813.2,
+      "GrallocUploadTh#4415": 364.1,
+      "usercontent.com#3398": 230.1,
+      "DefaultDispatch#3411": 188.3,
+      "HeapTaskDaemon#3342": 138.7,
+      "DefaultDispatch#3413": 131.8,
+      "DefaultDispatch#3380": 116.7,
+      "DefaultDispatch#3352": 112.3,
+      "DefaultDispatch#3353": 111.3,
+      "DefaultDispatch#3357": 98.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 241,
+        "total_ms": 9242.3,
+        "worst_ms": 148.7
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-3 (21) at boolean android",
+        "n": 2,
+        "total_ms": 74.4,
+        "worst_ms": 74.1
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (36) at void r8.tf8.onFrameMetrics",
+        "n": 5,
+        "total_ms": 70.8,
+        "worst_ms": 66.4
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-14 (40) at boolean androi",
+        "n": 3,
+        "total_ms": 9.0,
+        "worst_ms": 5.5
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-2 (14) at boolean android",
+        "n": 1,
+        "total_ms": 5.9,
+        "worst_ms": 5.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcebebbf4",
+        "n": 1,
+        "total_ms": 5.2,
+        "worst_ms": 5.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfdf1c7ed",
+        "n": 1,
+        "total_ms": 5.1,
+        "worst_ms": 5.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd81fc445",
+        "n": 1,
+        "total_ms": 3.7,
+        "worst_ms": 3.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc8642202",
+        "n": 1,
+        "total_ms": 3.6,
+        "worst_ms": 3.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xde95ccc7",
+        "n": 1,
+        "total_ms": 3.3,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd3804852",
+        "n": 1,
+        "total_ms": 3.1,
+        "worst_ms": 3.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe498ab1b",
+        "n": 1,
+        "total_ms": 2.3,
+        "worst_ms": 2.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdd7a1d23",
+        "n": 1,
+        "total_ms": 2.2,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeb8c6300",
+        "n": 1,
+        "total_ms": 2.2,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf91b02c8",
+        "n": 1,
+        "total_ms": 2.2,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf615accb",
+        "n": 1,
+        "total_ms": 2.0,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd0c95b94",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf5b0a1c2",
+        "n": 1,
+        "total_ms": 1.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-17 (59) at void r8.tw.n0(",
+        "n": 4,
+        "total_ms": 1.7,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc7e3eaaf",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 186,
+        "total_ms": 8825.9,
+        "worst_ms": 148.0
+      },
+      {
+        "name": "draw",
+        "n": 186,
+        "total_ms": 8815.9,
+        "worst_ms": 148.0
+      },
+      {
+        "name": "animation",
+        "n": 197,
+        "total_ms": 409.6,
+        "worst_ms": 52.5
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 186,
+        "total_ms": 167.4,
+        "worst_ms": 61.4
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3353)",
+        "n": 3,
+        "total_ms": 74.4,
+        "worst_ms": 74.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 5,
+        "total_ms": 70.7,
+        "worst_ms": 66.4
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3384)",
+        "n": 6,
+        "total_ms": 9.0,
+        "worst_ms": 5.5
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3352)",
+        "n": 1,
+        "total_ms": 5.9,
+        "worst_ms": 5.9
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3411)",
+        "n": 10,
+        "total_ms": 1.7,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "Lock contention on thread suspend count lock (owner tid: 3341)",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3380)",
+        "n": 4,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3395)",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xcebebbf4",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3379)",
+        "n": 6,
+        "total_ms": 0.2,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xec4f5773",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcebebbf4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xeaeb3808",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd81fc445",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfdf1c7ed",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf91b02c8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xde95ccc7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc488a450",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xde95ccc7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeb8c6300",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd81fc445",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd3804852",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd3804852",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 28,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd1e915ab",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd1e915ab",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 148.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 129.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 123.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 121.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 119.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 117.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 114.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 111.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 108.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 106.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 102.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 97.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 96.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.6
+      }
+    ]
+  },
+  "home_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 19411.3,
+    "threads_running_ms": {
+      "RenderThread#3369": 11008.3,
+      "Jit thread pool#3341": 1208.7,
+      "chivetune.debug#3332": 959.7,
+      "ExoPlayer:Playb#3393": 601.3,
+      "MediaCodec_loop#10135": 290.4,
+      "Profile Saver#3348": 76.7,
+      "PerfDiagnostics#3381": 61.5,
+      "HwBinder:3332_1#10136": 47.2,
+      "DefaultDispatch#9989": 22.2,
+      "DefaultDispatch#9977": 17.1,
+      "DefaultExecutor#3377": 14.8,
+      "GPU completion#4862": 12.0
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 303,
+        "total_ms": 13923.4,
+        "worst_ms": 140.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe1db3fc8",
+        "n": 1,
+        "total_ms": 3.5,
+        "worst_ms": 3.5
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (36) at void r8.tf8.onFrameMetrics",
+        "n": 2,
+        "total_ms": 2.9,
+        "worst_ms": 2.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe3f4a92d",
+        "n": 1,
+        "total_ms": 2.2,
+        "worst_ms": 2.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8e09daa",
+        "n": 1,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc60d21ac",
+        "n": 1,
+        "total_ms": 1.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd2631fc1",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdee4042d",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe9346400",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd27cbd21",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf1fbd3de",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcc4b410b",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8426283",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9c5c6f7",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcbbd37fc",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcfe4f880",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd6be9332",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe91bf541",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc2b15137",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe68bfaec",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 271,
+        "total_ms": 12950.3,
+        "worst_ms": 139.9
+      },
+      {
+        "name": "draw",
+        "n": 271,
+        "total_ms": 12908.0,
+        "worst_ms": 133.3
+      },
+      {
+        "name": "animation",
+        "n": 280,
+        "total_ms": 955.4,
+        "worst_ms": 57.0
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 271,
+        "total_ms": 210.1,
+        "worst_ms": 37.8
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 1,
+        "total_ms": 2.9,
+        "worst_ms": 2.9
+      },
+      {
+        "name": "ImeInputStage id=0xfabe56c4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 32,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe91bf541",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd92e6194",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 7720)",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd2631fc1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc60d21ac",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcfe4f880",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe3f4a92d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe1db3fc8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcf9d05e7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcc4b410b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 16,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd2c9ae18",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc63b9e6a",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xcd3fc55c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd27cbd21",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe8e09daa",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe8426283",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe68bfaec",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe6a46e1a",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcbbd37fc",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd6be9332",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf1fbd3de",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdee4042d",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 140.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 129.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 120.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 120.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 111.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 109.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 103.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 102.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 100.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 99.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 98.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 98.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.4
+      }
+    ]
+  },
+  "home_right": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 13375.9,
+    "threads_running_ms": {
+      "RenderThread#3369": 7949.2,
+      "chivetune.debug#3332": 509.1,
+      "Jit thread pool#3341": 319.6,
+      "DefaultDispatch#3357": 227.0,
+      "GrallocUploadTh#4415": 161.2,
+      "DefaultDispatch#3352": 65.7,
+      "DefaultDispatch#3413": 56.4,
+      "DefaultDispatch#3412": 56.3,
+      "PerfDiagnostics#3381": 41.9,
+      "m08 i.ytimg.com#4412": 22.7,
+      "DefaultDispatch#3379": 20.7,
+      ".m08 Dispatcher#4407": 9.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 205,
+        "total_ms": 8497.1,
+        "worst_ms": 117.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf047c826",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf8ede627",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (36) at void r8.tf8.onFrameMetrics",
+        "n": 3,
+        "total_ms": 1.2,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf80eb4aa",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf6217e39",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc13fc361",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xff54fdf3",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc488a8b3",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc9f2525b",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe13274fb",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcaa8119a",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcd0424a6",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf5952408",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "monitor contention with owner GoogleApiHandler (47) at r8.kb2 r8.wfd.a(r8.sdd, r",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=157259000000 id=0xff552b90",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xff552b90",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=152614000000 id=0xf8ede627",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=148405000000 id=0xf6217e39",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc109d530",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 173,
+        "total_ms": 8088.3,
+        "worst_ms": 115.5
+      },
+      {
+        "name": "draw",
+        "n": 173,
+        "total_ms": 8075.1,
+        "worst_ms": 115.4
+      },
+      {
+        "name": "animation",
+        "n": 185,
+        "total_ms": 400.8,
+        "worst_ms": 54.6
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 173,
+        "total_ms": 49.9,
+        "worst_ms": 4.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 3,
+        "total_ms": 1.0,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3395)",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ImeInputStage id=0xff552b90",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xf6217e39",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xf8ede627",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xff54fdf3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf047c826",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc488a8b3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc109d530",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf80eb4aa",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xf8ede627",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf5952408",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf35c7440",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc9f2525b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 20,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcaa8119a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xf6217e39",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc13fc361",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3357)",
+        "n": 3,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe13274fb",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd1c565ad",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd9ef68db",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdaf9dee5",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc376541a",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe0a10356",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xcd0424a6",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 117.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 107.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 105.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 104.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 103.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 100.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 97.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 92.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 89.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 82.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 81.9
+      }
+    ]
+  },
+  "home_row_end": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 23867.3,
+    "threads_running_ms": {
+      "RenderThread#3369": 5338.4,
+      "chivetune.debug#3332": 374.3,
+      "Jit thread pool#3341": 196.3,
+      "GrallocUploadTh#4415": 147.8,
+      "DefaultDispatch#3357": 131.4,
+      "DefaultDispatch#3412": 67.2,
+      "usercontent.com#3398": 53.1,
+      "Profile Saver#3348": 38.2,
+      "PerfDiagnostics#3381": 27.9,
+      ".m08 Dispatcher#4407": 17.9,
+      "DefaultExecutor#3377": 7.0,
+      "HWC release#4863": 3.7
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 182,
+        "total_ms": 6174.2,
+        "worst_ms": 141.0
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (36) at void r8.tf8.onFrameMetrics",
+        "n": 3,
+        "total_ms": 2.2,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfc5b6e1a",
+        "n": 1,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdb16e677",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc7a71dc7",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9038358",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc6919d07",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfbb5ca8e",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xee60b83d",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=195874000000 id=0xcf0e6106",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcf0e6106",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc5a12dce",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe912924c",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcd313ec2",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf0708c25",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf4cde2da",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xec24b26f",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc987f800",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf4f23b9c",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf26031fe",
+        "n": 1,
+        "total_ms": 0.5,
+        "worst_ms": 0.5
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 122,
+        "total_ms": 5821.8,
+        "worst_ms": 140.2
+      },
+      {
+        "name": "draw",
+        "n": 122,
+        "total_ms": 5775.3,
+        "worst_ms": 140.2
+      },
+      {
+        "name": "animation",
+        "n": 132,
+        "total_ms": 348.2,
+        "worst_ms": 45.3
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 122,
+        "total_ms": 96.4,
+        "worst_ms": 31.6
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 3,
+        "total_ms": 2.2,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "ImeInputStage id=0xcf0e6106",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 60,
+        "total_ms": 0.4,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3395)",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3357)",
+        "n": 7,
+        "total_ms": 0.3,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xf7e58f69",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 52,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc7a71dc7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdb16e677",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xee60b83d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe912924c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf3389aa0",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf24915da",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc5a12dce",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xee60b83d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe0475d2e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf9038358",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe585318d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfc5b6e1a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfbb5ca8e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xed17aa6f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf4f23b9c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcd313ec2",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf26031fe",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf48e5e17",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf9b8ace3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 141.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 127.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 114.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 102.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 99.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 97.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 94.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 88.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 84.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 82.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 77.0
+      }
+    ]
+  },
+  "home_up": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 15984.0,
+    "threads_running_ms": {
+      "RenderThread#3369": 7754.9,
+      "chivetune.debug#3332": 715.9,
+      "Jit thread pool#3341": 492.4,
+      "DefaultDispatch#3412": 266.9,
+      "GrallocUploadTh#4415": 165.0,
+      "DefaultDispatch#3352": 147.8,
+      "HeapTaskDaemon#3342": 112.1,
+      "usercontent.com#3398": 109.5,
+      "PerfDiagnostics#3381": 50.3,
+      "DefaultDispatch#3357": 35.8,
+      ".m08 Dispatcher#4407": 18.8,
+      ".m08 Dispatcher#4403": 16.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 224,
+        "total_ms": 8506.6,
+        "worst_ms": 155.6
+      },
+      {
+        "name": "monitor contention with owner GoogleApiHandler (47) at r8.kb2 r8.wfd.a(r8.sdd, r",
+        "n": 2,
+        "total_ms": 43.5,
+        "worst_ms": 43.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd5b48c7c",
+        "n": 1,
+        "total_ms": 6.1,
+        "worst_ms": 6.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4569dd7",
+        "n": 1,
+        "total_ms": 3.6,
+        "worst_ms": 3.6
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=169216000000 id=0xefc36297",
+        "n": 1,
+        "total_ms": 3.3,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdbcb24e8",
+        "n": 1,
+        "total_ms": 2.9,
+        "worst_ms": 2.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe7442ad0",
+        "n": 1,
+        "total_ms": 2.8,
+        "worst_ms": 2.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdf8f6cef",
+        "n": 1,
+        "total_ms": 2.7,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf3618431",
+        "n": 1,
+        "total_ms": 2.7,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xde914cb1",
+        "n": 1,
+        "total_ms": 2.6,
+        "worst_ms": 2.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe0340306",
+        "n": 1,
+        "total_ms": 2.4,
+        "worst_ms": 2.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe22e2436",
+        "n": 1,
+        "total_ms": 2.0,
+        "worst_ms": 2.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe0027b47",
+        "n": 1,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9d7a83f",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xee2adc08",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf9cdc6b0",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd17ed7c0",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd745732d",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcd0a5e0b",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xce3ef0eb",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 176,
+        "total_ms": 7930.2,
+        "worst_ms": 155.3
+      },
+      {
+        "name": "draw",
+        "n": 176,
+        "total_ms": 7918.9,
+        "worst_ms": 155.3
+      },
+      {
+        "name": "animation",
+        "n": 204,
+        "total_ms": 523.0,
+        "worst_ms": 41.7
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 176,
+        "total_ms": 203.5,
+        "worst_ms": 50.6
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3395)",
+        "n": 2,
+        "total_ms": 43.4,
+        "worst_ms": 43.1
+      },
+      {
+        "name": "ImeInputStage id=0xefc36297",
+        "n": 1,
+        "total_ms": 3.2,
+        "worst_ms": 3.2
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xf9d7a83f",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xdbcb24e8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd5b48c7c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe0340306",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd5b48c7c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd17ed7c0",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 28,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xde914cb1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe7442ad0",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcd0a5e0b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd82f53f8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd805ab5f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3412)",
+        "n": 4,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd4569dd7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdbcb24e8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe22e2436",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf9cdc6b0",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf79fead8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd52616e9",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf3618431",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xee2adc08",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe5ca1078",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdedf7239",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 155.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 129.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 112.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 112.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 110.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 109.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 109.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 104.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 103.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 90.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 87.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 84.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.8
+      }
+    ]
+  },
+  "idle_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 10488.3,
+    "threads_running_ms": {
+      "RenderThread#3369": 600.5,
+      "ExoPlayer:Playb#3393": 293.0,
+      "MediaCodec_loop#10135": 151.1,
+      "chivetune.debug#3332": 55.2,
+      "HwBinder:3332_1#10136": 23.3,
+      "PerfDiagnostics#3381": 6.5,
+      "Jit thread pool#3341": 6.4,
+      "GPU completion#4862": 6.3,
+      "DefaultExecutor#3377": 3.2,
+      "DefaultDispatch#9960": 3.2,
+      "DefaultDispatch#7720": 3.2,
+      "DefaultDispatch#9975": 3.0
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 53,
+        "total_ms": 25.9,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "Lock contention on thread list lock (owner tid: 9983)",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "monitor contention with owner DefaultDispatcher-worker-30 (61) at void r8.tw.n0(",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 21,
+        "total_ms": 19.6,
+        "worst_ms": 2.3
+      },
+      {
+        "name": "draw",
+        "n": 21,
+        "total_ms": 18.5,
+        "worst_ms": 2.3
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 21,
+        "total_ms": 6.4,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "animation",
+        "n": 21,
+        "total_ms": 5.6,
+        "worst_ms": 0.5
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 10744.7,
+    "threads_running_ms": {
+      "RenderThread#3369": 978.9,
+      "chivetune.debug#3332": 177.5,
+      "HeapTaskDaemon#3342": 98.2,
+      "Jit thread pool#3341": 57.6,
+      "PerfDiagnostics#3381": 14.1,
+      "ReferenceQueueD#3343": 12.3,
+      "DefaultExecutor#3377": 2.2,
+      "DefaultDispatch#3357": 1.9,
+      "DefaultDispatch#3412": 1.0,
+      "GPU completion#4862": 0.9,
+      ".m08 Dispatcher#4407": 0.4,
+      "at-crash-log#3350": 0.4
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 92,
+        "total_ms": 890.8,
+        "worst_ms": 48.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc2f287d9",
+        "n": 1,
+        "total_ms": 1.9,
+        "worst_ms": 1.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcb1d6879",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeb3642ad",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd3ad1201",
+        "n": 1,
+        "total_ms": 1.5,
+        "worst_ms": 1.5
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf0956fee",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc29ad1c6",
+        "n": 1,
+        "total_ms": 1.4,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfbeb33c7",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfdebce8d",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc162bc5a",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd3c7b697",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeb89c23f",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xff8e07a7",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd4f4d67c",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdf47864a",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc79d41ac",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=292920000000 id=0xc29ad1c6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=290855000000 id=0xe19198ea",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=289498000000 id=0xe2050a0a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=294335000000 id=0xcb1d6879",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 59,
+        "total_ms": 705.2,
+        "worst_ms": 46.0
+      },
+      {
+        "name": "draw",
+        "n": 59,
+        "total_ms": 701.7,
+        "worst_ms": 45.9
+      },
+      {
+        "name": "animation",
+        "n": 71,
+        "total_ms": 182.4,
+        "worst_ms": 23.4
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 59,
+        "total_ms": 16.4,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ImeInputStage id=0xe19198ea",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcb1d6879",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 24,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc2f287d9",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfbeb33c7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc29ad1c6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xeb3642ad",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc162bc5a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xeb89c23f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd3c7b697",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xff8e07a7",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfdebce8d",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd3ad1201",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc29ad1c6",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf0956fee",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf2d09c7e",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe2050a0a",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xca7158ca",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdf47864a",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd4f4d67c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xde103d15",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 12,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe1cbce50",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xff4ecdc2",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc79d41ac",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf94473e1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_idle_playing": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 8478.8,
+    "threads_running_ms": {
+      "ExoPlayer:Playb#3393": 222.1,
+      "RenderThread#3369": 181.7,
+      "MediaCodec_loop#10135": 124.0,
+      "chivetune.debug#3332": 40.2,
+      "Profile Saver#3348": 38.2,
+      "HwBinder:3332_1#10136": 18.0,
+      "DefaultDispatch#9960": 3.1,
+      "Jit thread pool#3341": 2.7,
+      "PerfDiagnostics#3381": 2.5,
+      "DefaultExecutor#3377": 2.4,
+      "DefaultDispatch#9979": 2.2,
+      "DefaultDispatch#9969": 2.1
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 42,
+        "total_ms": 20.3,
+        "worst_ms": 1.6
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 17,
+        "total_ms": 15.7,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "draw",
+        "n": 17,
+        "total_ms": 14.8,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 17,
+        "total_ms": 4.9,
+        "worst_ms": 0.5
+      },
+      {
+        "name": "animation",
+        "n": 17,
+        "total_ms": 4.0,
+        "worst_ms": 0.3
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "library_right": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 6561.7,
+    "threads_running_ms": {
+      "chivetune.debug#3332": 16.3,
+      ".m08 TaskRunner#3405": 1.9,
+      "DefaultDispatch#3357": 1.7,
+      ".m08 TaskRunner#3508": 1.4,
+      "DefaultExecutor#3377": 1.1,
+      ".m08 TaskRunner#3388": 0.9,
+      ".m08 TaskRunner#3406": 0.9,
+      ".m08 TaskRunner#7307": 0.6,
+      "DefaultDispatch#3412": 0.3,
+      "pool.vercel.app#3376": 0.3,
+      "pool.vercel.app#3387": 0.3,
+      "at-crash-log#3350": 0.2
+    },
+    "main_top_level": [
+      {
+        "name": "ViewPostImeInputStage id=0xc86fe261",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe3f9417e",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdfd03302",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdf5dac69",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd0a2a972",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdfaec981",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=303993000000 id=0xc86fe261",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=301955000000 id=0xdf5dac69",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "n": 13,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=304670000000 id=0xdfd03302",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=302647000000 id=0xe3f9417e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=305349000000 id=0xd0a2a972",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeaa4f4b3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=303310000000 id=0xdfaec981",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=301955000000 id=0xeff23a80",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=303993000000 id=0xd7ea28e1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=303310000000 id=0xc6c28cfc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd7ea28e1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=304670000000 id=0xeaa4f4b3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=305349000000 id=0xd9ff0ac8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "ImeInputStage id=0xdf5dac69",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc86fe261",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdfd03302",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe3f9417e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd0a2a972",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdfaec981",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xeff23a80",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd7ea28e1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 12,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xeb7b3d3c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xeaa4f4b3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc6c28cfc",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd9ff0ac8",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 12,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc86fe261",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdfd03302",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdf5dac69",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xe3f9417e",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd0a2a972",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xdfaec981",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeaa4f4b3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeff23a80",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd7ea28e1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xd9ff0ac8",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xc6c28cfc",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xeb7b3d3c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xdfaec981",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xc86fe261",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xdfd03302",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xd0a2a972",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": []
+  },
+  "open_page": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 16969.1,
+    "threads_running_ms": {
+      "RenderThread#3369": 949.0,
+      "chivetune.debug#3332": 75.4,
+      "Jit thread pool#3341": 74.6,
+      "Profile Saver#3348": 38.0,
+      "Binder:3332_5#3762": 14.6,
+      "DefaultExecutor#3377": 11.1,
+      "PerfDiagnostics#3381": 8.1,
+      "hwuiTask0#3407": 3.8,
+      "DefaultDispatch#7714": 3.7,
+      "DefaultDispatch#7720": 3.6,
+      "GPU completion#4862": 1.2,
+      "hwuiTask1#3408": 0.8
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 92,
+        "total_ms": 889.7,
+        "worst_ms": 97.9
+      },
+      {
+        "name": "activityResume",
+        "n": 1,
+        "total_ms": 0.4,
+        "worst_ms": 0.4
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=456687000000 id=0xf51ac0ba",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=460091000000 id=0xe879f14f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=458729000000 id=0xd989099f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=460091000000 id=0xd6bf91c6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=458729000000 id=0xf4754674",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455978000000 id=0xea5c4c2c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=459418000000 id=0xd062ec14",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=458054000000 id=0xfea00442",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=460786000000 id=0xf727c68c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=457368000000 id=0xccf04141",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x101 eventTimeNano=461461000000 id=0xdc47c3d7",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=456687000000 id=0xc6d7527f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x101 eventTimeNano=461461000000 id=0xfe598c2e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=457368000000 id=0xf02c71e3",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=460786000000 id=0xdcfa9f9e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=458054000000 id=0xd00320c4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=455978000000 id=0xd274f206",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "processInputEventForCompatibility",
+        "n": 18,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 44,
+        "total_ms": 876.5,
+        "worst_ms": 97.7
+      },
+      {
+        "name": "draw",
+        "n": 44,
+        "total_ms": 829.2,
+        "worst_ms": 97.5
+      },
+      {
+        "name": "dispatchApplyInsets",
+        "n": 4,
+        "total_ms": 44.5,
+        "worst_ms": 44.1
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 44,
+        "total_ms": 12.0,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "insets_animation",
+        "n": 11,
+        "total_ms": 6.8,
+        "worst_ms": 3.3
+      },
+      {
+        "name": "animation",
+        "n": 13,
+        "total_ms": 5.1,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "ImeInputStage id=0xe879f14f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd989099f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf51ac0ba",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd6bf91c6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf4754674",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xea5c4c2c",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd062ec14",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfea00442",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 18,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf727c68c",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xccf04141",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3377)",
+        "n": 2,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdc47c3d7",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "NativePreImeInputStage id=0xf51ac0ba",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc6d7527f",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "measure",
+        "n": 8,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf02c71e3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xfe598c2e",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdcfa9f9e",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd274f206",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3762)",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd00320c4",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe1dc81d7",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "layout",
+        "n": 4,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 97.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 93.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 92.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 89.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 79.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 63.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 55.3
+      }
+    ]
+  },
+  "rail_toggle": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 46172.2,
+    "threads_running_ms": {
+      "RenderThread#3369": 10276.9,
+      "chivetune.debug#3332": 904.4,
+      "Jit thread pool#3341": 613.6,
+      "Profile Saver#3348": 70.7,
+      "PerfDiagnostics#3381": 68.4,
+      "HeapTaskDaemon#3342": 51.5,
+      "DefaultDispatch#3357": 34.0,
+      "GrallocUploadTh#4415": 16.0,
+      "DefaultExecutor#3377": 12.9,
+      "GPU completion#4862": 8.6,
+      "usercontent.com#3398": 7.1,
+      "DefaultDispatch#3412": 6.6
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 358,
+        "total_ms": 12941.6,
+        "worst_ms": 136.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xca1086c2",
+        "n": 1,
+        "total_ms": 2.7,
+        "worst_ms": 2.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfd50288b",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd7fe687e",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc84e7900",
+        "n": 1,
+        "total_ms": 1.7,
+        "worst_ms": 1.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfb2aaae8",
+        "n": 1,
+        "total_ms": 1.3,
+        "worst_ms": 1.3
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe2f09f8d",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe8a87abc",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xec573d99",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf3f29514",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf2dc082f",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xce9c2290",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xed345917",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfbe5880e",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcecdca33",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc102a982",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd013831b",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xee0fc381",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf7783161",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf5b9b1ea",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 277,
+        "total_ms": 12083.2,
+        "worst_ms": 136.6
+      },
+      {
+        "name": "draw",
+        "n": 277,
+        "total_ms": 12041.5,
+        "worst_ms": 136.6
+      },
+      {
+        "name": "animation",
+        "n": 278,
+        "total_ms": 804.3,
+        "worst_ms": 64.4
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 277,
+        "total_ms": 239.5,
+        "worst_ms": 54.9
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 90,
+        "total_ms": 0.2,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe40cba7d",
+        "n": 1,
+        "total_ms": 0.2,
+        "worst_ms": 0.2
+      },
+      {
+        "name": "ImeInputStage id=0xe8a87abc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 45,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xea05b9bc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf5b9b1ea",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe2f09f8d",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd16a5b60",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdc88b3a4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc8e81e26",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf2dc082f",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xce9c2290",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfb2aaae8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xe0101ee8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xec573d99",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcecdca33",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd013831b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf3f29514",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc172ef53",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xee0fc381",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe0101ee8",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd79e4c85",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe34b3d39",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ViewPreImeInputStage id=0xe8a87abc",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfc174c4b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfee06bd4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 136.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 130.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 123.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 116.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 107.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 102.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 96.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 94.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 92.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 91.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 85.2
+      }
+    ]
+  },
+  "settings_down": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 11943.4,
+    "threads_running_ms": {
+      "RenderThread#3369": 3604.1,
+      "Jit thread pool#3341": 1150.8,
+      "chivetune.debug#3332": 913.3,
+      "HeapTaskDaemon#3342": 86.0,
+      "Profile Saver#3348": 53.8,
+      "PerfDiagnostics#3381": 33.9,
+      "ReferenceQueueD#3343": 20.5,
+      "DefaultExecutor#3377": 6.9,
+      "DefaultDispatch#7646": 4.8,
+      "DefaultDispatch#7639": 4.6,
+      "DefaultDispatch#7643": 4.0,
+      "ExoPlayer:Simpl#7799": 3.7
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 238,
+        "total_ms": 4672.9,
+        "worst_ms": 129.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf4bf4dd6",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe27a6eac",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf1b2cb49",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc6b99212",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc0a9b46b",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd9a8efb4",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xcfbe4c7d",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc35beb49",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe1c56576",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdc5736a9",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdd0b0a93",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc1ee82e1",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe7e8258d",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "Lock contention on thread suspend count lock (owner tid: 3341)",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=337802000000 id=0xf4bf4dd6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=333562000000 id=0xc35beb49",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=336932000000 id=0xf1b2cb49",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=336127000000 id=0xdadb5261",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "deliverInputEvent src=0x201 eventTimeNano=336127000000 id=0xc6b99212",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 153,
+        "total_ms": 4060.2,
+        "worst_ms": 129.5
+      },
+      {
+        "name": "draw",
+        "n": 153,
+        "total_ms": 4052.9,
+        "worst_ms": 129.4
+      },
+      {
+        "name": "animation",
+        "n": 212,
+        "total_ms": 606.2,
+        "worst_ms": 36.0
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 153,
+        "total_ms": 349.4,
+        "worst_ms": 55.4
+      },
+      {
+        "name": "computePalette",
+        "n": 130,
+        "total_ms": 0.6,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on Jit code cache (owner tid: 3341)",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "FullSuspendCheck",
+        "n": 1,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "ImeInputStage id=0xf4bf4dd6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on thread suspend count lock (owner tid: 3342)",
+        "n": 2,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 24,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc35beb49",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xd9a8efb4",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc6b99212",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe1c56576",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdc5736a9",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe27a6eac",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf1b2cb49",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc0a9b46b",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc1ee82e1",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdd0b0a93",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcfbe4c7d",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xc4be29b3",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdadb5261",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe7e8258d",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xcebacf1f",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf4f004df",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf60aa9a6",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe19dca30",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf474a0fa",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe0fcf9a8",
+        "n": 1,
+        "total_ms": 0.0,
+        "worst_ms": 0.0
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 129.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 105.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 89.3
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 80.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 69.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 68.6
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 65.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 63.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 60.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 60.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 59.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 57.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 57.1
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 56.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 56.5
+      }
+    ]
+  },
+  "tab_switch": {
+    "process": "moe.rukamori.archivetune.debug",
+    "trace_ms": 67737.5,
+    "threads_running_ms": {
+      "RenderThread#3369": 4745.6,
+      "chivetune.debug#3332": 794.8,
+      "Jit thread pool#3341": 623.4,
+      "HeapTaskDaemon#3342": 123.8,
+      "Profile Saver#3348": 61.1,
+      "ReferenceQueueD#3343": 46.9,
+      "PerfDiagnostics#3381": 34.2,
+      "DefaultExecutor#3377": 22.8,
+      "DefaultDispatch#7720": 12.5,
+      "GPU completion#4862": 12.5,
+      "DefaultDispatch#7714": 6.2,
+      "hwuiTask0#3407": 2.3
+    },
+    "main_top_level": [
+      {
+        "name": "Choreographer#doFrame",
+        "n": 313,
+        "total_ms": 6144.6,
+        "worst_ms": 282.0
+      },
+      {
+        "name": "monitor contention with owner PerfDiagnostics (36) at void r8.tf8.onFrameMetrics",
+        "n": 2,
+        "total_ms": 34.8,
+        "worst_ms": 34.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf68742fa",
+        "n": 1,
+        "total_ms": 9.4,
+        "worst_ms": 9.4
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xc356e9af",
+        "n": 1,
+        "total_ms": 5.8,
+        "worst_ms": 5.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd26b0740",
+        "n": 1,
+        "total_ms": 4.9,
+        "worst_ms": 4.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe0e85488",
+        "n": 1,
+        "total_ms": 1.8,
+        "worst_ms": 1.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd463b230",
+        "n": 1,
+        "total_ms": 1.6,
+        "worst_ms": 1.6
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf50a029c",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf2d2d271",
+        "n": 1,
+        "total_ms": 1.2,
+        "worst_ms": 1.2
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xda25d710",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xfc86a7dd",
+        "n": 1,
+        "total_ms": 1.1,
+        "worst_ms": 1.1
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xeb8f3b93",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xe438b5eb",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd40d69da",
+        "n": 1,
+        "total_ms": 1.0,
+        "worst_ms": 1.0
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd69df121",
+        "n": 1,
+        "total_ms": 0.9,
+        "worst_ms": 0.9
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xd00d7e72",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xf501ee30",
+        "n": 1,
+        "total_ms": 0.8,
+        "worst_ms": 0.8
+      },
+      {
+        "name": "monitor contention with owner kotlinx.coroutines.DefaultExecutor (34) at boolean",
+        "n": 3,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "ViewPostImeInputStage id=0xdf602f07",
+        "n": 1,
+        "total_ms": 0.7,
+        "worst_ms": 0.7
+      },
+      {
+        "name": "activityPause",
+        "n": 2,
+        "total_ms": 0.7,
+        "worst_ms": 0.4
+      }
+    ],
+    "main_nested": [
+      {
+        "name": "traversal",
+        "n": 172,
+        "total_ms": 5622.3,
+        "worst_ms": 281.4
+      },
+      {
+        "name": "draw",
+        "n": 172,
+        "total_ms": 5412.2,
+        "worst_ms": 281.4
+      },
+      {
+        "name": "animation",
+        "n": 151,
+        "total_ms": 467.4,
+        "worst_ms": 35.2
+      },
+      {
+        "name": "Record View#draw()",
+        "n": 172,
+        "total_ms": 462.1,
+        "worst_ms": 104.0
+      },
+      {
+        "name": "insets_animation",
+        "n": 16,
+        "total_ms": 48.2,
+        "worst_ms": 38.5
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3381)",
+        "n": 2,
+        "total_ms": 34.8,
+        "worst_ms": 34.6
+      },
+      {
+        "name": "dispatchApplyInsets",
+        "n": 8,
+        "total_ms": 4.5,
+        "worst_ms": 1.4
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 3377)",
+        "n": 5,
+        "total_ms": 0.7,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "FullSuspendCheck",
+        "n": 1,
+        "total_ms": 0.6,
+        "worst_ms": 0.6
+      },
+      {
+        "name": "preDispatchToUnhandledKeyManager",
+        "n": 114,
+        "total_ms": 0.3,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "Lock contention on thread suspend count lock (owner tid: 3342)",
+        "n": 2,
+        "total_ms": 0.3,
+        "worst_ms": 0.3
+      },
+      {
+        "name": "layout",
+        "n": 9,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "UnhandledKeyEvent dispatch",
+        "n": 49,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xf28b5b4a",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xc66f792b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe0c27502",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xf854ddd5",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "measure",
+        "n": 17,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xd4df8a7e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "Lock contention on a monitor lock (owner tid: 7714)",
+        "n": 3,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xe7d46303",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcbb6c380",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe9294339",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe7e60cb6",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xdece312e",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "computePalette",
+        "n": 18,
+        "total_ms": 0.1,
+        "worst_ms": 0.0
+      },
+      {
+        "name": "ImeInputStage id=0xdc0f3318",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xcc2bc2f1",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xfc86a7dd",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      },
+      {
+        "name": "ImeInputStage id=0xe6d17f1b",
+        "n": 1,
+        "total_ms": 0.1,
+        "worst_ms": 0.1
+      }
+    ],
+    "main_over_50ms": [
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 282.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 240.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 160.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 140.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 138.2
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 135.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 125.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 123.7
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 95.0
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.5
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 86.4
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 83.9
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 82.8
+      },
+      {
+        "name": "Choreographer#doFrame",
+        "ms": 81.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+--------- beginning of main
+--------- beginning of system
+12-13 15:45:06.361  3332  3332 I TvPerf  : key=20 us=1465 handled=true focus=rr
+12-13 15:45:07.423  3332  3332 I TvPerf  : key=20 us=1354 handled=true focus=rr
+12-13 15:45:08.525  3332  3332 I TvPerf  : key=20 us=1316 handled=true focus=rr
+12-13 15:45:09.615  3332  3332 I TvPerf  : key=20 us=1354 handled=true focus=rr
+12-13 15:45:10.611  3332  3332 I TvPerf  : key=20 us=1350 handled=true focus=rr
+12-13 15:45:11.744  3332  3332 I TvPerf  : key=20 us=1212 handled=true focus=rr
+12-13 15:45:12.841  3332  3332 I TvPerf  : key=20 us=1327 handled=true focus=rr
+12-13 15:45:13.919  3332  3332 I TvPerf  : key=20 us=1109 handled=true focus=rr
+12-13 15:45:14.932  3332  3332 I TvPerf  : key=19 us=1542 handled=true focus=rr
+12-13 15:45:16.065  3332  3332 I TvPerf  : key=19 us=1247 handled=true focus=rr
+12-13 15:45:17.236  3332  3332 I TvPerf  : key=19 us=2145 handled=true focus=rr
+12-13 15:45:18.342  3332  3332 I TvPerf  : key=19 us=1283 handled=true focus=rr
+12-13 15:45:19.355  3332  3332 I TvPerf  : key=19 us=1861 handled=true focus=rr
+12-13 15:45:20.440  3332  3332 I TvPerf  : key=19 us=1017 handled=true focus=rr
+12-13 15:45:21.424  3332  3332 I TvPerf  : key=19 us=1584 handled=true focus=rr
+12-13 15:45:22.495  3332  3332 I TvPerf  : key=19 us=1247 handled=true focus=rr

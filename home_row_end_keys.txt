@@ -1,0 +1,32 @@
+--------- beginning of main
+--------- beginning of system
+12-13 15:38:45.524  3332  3332 I TvPerf  : key=22 us=614 handled=true focus=rr
+12-13 15:38:46.716  3332  3332 I TvPerf  : key=22 us=942 handled=true focus=rr
+12-13 15:38:47.679  3332  3332 I TvPerf  : key=22 us=897 handled=true focus=rr
+12-13 15:38:48.854  3332  3332 I TvPerf  : key=22 us=937 handled=true focus=rr
+12-13 15:38:50.029  3332  3332 I TvPerf  : key=22 us=1099 handled=true focus=rr
+12-13 15:38:50.917  3332  3332 I TvPerf  : key=22 us=921 handled=true focus=rr
+12-13 15:38:51.716  3332  3332 I TvPerf  : key=22 us=1009 handled=true focus=rr
+12-13 15:38:52.870  3332  3332 I TvPerf  : key=22 us=1796 handled=true focus=rr
+12-13 15:38:53.616  3332  3332 I TvPerf  : key=22 us=344 handled=false focus=rr
+12-13 15:38:54.229  3332  3332 I TvPerf  : key=22 us=413 handled=false focus=rr
+12-13 15:38:54.826  3332  3332 I TvPerf  : key=22 us=337 handled=false focus=rr
+12-13 15:38:55.443  3332  3332 I TvPerf  : key=22 us=414 handled=false focus=rr
+12-13 15:38:56.035  3332  3332 I TvPerf  : key=22 us=247 handled=false focus=rr
+12-13 15:38:56.649  3332  3332 I TvPerf  : key=22 us=326 handled=false focus=rr
+12-13 15:38:57.236  3332  3332 I TvPerf  : key=22 us=238 handled=false focus=rr
+12-13 15:38:57.853  3332  3332 I TvPerf  : key=22 us=610 handled=false focus=rr
+12-13 15:38:58.442  3332  3332 I TvPerf  : key=22 us=228 handled=false focus=rr
+12-13 15:38:59.047  3332  3332 I TvPerf  : key=22 us=318 handled=false focus=rr
+12-13 15:38:59.653  3332  3332 I TvPerf  : key=22 us=295 handled=false focus=rr
+12-13 15:39:00.253  3332  3332 I TvPerf  : key=22 us=423 handled=false focus=rr
+12-13 15:39:00.859  3332  3332 I TvPerf  : key=22 us=263 handled=false focus=rr
+12-13 15:39:01.468  3332  3332 I TvPerf  : key=22 us=382 handled=false focus=rr
+12-13 15:39:02.057  3332  3332 I TvPerf  : key=22 us=219 handled=false focus=rr
+12-13 15:39:02.675  3332  3332 I TvPerf  : key=22 us=410 handled=false focus=rr
+12-13 15:39:03.273  3332  3332 I TvPerf  : key=22 us=357 handled=false focus=rr
+12-13 15:39:03.890  3332  3332 I TvPerf  : key=22 us=346 handled=false focus=rr
+12-13 15:39:04.478  3332  3332 I TvPerf  : key=22 us=254 handled=false focus=rr
+12-13 15:39:05.095  3332  3332 I TvPerf  : key=22 us=293 handled=false focus=rr
+12-13 15:39:05.687  3332  3332 I TvPerf  : key=22 us=215 handled=false focus=rr
+12-13 15:39:06.305  3332  3332 I TvPerf  : key=22 us=223 handled=false focus=rr
