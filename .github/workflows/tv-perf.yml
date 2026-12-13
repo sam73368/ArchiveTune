@@ -38,6 +38,9 @@ jobs:
             exit 1
           }
           cp "$(find app/build/outputs/apk -name '*.apk' -path '*ebug*' | head -n 1)" perf.apk
+          mkdir -p perf-out
+          unzip -l perf.apk | grep -i dexopt > perf-out/apk_dexopt.txt || echo "no dexopt profile in the APK" > perf-out/apk_dexopt.txt
+          while IFS= read -r line; do echo "::notice::${line}"; done < perf-out/apk_dexopt.txt
         env:
           PULL_REQUEST: "true"
           FORK_OPTIMIZED_BUILD: "true"
