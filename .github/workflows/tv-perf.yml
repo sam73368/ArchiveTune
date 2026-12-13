@@ -114,6 +114,7 @@ jobs:
           git add -A
           git commit -m "perf ${GITHUB_SHA}" || true
           git push -f origin "HEAD:refs/heads/results-${GITHUB_REF_NAME}"
+          git checkout -qf "${GITHUB_SHA}"
 
       - name: Upload traces
         if: always()
