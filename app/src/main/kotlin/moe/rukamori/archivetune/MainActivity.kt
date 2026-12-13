@@ -687,7 +687,7 @@ class MainActivity : ComponentActivity() {
         val startNanos = System.nanoTime()
         val handled = super.dispatchKeyEvent(event)
         val micros = (System.nanoTime() - startNanos) / 1_000L
-        android.util.Log.i("TvPerf", "key=${event.keyCode} us=$micros")
+        android.util.Log.i("TvPerf", "key=${event.keyCode} us=$micros handled=$handled focus=${currentFocus?.javaClass?.simpleName}")
         return handled
     }
 

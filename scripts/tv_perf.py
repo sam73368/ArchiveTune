@@ -134,7 +134,11 @@ def key_times(text):
     values = [int(m) / 1000.0 for m in re.findall(r"TvPerf.*?us=(\d+)", text)]
     if not values:
         return {}
+    focus_views = sorted(set(re.findall(r"focus=(\S+)", text)))
+    unhandled = len(re.findall(r"handled=false", text))
     return {
+        "focus_views": focus_views,
+        "unhandled": unhandled,
         "count": len(values),
         "p50": round(statistics.median(values), 2),
         "p90": round(percentile(values, 0.9), 2),
@@ -162,9 +166,10 @@ def focused_node():
 def start_trace(name):
     out = sh(
         f"perfetto --background -o /data/misc/perfetto-traces/{name}.pftrace -b 160mb -t 120s "
-        f"sched freq gfx view input am wm dalvik -a {PKG}"
+        f"sched freq gfx view input am wm dalvik -a {PKG} 2>&1"
     )
-    match = re.search(r"(\d+)", out or "")
+    log(f"[trace {name}] {(out or '').strip()[:300]}")
+    match = re.search(r"^\s*(\d+)\s*$", out or "", re.M)
     return match.group(1) if match else None
 
 
@@ -199,11 +204,21 @@ def scenario(name, action):
         "phases": parse_framestats(gfx),
         "keys": key_times(logs),
         "focus": focused_node(),
-        "window_focus": (re.search(r"mCurrentFocus=.*", sh("dumpsys window windows | grep mCurrentFocus")) or [""])[0][:160],
+        "window_focus": (re.search(r"mCurrentFocus=.*", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedWindow'")) or [""])[0][:160],
     }
     results[name] = entry
+    if entry["focus"] is None:
+        open(os.path.join(OUT, f"{name}_viewtree.txt"), "w").write(sh("dumpsys activity top"))
     screenshot(name)
     log(f"[{name}] {json.dumps(entry)}")
+
+
+def rail_toggles():
+    for attempt in range(5):
+        press("KEYCODE_DPAD_LEFT", 8, "0.05")
+        time.sleep(1.2)
+        press("KEYCODE_DPAD_RIGHT")
+        time.sleep(1.2)
 
 
 def dismiss_dialogs():
@@ -261,14 +276,6 @@ go_rail(3)
 press("KEYCODE_DPAD_RIGHT")
 time.sleep(2)
 scenario("settings_down", lambda: press("KEYCODE_DPAD_DOWN", 12))
-
-
-def rail_toggles():
-    for attempt in range(5):
-        press("KEYCODE_DPAD_LEFT", 8, "0.05")
-        time.sleep(1.2)
-        press("KEYCODE_DPAD_RIGHT")
-        time.sleep(1.2)
 
 
 def tab_switches():
