@@ -29,6 +29,10 @@ class PoTokenGenerator {
             Timber.tag(TAG).d("WebView not available: supported=$webViewSupported, badImpl=$webViewBadImpl")
             return null
         }
+        if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) {
+            Timber.tag(TAG).d("Skipping the WebView poToken on TV")
+            return null
+        }
 
         return try {
             Timber.tag(TAG).d("Calling runBlocking to generate poToken (timeout=${POTOKEN_TIMEOUT_MS}ms)...")

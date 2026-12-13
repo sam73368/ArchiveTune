@@ -7287,8 +7287,11 @@ Work Log:
 - The 3 s freeze: a 617 ms draw, then a NativeAlloc GC of 2.28 s (blocking), during which a main-thread coroutine resumed after `delay` took 1674 ms, the D-pad key waited 2.2 s and ExoPlayer did not feed the audio sink for up to 980 ms. The young GCs around it freed 30-49 MB of large objects (about 245 KB each) within 2 s, and the log shows Ktor's `ByteChannel.awaitContent` resuming on `Dispatchers.Main.immediate`: the artist view models call `YouTube` from `viewModelScope`, so every browse response (artist page, inline carousels, album pages, MusicBrainz kinds) was read and decoded on the main thread. Core (`sam73368/core` branch `v18-merge`, `9e35870`): `YouTube` now runs every call on `Dispatchers.IO` through a private member `runCatchingCancellable`; the one non-local `return` inside such a block (`getMediaInfo`) became `getOrThrow()`. Gitlink bumped.
 - Song start: pressing play took 766 ms inside `dispatchKeyEvent` (MusicService player listeners run synchronously on the main thread) and an ExoPlayer listener flush took 630 ms at startup. The widget updater (Glance id lookups on the main thread at every state change) is skipped on TV; the harness now profiles two song changes (`profile_next_song_*`) to find the rest.
 - Performance test mode: developer options switch (FR "Mode test performances"), `SharedPreferences`-backed, applied at the next start through a `Recomposer` with `MotionDurationScale` 0.
+- First CI round green (core change compiles). Emulator profile of two song changes: about 280 ms of main-thread CPU per change, with GC at 11 % of the process. Of the main thread, about 10 % was the diagnostics' own `Looper` message logging (`DispatchedContinuation.toString` / `SuspendLambda.toString` reading debug metadata), 6-8 % the Echo resolver's WebView PoToken and BotGuard requests, 5 % Media3 notification updates, 6 % composition.
+- `PerfDiagnostics`: the looper message printer is replaced by a stall sampler (tick every 100 ms, stall at 150 ms, up to 4 stack samples). The nightly keeps the TV build's R8 mapping as an artifact for retracing.
+- Echo's per-session WebView PoToken is skipped on TV: the Fire TV logs show it timing out after 8 s at every song start (current and prefetched song), after which Echo used its fallback chain anyway.
 - Nothing compiled locally; not run on a Fire TV.
 
 Stage Summary:
-- Pending CI.
+- Pending CI for the second round.
 

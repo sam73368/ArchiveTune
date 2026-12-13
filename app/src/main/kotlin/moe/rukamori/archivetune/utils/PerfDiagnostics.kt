@@ -18,7 +18,6 @@ import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
-import android.util.Printer
 import android.view.FrameMetrics
 import android.view.Window
 import android.view.WindowManager
@@ -35,9 +34,14 @@ import java.util.Locale
 
 object PerfDiagnostics {
     private const val SLOW_FRAME_MS = 50.0
-    private const val LONG_MESSAGE_MS = 48L
+    private const val STALL_TICK_MS = 100L
+    private const val STALL_POLL_MS = 40L
+    private const val STALL_THRESHOLD_MS = 150L
+    private const val STALL_SAMPLE_MS = 250L
+    private const val STALL_SAMPLES = 4
+    private const val STALL_FRAMES = 16
     private const val SLOW_FRAME_LIMIT = 200
-    private const val LONG_MESSAGE_LIMIT = 150
+    private const val STALL_LIMIT = 60
     private const val KEY_LIMIT = 300
     private const val ROUTE_LIMIT = 100
     private const val LOGCAT_LINES = 4000
@@ -47,7 +51,7 @@ object PerfDiagnostics {
     private val startedAt = SystemClock.elapsedRealtime()
     private val histogram = LongArray(frameBucketsMs.size + 1)
     private val slowFrames = ArrayDeque<String>()
-    private val longMessages = ArrayDeque<String>()
+    private val stalls = ArrayDeque<String>()
     private val keys = ArrayDeque<String>()
     private val routes = ArrayDeque<String>()
 
@@ -59,26 +63,49 @@ object PerfDiagnostics {
     private var keyCount = 0L
     private var keyTotalUs = 0L
     private var keyMaxUs = 0L
-    private var longMessageCount = 0L
-    private var longFrameMessageCount = 0L
+    private var stallCount = 0L
+    private var stallTotalMs = 0L
     private var lastKeyAt = 0L
     private var lastKeyCode = 0
-    private var dispatchStartedAt = 0L
-    private var dispatchLine: String? = null
     private var frameThread: HandlerThread? = null
+    private var watcherHandler: Handler? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val stallSamples = ArrayList<String>()
+    private var lastSampleAt = 0L
+
+    @Volatile
+    private var tickPostedAt = 0L
+
+    @Volatile
+    private var tickPending = false
     private var frameListener: Any? = null
     private var observedWindow: Window? = null
 
-    private val messagePrinter =
-        Printer { line ->
-            if (line.startsWith(">")) {
-                dispatchStartedAt = SystemClock.uptimeMillis()
-                dispatchLine = line
-            } else if (line.startsWith("<")) {
-                val duration = SystemClock.uptimeMillis() - dispatchStartedAt
-                val started = dispatchLine
-                dispatchLine = null
-                if (started != null && duration >= LONG_MESSAGE_MS) recordLongMessage(duration, started)
+    private val mainTick =
+        Runnable {
+            val waited = SystemClock.uptimeMillis() - tickPostedAt
+            tickPending = false
+            if (waited >= STALL_THRESHOLD_MS) watcherHandler?.post { finishStall(waited) }
+        }
+
+    private val stallWatch =
+        object : Runnable {
+            override fun run() {
+                val handler = watcherHandler ?: return
+                val now = SystemClock.uptimeMillis()
+                if (!tickPending) {
+                    tickPending = true
+                    tickPostedAt = now
+                    mainHandler.post(mainTick)
+                    handler.postDelayed(this, STALL_TICK_MS)
+                    return
+                }
+                val waited = now - tickPostedAt
+                if (waited >= STALL_THRESHOLD_MS && now - lastSampleAt >= STALL_SAMPLE_MS && stallSamples.size < STALL_SAMPLES) {
+                    lastSampleAt = now
+                    stallSamples.add("  +${waited}ms ${sampleMainStack()}")
+                }
+                handler.postDelayed(this, STALL_POLL_MS)
             }
         }
 
@@ -97,7 +124,10 @@ object PerfDiagnostics {
         frameThread = thread
         frameListener = listener
         observedWindow = window
-        Looper.getMainLooper().setMessageLogging(messagePrinter)
+        val handler = Handler(thread.looper)
+        watcherHandler = handler
+        tickPending = false
+        handler.post(stallWatch)
     }
 
     fun stop(owner: Window? = null) {
@@ -107,11 +137,13 @@ object PerfDiagnostics {
         if (window != null && listener != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             runCatching { window.removeOnFrameMetricsAvailableListener(listener as Window.OnFrameMetricsAvailableListener) }
         }
+        watcherHandler?.removeCallbacksAndMessages(null)
+        watcherHandler = null
+        mainHandler.removeCallbacks(mainTick)
         frameThread?.quitSafely()
         frameThread = null
         frameListener = null
         observedWindow = null
-        Looper.getMainLooper().setMessageLogging(null)
     }
 
     fun recordKey(
@@ -189,19 +221,32 @@ object PerfDiagnostics {
             " dropped=$dropped ($sinceKey) route=$currentRoute"
     }
 
-    private fun recordLongMessage(
-        durationMs: Long,
-        line: String,
-    ) {
+    private fun finishStall(waitedMs: Long) {
         val now = SystemClock.elapsedRealtime()
-        val isFrame = line.contains("Choreographer")
+        val samples = stallSamples.toList()
+        stallSamples.clear()
+        lastSampleAt = 0L
         synchronized(lock) {
-            longMessageCount++
-            if (isFrame) longFrameMessageCount++
-            longMessages.addLast("${seconds(now)} ${durationMs}ms route=$currentRoute ${line.removePrefix(">>>>> Dispatching to ").take(180)}")
-            while (longMessages.size > LONG_MESSAGE_LIMIT) longMessages.removeFirst()
+            stallCount++
+            stallTotalMs += waitedMs
+            stalls.addLast(
+                buildString {
+                    append("${seconds(now)} ${waitedMs}ms route=$currentRoute")
+                    samples.forEach { sample -> append('\n').append(sample) }
+                },
+            )
+            while (stalls.size > STALL_LIMIT) stalls.removeFirst()
         }
     }
+
+    private fun sampleMainStack(): String =
+        runCatching {
+            Looper
+                .getMainLooper()
+                .thread.stackTrace
+                .take(STALL_FRAMES)
+                .joinToString(" < ") { frame -> "${frame.className}.${frame.methodName}:${frame.lineNumber}" }
+        }.getOrElse { error -> "stack unavailable: ${error.javaClass.simpleName}" }
 
     private fun seconds(now: Long): String = "%.1fs".format(Locale.US, (now - startedAt) / 1000.0)
 
@@ -341,9 +386,9 @@ object PerfDiagnostics {
             appendLine("== Slow frames (>= ${SLOW_FRAME_MS.toInt()}ms, last $SLOW_FRAME_LIMIT) ==")
             slowFrames.forEach { appendLine(it) }
             appendLine()
-            appendLine("== Long main thread messages (>= ${LONG_MESSAGE_MS}ms, last $LONG_MESSAGE_LIMIT) ==")
-            appendLine("Total: $longMessageCount, of which frames: $longFrameMessageCount")
-            longMessages.forEach { appendLine(it) }
+            appendLine("== Main thread stalls (>= ${STALL_THRESHOLD_MS}ms, stack samples every ${STALL_SAMPLE_MS}ms, last $STALL_LIMIT) ==")
+            appendLine("Total: $stallCount, ${stallTotalMs}ms")
+            stalls.forEach { appendLine(it) }
             appendLine()
             appendLine("== Screens (last $ROUTE_LIMIT) ==")
             routes.forEach { appendLine(it) }

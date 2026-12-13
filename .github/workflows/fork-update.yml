@@ -121,6 +121,15 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+      - name: Keep the TV build's R8 mapping
+        if: ${{ contains(matrix.artifact, '-tv-') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}-mapping
+          path: app/build/outputs/mapping/**/mapping.txt
+          if-no-files-found: warn
+          retention-days: 14
+
   release:
     needs: build
     runs-on: ubuntu-latest
