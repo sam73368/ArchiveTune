@@ -7296,3 +7296,21 @@ Stage Summary:
 - Builds green (`48eddb0`, `87d89e7`); the nightly carries every change and the TV mapping artifact is published.
 - Expected on the Fire TV: no main-thread JSON decoding when pages open, no continuous redraw while albums load, less work at each song start, and diagnostics that no longer slow the main thread and show the code of every stall. To confirm with Samy's next logs file.
 
+---
+Task ID: LITE-54
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Samy: "much better"; navigation is less fluid on the player page with lyrics while a song plays, but very fluid on home and album pages with music playing. Asked what I think and whether I see another problem.
+
+Work Log:
+- Diagnostic of 15:35 (after LITE-53): keys average 2.8 ms (worst 42 ms); the main-thread stalls are almost all at startup (service creation, the first media notification and its artwork parcel, first composition of home); only a few 150-300 ms stalls while navigating.
+- Player page with lyrics (94.5-105 s): a frame every 38 ms (about 26 fps) for as long as it stays open, with `anim` 1-4 ms and `draw` about 1 ms but `gl` 8-25 ms and `swap` 13-30 ms: the GPU is saturated by continuous redraws, and D-pad moves wait behind them. Home and album pages go quiet when nothing moves.
+- Drivers: the lyrics position is published every 80 ms on TV and `KaraokeLyricsView` (lyrics-ui 1.0.19) reads the time in composition, so the whole lyrics view recomposed and redrew 12 times a second through its offscreen fade layer (`CompositingStrategy.Offscreen` with a DstIn gradient). The seek bar redrew 4 times a second. Every frame also drew the page behind the player (home with its backdrop images), fully hidden by the opaque sheet.
+- New `ui/tv/TvLineLyrics.kt` used on TV with line sync (the default): plain `LazyColumn`, lines faded by distance from the active line, colour animated 220 ms and an animated scroll only when the line changes (direct jump beyond 4 lines). Translations and background vocals are kept; word sync, when chosen on TV, still uses the library view.
+- NavHost not drawn while the TV player is fully expanded; `TvSeekBar` updates once per second.
+- Also seen in the log, not changed here: Echo's NewPipe extraction fails at every song with `NoSuchMethodError: URLDecoder.decode(String, Charset)` (a Java 10 API that Android only has from API 33); playback falls back to the local chain.
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Expected on the Fire TV: between two lyric lines the player page produces about one frame per second (seek bar and rail), and each frame no longer draws the page behind the player. To confirm with Samy's next logs file.
+

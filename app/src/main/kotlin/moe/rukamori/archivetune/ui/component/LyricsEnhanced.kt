@@ -119,6 +119,7 @@ import com.mocharealm.accompanist.lyrics.core.model.karaoke.KaraokeLine
 import com.mocharealm.accompanist.lyrics.core.model.karaoke.KaraokeSyllable
 import com.mocharealm.accompanist.lyrics.core.model.synced.SyncedLine
 import com.mocharealm.accompanist.lyrics.ui.composable.lyrics.KaraokeLyricsView
+import moe.rukamori.archivetune.ui.tv.TvLineLyrics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
@@ -1305,7 +1306,19 @@ fun LyricsEnhanced(
                         androidx.compose.runtime.CompositionLocalProvider(
                             androidx.compose.material3.LocalTextStyle provides phoneticTextStyle,
                         ) {
-                            if (enhancedLyricsStyle == EnhancedLyricsStyle.SPICY_MOBILE) {
+                            if (TvPerformance.isTelevision && !wordSyncEnabled) {
+                                TvLineLyrics(
+                                    lines = syncedLyrics.lines,
+                                    activeIndex = { currentLineIndexState.intValue.let { if (it < 0) -1 else mainLyricLineIndex(syncedLyrics.lines, it) } },
+                                    listState = listState,
+                                    textColor = textColor,
+                                    textStyle = normalTextStyle,
+                                    secondaryTextStyle = translationTextStyle,
+                                    showTranslation = showTranslations,
+                                    follow = !holdLyricsList,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            } else if (enhancedLyricsStyle == EnhancedLyricsStyle.SPICY_MOBILE) {
                                 SpicyLyricsView(
                                     lyrics = syncedLyrics,
                                     currentPosition = playbackSyncPosition,

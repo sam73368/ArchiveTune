@@ -4068,7 +4068,14 @@ class MainActivity : ComponentActivity() {
                                         Modifier
                                             .then(
                                                 if (isTvDevice) {
-                                                    Modifier.padding(end = moe.rukamori.archivetune.ui.tv.TvTokens.SafeEnd)
+                                                    Modifier
+                                                        .padding(end = moe.rukamori.archivetune.ui.tv.TvTokens.SafeEnd)
+                                                        .drawWithContent {
+                                                            val covered =
+                                                                playerBottomSheetState.isExpanded &&
+                                                                    playerSheetPredictiveBack.progress.value == 0f
+                                                            if (!covered) drawContent()
+                                                        }
                                                 } else {
                                                     Modifier
                                                 },

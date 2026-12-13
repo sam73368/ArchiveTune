@@ -445,7 +445,10 @@ private fun TvSeekBar(
     var scrubbing by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         while (true) {
-            if (!scrubbing) position = latestPositionProvider()
+            if (!scrubbing) {
+                val next = latestPositionProvider()
+                if (next / 1000L != position / 1000L || next < position) position = next
+            }
             delay(250)
         }
     }
