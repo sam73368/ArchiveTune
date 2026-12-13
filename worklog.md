@@ -7225,3 +7225,19 @@ Work Log:
 Stage Summary:
 - Pending CI.
 
+---
+Task ID: LITE-50
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Navigation on the Fire TV is still choppy after LITE-48/49, and the logs cannot be sent from the TV (sharing does not work there). Look for more jank sources and add a way to save the logs into the Download folder.
+
+Work Log:
+- The playing indicators (`PlayingIndicator` in song rows, `BitChordPlayingBars` on home cards) used infinite transitions: while a song plays and its row or card is on screen, the whole window is redrawn at 60 fps, and `BitChordPlayingBars` also changed its height in composition (recompose + relayout every frame). On TV both now draw static bars.
+- `PerfDiagnostics`: frame metrics (histogram, slow frames with input/animation/layout/draw/sync/GL/swap and delay before the frame), main thread messages of 48 ms or more, key timings, device and memory details, GC counters, animation scales, the odex compiler filter (to see whether ART compiled the app or runs it with the JIT), and the last 4000 lines of the process logcat.
+- "Save diagnostics to Downloads" in Developer options and "Save to Downloads" on the logs screen, through `PublicDownloads` (MediaStore on API 29+, public Download folder with `WRITE_EXTERNAL_STORAGE` on API 28 and below, app folder fallback).
+- Perf harness: dexopt state of the emulator build, baseline profile presence in the APK, permission dialog dismissal, playback scenarios (idle while playing, home while playing, library while playing).
+- Nothing compiled locally; not run on a Fire TV.
+
+Stage Summary:
+- Pending CI.
+

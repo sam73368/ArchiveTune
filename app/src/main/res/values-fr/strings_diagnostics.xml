@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_export_title">Enregistrer le diagnostic dans Téléchargements</string>
+    <string name="diagnostics_export_description">Écrit un fichier texte avec les temps d\'affichage, le temps des touches, l\'appareil, la compilation et les journaux récents dans le dossier Download</string>
+    <string name="diagnostics_exporting">Enregistrement du diagnostic…</string>
+    <string name="diagnostics_saved">Enregistré dans %1$s</string>
+    <string name="diagnostics_save_failed">Impossible d\'enregistrer le fichier</string>
+    <string name="save_logs_to_downloads">Enregistrer dans Téléchargements</string>
+</resources>

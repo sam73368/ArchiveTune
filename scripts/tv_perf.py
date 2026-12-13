@@ -287,6 +287,8 @@ def go_rail(item):
 sh("settings put global window_animation_scale 1")
 sh("settings put global transition_animation_scale 1")
 sh("settings put global animator_duration_scale 1")
+dexopt = sh(f"dumpsys package {PKG} | grep -A3 'Dexopt state'")
+log(f"[dexopt] {' '.join(dexopt.split())[:400]}")
 sh(f"monkey -p {PKG} 1")
 time.sleep(25)
 dismiss_dialogs()
@@ -325,8 +327,19 @@ def tab_switches():
         press("KEYCODE_DPAD_LEFT", 6, "0.05")
 
 
+def dismiss_permission():
+    for attempt in range(3):
+        visible = texts(dump())
+        if any(word in visible for word in ["While using the app", "Only this time", "Deny", "Don't allow", "Allow"]):
+            press("KEYCODE_BACK")
+            time.sleep(1.5)
+        else:
+            break
+
+
 press("KEYCODE_DPAD_LEFT", 10, "0.05")
 scenario("tab_switch", tab_switches)
+dismiss_permission()
 
 go_rail(0)
 press("KEYCODE_DPAD_RIGHT")
@@ -344,6 +357,37 @@ def open_and_scroll():
 
 
 scenario("open_page", open_and_scroll)
+dismiss_permission()
+
+
+def playback_state():
+    out = sh("dumpsys media_session")
+    block = out[out.find(PKG):][:1500] if PKG in out else ""
+    match = re.search(r"state=PlaybackState \{state=(\d+)", block)
+    return match.group(1) if match else "unknown"
+
+
+go_rail(0)
+sh(
+    "am start -a android.media.action.MEDIA_PLAY_FROM_SEARCH -e query 'Daft Punk Get Lucky' "
+    f"-n {PKG}/moe.rukamori.archivetune.MainActivity"
+)
+time.sleep(35)
+dismiss_permission()
+log(f"[playback] state={playback_state()}")
+screenshot("playing_start")
+press("KEYCODE_BACK")
+time.sleep(3)
+go_rail(0)
+press("KEYCODE_DPAD_RIGHT")
+time.sleep(4)
+log(f"[playback] state={playback_state()}")
+scenario("idle_playing", lambda: time.sleep(8))
+scenario("home_playing", lambda: (press("KEYCODE_DPAD_DOWN", 8), press("KEYCODE_DPAD_UP", 8)))
+go_rail(2)
+press("KEYCODE_DPAD_RIGHT")
+time.sleep(3)
+scenario("library_idle_playing", lambda: time.sleep(6))
 
 json.dump(results, open(os.path.join(OUT, "results.json"), "w"), indent=2)
 log("done")

@@ -83,6 +83,7 @@ import kotlinx.coroutines.isActive
 import moe.rukamori.archivetune.LocalDownloadUtil
 import moe.rukamori.archivetune.LocalPlayerAwareWindowInsets
 import moe.rukamori.archivetune.LocalPlayerConnection
+import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.ManualSourceLoginEnabledKey
 import moe.rukamori.archivetune.constants.ShowCodecOnPlayerKey
@@ -147,6 +148,29 @@ fun DebugSettings(navController: NavController) {
         )
 
     val playerConnection = LocalPlayerConnection.current
+
+    val diagnosticsContext = LocalContext.current
+    val diagnosticsScope = androidx.compose.runtime.rememberCoroutineScope()
+    var diagnosticsExporting by remember { mutableStateOf(false) }
+    val exportDiagnostics: () -> Unit = {
+        if (!diagnosticsExporting) {
+            diagnosticsExporting = true
+            diagnosticsScope.launch {
+                val result = runCatching { moe.rukamori.archivetune.utils.PerfDiagnostics.exportToDownloads(diagnosticsContext) }
+                diagnosticsExporting = false
+                val message =
+                    result.fold(
+                        onSuccess = { path -> diagnosticsContext.getString(R.string.diagnostics_saved, path) },
+                        onFailure = { diagnosticsContext.getString(R.string.diagnostics_save_failed) },
+                    )
+                android.widget.Toast.makeText(diagnosticsContext, message, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+    val diagnosticsPermissionLauncher =
+        androidx.activity.compose.rememberLauncherForActivityResult(
+            androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+        ) { exportDiagnostics() }
 
     val headerHaze = rememberScreenHeaderHaze()
     val systemBarsTopPadding = LocalStableSystemBarsTopPadding.current
@@ -242,6 +266,29 @@ fun DebugSettings(navController: NavController) {
                             )
                         },
                         onClick = { navController.navigate("settings/logcat") },
+                    )
+                }
+
+                item {
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.diagnostics_export_title)) },
+                        description =
+                            stringResource(
+                                if (diagnosticsExporting) R.string.diagnostics_exporting else R.string.diagnostics_export_description,
+                            ),
+                        icon = {
+                            Icon(
+                                painter = painterResource(R.drawable.download),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            if (moe.rukamori.archivetune.utils.PublicDownloads.needsPermission(diagnosticsContext)) {
+                                diagnosticsPermissionLauncher.launch(moe.rukamori.archivetune.utils.PublicDownloads.LEGACY_PERMISSION)
+                            } else {
+                                exportDiagnostics()
+                            }
+                        },
                     )
                 }
             }

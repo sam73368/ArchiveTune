@@ -155,7 +155,24 @@ fun LogcatScreen(
                 is LogcatEffect.Message -> {
                     snackbarHostState.showSnackbar(context.getString(effect.messageResId))
                 }
+
+                is LogcatEffect.Saved -> {
+                    snackbarHostState.showSnackbar(context.getString(R.string.diagnostics_saved, effect.path))
+                }
             }
+        }
+    }
+
+    val savePermissionLauncher =
+        androidx.activity.compose.rememberLauncherForActivityResult(
+            androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+        ) { viewModel.saveToDownloads() }
+    val onSaveToDownloads: () -> Unit = {
+        if (moe.rukamori.archivetune.utils.PublicDownloads.needsPermission(context)) {
+            viewModel.setMenuExpanded(false)
+            savePermissionLauncher.launch(moe.rukamori.archivetune.utils.PublicDownloads.LEGACY_PERMISSION)
+        } else {
+            viewModel.saveToDownloads()
         }
     }
 
@@ -171,6 +188,7 @@ fun LogcatScreen(
         onClear = viewModel::clear,
         onShare = viewModel::share,
         onExport = viewModel::export,
+        onSaveToDownloads = onSaveToDownloads,
         onCopy = viewModel::copy,
         onToggleExpanded = viewModel::toggleExpanded,
         onPauseAutoScroll = viewModel::pauseAutoScroll,
@@ -192,6 +210,7 @@ private fun LogcatScreenContent(
     onClear: () -> Unit,
     onShare: () -> Unit,
     onExport: () -> Unit,
+    onSaveToDownloads: () -> Unit,
     onCopy: (String) -> Unit,
     onToggleExpanded: (String) -> Unit,
     onPauseAutoScroll: () -> Unit,
@@ -241,6 +260,7 @@ private fun LogcatScreenContent(
                 onClear = onClear,
                 onShare = onShare,
                 onExport = onExport,
+                onSaveToDownloads = onSaveToDownloads,
             )
         },
         floatingActionButton = {
@@ -355,6 +375,7 @@ private fun LogcatTopBar(
     onClear: () -> Unit,
     onShare: () -> Unit,
     onExport: () -> Unit,
+    onSaveToDownloads: () -> Unit,
 ) {
     TopAppBar(
         title = {},
@@ -432,6 +453,17 @@ private fun LogcatTopBar(
                             model?.let { currentModel ->
                                 currentModel.entries.isNotEmpty() && !currentModel.isExporting
                             } == true,
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.download),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.save_logs_to_downloads)) },
+                        onClick = onSaveToDownloads,
+                        enabled = model?.entries?.isNotEmpty() == true,
                         leadingIcon = {
                             Icon(
                                 painter = painterResource(R.drawable.download),

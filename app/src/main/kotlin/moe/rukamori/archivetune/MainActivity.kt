@@ -688,7 +688,9 @@ class MainActivity : ComponentActivity() {
         val startNanos = System.nanoTime()
         val handled = super.dispatchKeyEvent(event)
         val micros = (System.nanoTime() - startNanos) / 1_000L
-        android.util.Log.i("TvPerf", "key=${event.keyCode} us=$micros handled=$handled focus=${currentFocus?.javaClass?.simpleName}")
+        val focusName = currentFocus?.javaClass?.simpleName
+        android.util.Log.i("TvPerf", "key=${event.keyCode} us=$micros handled=$handled focus=$focusName")
+        moe.rukamori.archivetune.utils.PerfDiagnostics.recordKey(event.keyCode, micros, handled, focusName)
         return handled
     }
 
@@ -705,6 +707,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         unregisterAodScreenOffReceiver()
+        moe.rukamori.archivetune.utils.PerfDiagnostics.stop(window)
         super.onDestroy()
 
         val shouldStopOnTaskClear =
@@ -795,6 +798,9 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         moe.rukamori.archivetune.utils.CrashReporter.onStartup(this)
+        if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) {
+            moe.rukamori.archivetune.utils.PerfDiagnostics.start(this)
+        }
 
         lifecycleScope.launch(Dispatchers.IO) {
             runCatching { moe.rukamori.archivetune.plex.PlexSession.warmUp(this@MainActivity) }

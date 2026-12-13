@@ -159,8 +159,37 @@ fun BitChordSectionHeader(
     }
 }
 
+private val BitChordStaticBarHeights = listOf(0.6f, 1f, 0.75f)
+
+@Composable
+private fun BitChordStaticPlayingBars(modifier: Modifier) {
+    Row(
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.Black.copy(alpha = 0.52f))
+                .padding(horizontal = 6.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BitChordStaticBarHeights.forEach { value ->
+            Box(
+                modifier =
+                    Modifier
+                        .width(3.dp)
+                        .height(14.dp * value)
+                        .background(Color.White),
+            )
+        }
+    }
+}
+
 @Composable
 fun BitChordPlayingBars(modifier: Modifier = Modifier) {
+    if (moe.rukamori.archivetune.utils.TvPerformance.isTelevision) {
+        BitChordStaticPlayingBars(modifier)
+        return
+    }
     val transition = rememberInfiniteTransition(label = "BitChordPlayingBars")
     val bars =
         (0..2).map { index ->

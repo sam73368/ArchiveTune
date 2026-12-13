@@ -106,6 +106,10 @@ sealed interface LogcatEffect {
     data class Message(
         val messageResId: Int,
     ) : LogcatEffect
+
+    data class Saved(
+        val path: String,
+    ) : LogcatEffect
 }
 
 @HiltViewModel
@@ -296,6 +300,29 @@ class LogcatViewModel
                         exporting.value = false
                     }
                 }
+        }
+
+        fun saveToDownloads() {
+            menuExpanded.value = false
+            val entries = visibleRecords()
+            if (entries.isEmpty()) return
+            viewModelScope.launch {
+                val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+                val result =
+                    runCatching {
+                        moe.rukamori.archivetune.utils.PublicDownloads.saveText(
+                            appContext,
+                            "ArchiveTune-logs-$stamp.txt",
+                            formatLogcat(entries),
+                        )
+                    }
+                val effect: LogcatEffect =
+                    result.fold(
+                        onSuccess = { path -> LogcatEffect.Saved(path) },
+                        onFailure = { LogcatEffect.Message(R.string.diagnostics_save_failed) },
+                    )
+                effectChannel.send(effect)
+            }
         }
 
         fun copy(entryId: String) {

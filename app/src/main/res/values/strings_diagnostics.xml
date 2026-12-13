@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_export_title">Save diagnostics to Downloads</string>
+    <string name="diagnostics_export_description">Writes a text file with frame times, key timings, device and compilation details and the recent logs to the Download folder</string>
+    <string name="diagnostics_exporting">Saving diagnostics…</string>
+    <string name="diagnostics_saved">Saved to %1$s</string>
+    <string name="diagnostics_save_failed">Unable to save the file</string>
+    <string name="save_logs_to_downloads">Save to Downloads</string>
+</resources>

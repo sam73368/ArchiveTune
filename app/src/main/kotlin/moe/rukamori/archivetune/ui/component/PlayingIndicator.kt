@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import moe.rukamori.archivetune.R
 import moe.rukamori.archivetune.constants.ThumbnailCornerRadius
+import moe.rukamori.archivetune.utils.TvPerformance
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 
@@ -48,6 +49,10 @@ fun PlayingIndicator(
     barWidth: Dp = 4.dp,
     cornerRadius: Dp = ThumbnailCornerRadius,
 ) {
+    if (TvPerformance.isTelevision) {
+        StaticPlayingIndicator(color = color, modifier = modifier, bars = bars, barWidth = barWidth, cornerRadius = cornerRadius)
+        return
+    }
     val transition = rememberInfiniteTransition(label = "playingIndicator")
     val cycleDurationMs = 1100
 
@@ -95,6 +100,38 @@ fun PlayingIndicator(
                     cornerRadius = CornerRadius(cornerRadius.toPx()),
                 )
             }
+        }
+    }
+}
+
+private val StaticPlayingBarHeights = floatArrayOf(0.55f, 1f, 0.75f, 0.4f, 0.85f)
+
+@Composable
+private fun StaticPlayingIndicator(
+    color: Color,
+    modifier: Modifier,
+    bars: Int,
+    barWidth: Dp,
+    cornerRadius: Dp,
+) {
+    val count = bars.coerceAtLeast(1)
+    Canvas(
+        modifier =
+            modifier
+                .fillMaxHeight()
+                .width(barWidth * count + 6.dp * (count - 1)),
+    ) {
+        val barPx = barWidth.toPx()
+        val gapPx = 6.dp.toPx()
+        val radius = CornerRadius(cornerRadius.toPx())
+        for (index in 0 until count) {
+            val value = StaticPlayingBarHeights[index % StaticPlayingBarHeights.size]
+            drawRoundRect(
+                color = color,
+                topLeft = Offset(x = index * (barPx + gapPx), y = size.height * (1 - value)),
+                size = androidx.compose.ui.geometry.Size(barPx, value * size.height),
+                cornerRadius = radius,
+            )
         }
     }
 }
