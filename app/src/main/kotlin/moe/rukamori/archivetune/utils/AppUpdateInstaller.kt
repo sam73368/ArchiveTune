@@ -225,12 +225,6 @@ object AppUpdateInstaller {
         return apkFile
     }
 
-    /**
-     * Installs [apkFile] through a [PackageInstaller] session. Being the installer of record lets
-     * Android 12+ apply later updates of this app without asking again; the first one (or any
-     * device that insists) shows the system confirmation, surfaced by [UpdateInstallResultReceiver].
-     * Falls back to the classic "open the APK" intent if the session cannot be created.
-     */
     fun installApk(
         context: Context,
         apkFile: File,
@@ -238,15 +232,18 @@ object AppUpdateInstaller {
     ) {
         val appContext = context.applicationContext
         if (!appContext.packageManager.canRequestPackageInstalls()) {
-            // "Install unknown apps" is off for ArchiveTune: send the user to the switch.
-            runCatching {
-                appContext.startActivity(
-                    Intent(
-                        android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        android.net.Uri.parse("package:${appContext.packageName}"),
-                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            val unknownSourcesSettings =
+                Intent(
+                    android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    android.net.Uri.parse("package:${appContext.packageName}"),
                 )
-            }
+            val prompt =
+                if (unknownSourcesSettings.resolveActivity(appContext.packageManager) != null) {
+                    unknownSourcesSettings
+                } else {
+                    systemInstallerIntent(appContext, apkFile)
+                }
+            PendingInstallPrompt.offer(appContext, prompt)
             return
         }
         Thread {
@@ -257,7 +254,7 @@ object AppUpdateInstaller {
                     .isSuccess
             if (!committed) {
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
-                    runCatching { installApkWithViewIntent(appContext, apkFile) }
+                    PendingInstallPrompt.offer(appContext, systemInstallerIntent(appContext, apkFile))
                 }
             }
         }.start()
@@ -322,46 +319,32 @@ object AppUpdateInstaller {
         }
     }
 
-    private fun installApkWithViewIntent(
+    fun systemInstallerIntent(
         context: Context,
         apkFile: File,
-    ) {
+    ): Intent {
         val uri =
             FileProvider.getUriForFile(
                 context,
                 "${context.packageName}.FileProvider",
                 apkFile,
             )
-        val intent =
-            Intent(Intent.ACTION_VIEW)
-                .setDataAndType(uri, ApkMimeType)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(intent)
+        return Intent(Intent.ACTION_VIEW)
+            .setDataAndType(uri, ApkMimeType)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     fun installPendingIntent(
         context: Context,
         apkFile: File,
-    ): PendingIntent {
-        val uri =
-            FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.FileProvider",
-                apkFile,
-            )
-        val intent =
-            Intent(Intent.ACTION_VIEW)
-                .setDataAndType(uri, ApkMimeType)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return PendingIntent.getActivity(
+    ): PendingIntent =
+        PendingIntent.getActivity(
             context,
             INSTALL_PROMPT_REQUEST_CODE,
-            intent,
+            systemInstallerIntent(context, apkFile),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-    }
 
     private const val UpdateDirectoryName = "app_update"
     private const val DownloadFileName = "archive-tune-update.download"

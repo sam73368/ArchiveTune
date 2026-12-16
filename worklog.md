@@ -7345,3 +7345,18 @@ Work Log:
 Stage Summary:
 - Expected: no more regex stalls while typing or moving in search results, no marquee redraws on grids, and synced lyrics replacing plain ones when a provider has them.
 
+
+---
+Task ID: LITE-57
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: On the TV (Google TV / Fire TV) the in-app update no longer installs, even after confirming it.
+
+Work Log:
+- Every install failure path was silent: `UpdateInstallResultReceiver` only logged a failed session (the profile retry aside), the confirmation of a retried session was started from a background receiver (dropped by Android 10+ while the installer dialog or the screensaver covers the app, and its notification is invisible on TV), and the unknown-sources settings start was wrapped in `runCatching`.
+- New `PendingInstallPrompt`: offers the prompt right away and, if no activity paused after the offer (the start was blocked), opens it from `App`'s lifecycle callbacks on the next resume. Used for session confirmations, the unknown-sources settings (falls back to the system installer when the settings page does not exist, as on some TV builds) and the system installer fallback.
+- A failed session (not cancelled, not the profile retry) now shows a toast with the system's reason and opens the system package installer with the same APK. `systemInstallerIntent` replaces the two duplicated ACTION_VIEW builders. Same code for phone and TV.
+- Nothing compiled locally; not run on a TV.
+
+Stage Summary:
+- Expected: the update either installs, or the TV shows why it failed and offers the system installer instead of doing nothing.

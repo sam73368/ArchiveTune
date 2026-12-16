@@ -431,6 +431,7 @@
     <string name="recent_commits">Engagements récents</string>
     <string name="update_notification_channel_name">Mises à jour de l\'application</string>
     <string name="update_notification_channel_desc">Notifications pour les nouvelles mises à jour de l\'application</string>
+    <string name="update_install_failed">La mise à jour n\'a pas pu s\'installer (%1$s)</string>
     <string name="update_notification_title">Mise à jour disponible</string>
     <string name="update_notification_text">ArchiveTune %s est désormais disponible</string>
     <string name="download">Télécharger</string>

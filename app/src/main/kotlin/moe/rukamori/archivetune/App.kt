@@ -594,9 +594,13 @@ class App :
                 ) {
                 }
 
-                override fun onActivityResumed(activity: Activity) {}
+                override fun onActivityResumed(activity: Activity) {
+                    moe.rukamori.archivetune.utils.PendingInstallPrompt.onActivityResumed(activity)
+                }
 
-                override fun onActivityPaused(activity: Activity) {}
+                override fun onActivityPaused(activity: Activity) {
+                    moe.rukamori.archivetune.utils.PendingInstallPrompt.onActivityPaused()
+                }
 
                 override fun onActivityDestroyed(activity: Activity) {}
             }

@@ -15,18 +15,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import moe.rukamori.archivetune.R
 import timber.log.Timber
+import java.io.File
 
-/**
- * Receives the outcome of an in-app update install ([AppUpdateInstaller.installApk]).
- *
- * When Android needs the user's confirmation (first install through this app, or a device that
- * always asks) the confirmation screen is opened, and a notification is posted as well because
- * Android 10+ silently refuses to start activities from the background.
- */
 class UpdateInstallResultReceiver : BroadcastReceiver() {
     override fun onReceive(
         context: Context,
@@ -42,12 +39,17 @@ class UpdateInstallResultReceiver : BroadcastReceiver() {
                         @Suppress("DEPRECATION")
                         intent.getParcelableExtra(Intent.EXTRA_INTENT)
                     } ?: return
-                confirmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                runCatching { context.startActivity(confirmIntent) }
+                PendingInstallPrompt.offer(context, confirmIntent)
                 showInstallReadyNotification(context, confirmIntent)
             }
 
             PackageInstaller.STATUS_SUCCESS -> {
+                PendingInstallPrompt.clear()
+                NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+            }
+
+            PackageInstaller.STATUS_FAILURE_ABORTED -> {
+                PendingInstallPrompt.clear()
                 NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
             }
 
@@ -60,16 +62,49 @@ class UpdateInstallResultReceiver : BroadcastReceiver() {
                     intent.getBooleanExtra(EXTRA_WITH_PROFILE, false) &&
                         apkPath != null &&
                         (status == PackageInstaller.STATUS_FAILURE || status == PackageInstaller.STATUS_FAILURE_INVALID)
-                if (retryWithoutProfile) {
-                    val apkFile = java.io.File(apkPath!!)
-                    if (apkFile.isFile) {
+                val apkFile = apkPath?.let(::File)?.takeIf { it.isFile }
+                when {
+                    retryWithoutProfile && apkFile != null -> {
                         Timber.tag("UpdateInstall").w("Retrying the update without the install-time profile")
                         AppUpdateInstaller.installApk(context, apkFile, withProfile = false)
+                    }
+
+                    apkFile != null -> {
+                        showInstallFailedToast(context, status, message)
+                        Timber.tag("UpdateInstall").w("Handing the update to the system package installer")
+                        PendingInstallPrompt.offer(context, AppUpdateInstaller.systemInstallerIntent(context, apkFile))
+                    }
+
+                    else -> {
+                        PendingInstallPrompt.clear()
+                        showInstallFailedToast(context, status, message)
                     }
                 }
             }
         }
     }
+
+    private fun showInstallFailedToast(
+        context: Context,
+        status: Int,
+        message: String?,
+    ) {
+        val detail = message?.takeIf { it.isNotBlank() } ?: statusName(status)
+        val text = context.getString(R.string.update_install_failed, detail)
+        Handler(Looper.getMainLooper()).post {
+            runCatching { Toast.makeText(context.applicationContext, text, Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    private fun statusName(status: Int): String =
+        when (status) {
+            PackageInstaller.STATUS_FAILURE_BLOCKED -> "blocked"
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> "conflict"
+            PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "incompatible"
+            PackageInstaller.STATUS_FAILURE_INVALID -> "invalid"
+            PackageInstaller.STATUS_FAILURE_STORAGE -> "storage"
+            else -> "status $status"
+        }
 
     private fun showInstallReadyNotification(
         context: Context,
