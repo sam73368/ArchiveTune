@@ -344,7 +344,7 @@ class App :
 
         applicationScope.launch(Dispatchers.IO) {
             try {
-                if (dataStore.get(TidalEnabledKey, true)) {
+                if (dataStore.get(TidalEnabledKey, false)) {
                     dataStore.get(TidalLastProbeTrackKey)?.takeIf { it.isNotBlank() }?.let {
                         if (TidalAudioProvider.lastResolvedTrackId.isNullOrBlank()) {
                             TidalAudioProvider.seedProbeTrack(it)

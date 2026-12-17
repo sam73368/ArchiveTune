@@ -29,7 +29,7 @@ class SourceRefreshWorker(
     override suspend fun doWork(): Result {
         val context = applicationContext
         val instancesWanted =
-            context.dataStore.get(TidalEnabledKey, true) || context.dataStore.get(QobuzEnabledKey, false)
+            context.dataStore.get(TidalEnabledKey, false) || context.dataStore.get(QobuzEnabledKey, false)
 
         return try {
             if (instancesWanted) {

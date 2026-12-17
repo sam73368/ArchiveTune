@@ -221,8 +221,8 @@ class DownloadUtil
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             scope.launch {
                 if (appContext.isLowDataModeActive()) return@launch
-                val tidalEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.TidalEnabledKey] ?: true
-                val qobuzEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.QobuzEnabledKey] ?: true
+                val tidalEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.TidalEnabledKey] ?: false
+                val qobuzEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.QobuzEnabledKey] ?: false
                 val deezerEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.DeezerEnabledKey] ?: false
                 val saavnEnabled = appContext.dataStore[moe.rukamori.archivetune.constants.JioSaavnEnabledKey] ?: false
                 for (host in PREWARM_HOSTS) {

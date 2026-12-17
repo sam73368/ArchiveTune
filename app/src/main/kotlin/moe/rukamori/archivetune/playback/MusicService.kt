@@ -1608,7 +1608,7 @@ class MusicService :
             )
         dataStore.data
             .map { preferences ->
-                val tidalEnabled = preferences[TidalEnabledKey] ?: true
+                val tidalEnabled = preferences[TidalEnabledKey] ?: false
                 val artworkEnabled = preferences[TidalArtworkFallbackEnabledKey] ?: false
                 val hasInstances =
                     !preferences[TidalInstancesKey].isNullOrBlank() ||
@@ -9464,7 +9464,7 @@ class MusicService :
         val enabledDefaults =
             mapOf(
 
-                AudioSourceType.TIDAL to dataStore.get(TidalEnabledKey, true),
+                AudioSourceType.TIDAL to dataStore.get(TidalEnabledKey, false),
                 AudioSourceType.QOBUZ to dataStore.get(QobuzEnabledKey, false),
                 AudioSourceType.QOBUZ_BACKUP to dataStore.get(QobuzBackupEnabledKey, false),
                 AudioSourceType.DEEZER to dataStore.get(DeezerEnabledKey, false),
@@ -9486,7 +9486,7 @@ class MusicService :
     private fun isSourceEnabled(source: AudioSourceType): Boolean =
         when (source) {
             AudioSourceType.YOUTUBE -> true
-            AudioSourceType.TIDAL -> dataStore.get(TidalEnabledKey, true)
+            AudioSourceType.TIDAL -> dataStore.get(TidalEnabledKey, false)
             AudioSourceType.QOBUZ -> dataStore.get(QobuzEnabledKey, false)
             AudioSourceType.QOBUZ_BACKUP -> dataStore.get(QobuzBackupEnabledKey, false)
             AudioSourceType.DEEZER -> dataStore.get(DeezerEnabledKey, false)
@@ -11482,7 +11482,7 @@ class MusicService :
     private fun tidalSourceApplies(mediaId: String): Boolean {
         if (mediaId.isLocalMediaId()) return false
 
-        return dataStore.get(TidalEnabledKey, true) ||
+        return dataStore.get(TidalEnabledKey, false) ||
             dataStore.get(QobuzEnabledKey, false) ||
             dataStore.get(QobuzBackupEnabledKey, false) ||
             dataStore.get(DeezerEnabledKey, false) ||

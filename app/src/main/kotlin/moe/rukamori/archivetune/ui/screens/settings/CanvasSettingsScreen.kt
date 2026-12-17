@@ -131,7 +131,7 @@ fun CanvasSettingsScreen(
     val (tidalEnabled, _) =
         rememberPreference(
             TidalEnabledKey,
-            defaultValue = true,
+            defaultValue = false,
         )
     val (tidalArtworkEnabled, onTidalArtworkEnabledChange) =
         rememberPreference(

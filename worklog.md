@@ -7375,3 +7375,19 @@ Work Log:
 
 Stage Summary:
 - Expected: songs with a broken cached JioSaavn (or other source) copy play again from the network instead of failing forever.
+
+---
+Task ID: SRC-OPTIN
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Only YouTube Music should be enabled by default; every other source must be opt-in (phone and TV).
+
+Work Log:
+- Audit of every source enable key: JioSaavn, Spotify direct, SoundCloud, Deezer, Apple Music, Qobuz and Qobuz backup already defaulted to OFF in the playback chain. Tidal defaulted to ON in every reader (App startup health scan, MusicService chain/isSourceEnabled/tidalSourceApplies/artwork, SourceRefreshWorker, DownloadUtil prewarm, Sources page, settings search, Canvas settings), and DownloadUtil also read Qobuz as ON for connection prewarming.
+- All those defaults are now `false`. Plex, Telegram and Spotify catalog features already need an explicit login, so they stay opt-in.
+- Existing installs: no migration code. A user who never touched the Tidal switch has no stored value, so the new default (OFF) applies after the update; a user who explicitly switched Tidal on or off keeps their choice.
+- Playback, settings and the source chain are shared by phone and TV.
+- Nothing compiled locally.
+
+Stage Summary:
+- Fresh installs and untouched settings play from YouTube Music only; other sources appear in Settings > Sources as switches the user turns on.

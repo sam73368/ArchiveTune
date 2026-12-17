@@ -164,7 +164,7 @@ internal fun PlaybackSourceSections(
     val scope = rememberCoroutineScope()
 
     val (sourceOrderRaw, onSourceOrderChange) = rememberPreference(AudioSourceOrderKey, "")
-    val (tidalEnabled, onTidalEnabledChange) = rememberPreference(TidalEnabledKey, true)
+    val (tidalEnabled, onTidalEnabledChange) = rememberPreference(TidalEnabledKey, false)
     val (qobuzEnabled, onQobuzEnabledChangeRaw) = rememberPreference(QobuzEnabledKey, false)
     val (deezerEnabled, onDeezerEnabledChangeRaw) = rememberPreference(DeezerEnabledKey, false)
     val (appleMusicEnabled, onAppleMusicEnabledChangeRaw) = rememberPreference(AppleMusicSourceEnabledKey, false)
