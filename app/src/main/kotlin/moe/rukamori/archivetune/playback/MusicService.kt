@@ -8577,6 +8577,17 @@ class MusicService :
             }
         }
 
+        if (generateSequence<Throwable>(error) { it.cause }
+                .take(MAX_ERROR_CAUSE_DEPTH)
+                .any { it is UnreadableSourceCacheException }
+        ) {
+            if (playbackStreamRecoveryTracker.registerRetryAttempt(currentMediaId)) {
+                Timber.tag("MusicService").i("Retrying %s without its unreadable cached copy", currentMediaId)
+                player.prepare()
+                return
+            }
+        }
+
         if (error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND) {
             scope.launch(Dispatchers.IO) {
                 runCatching { downloadCache.removeResource(currentMediaId) }
@@ -11384,10 +11395,89 @@ class MusicService :
         }
     }
 
-    private fun cachedDataSpecCandidateKeys(mediaId: String): List<String> =
-        sourceResolutionChain().map { sourceCacheKey(it, mediaId) } +
-            (DownloadSourceConfig.YOUTUBE_MUSIC_CACHE_KEY_PREFIX + mediaId) +
-            mediaId
+    private fun cachedDataSpecCandidateKeys(mediaId: String): List<String> {
+        val now = android.os.SystemClock.elapsedRealtime()
+        return (
+            sourceResolutionChain().map { sourceCacheKey(it, mediaId) } +
+                (DownloadSourceConfig.YOUTUBE_MUSIC_CACHE_KEY_PREFIX + mediaId) +
+                mediaId
+        ).filter { key ->
+            val until = unreadableCacheKeys[key] ?: return@filter true
+            if (until > now) {
+                false
+            } else {
+                unreadableCacheKeys.remove(key, until)
+                true
+            }
+        }
+    }
+
+    /**
+     * Cache keys ("jiosaavn:<id>", "ytm:<id>", ...) whose cached copy turned out to be unreadable at
+     * read time (file gone, partial span, evicted). They are skipped by the cache short-circuit for a
+     * while so the next prepare resolves the song from the network instead of looping on the same hit.
+     */
+    private val unreadableCacheKeys = ConcurrentHashMap<String, Long>()
+
+    private class UnreadableSourceCacheException(
+        cacheKey: String,
+    ) : IOException("Cached copy $cacheKey is incomplete and its source could not be re-opened")
+
+    /**
+     * Splits a source-prefixed cache key into its source and song id. Returns null for a plain song id.
+     * These keys must never reach the YouTube resolver: "jiosaavn:abc" is not a video id.
+     */
+    private fun splitSourceCacheKey(key: String): Pair<AudioSourceType, String>? {
+        if (!key.contains(':')) return null
+        val ytm = DownloadSourceConfig.YOUTUBE_MUSIC_CACHE_KEY_PREFIX
+        if (key.startsWith(ytm)) return key.removePrefix(ytm).takeIf { it.isNotEmpty() }?.let { AudioSourceType.YOUTUBE to it }
+        for (source in AudioSourceType.entries) {
+            if (source == AudioSourceType.YOUTUBE) continue
+            val prefix = sourceCacheKey(source, "")
+            if (key.startsWith(prefix)) {
+                val songId = key.removePrefix(prefix)
+                return if (songId.isNotEmpty()) source to songId else null
+            }
+        }
+        return null
+    }
+
+    /**
+     * Reached when a cache hit under a source key (e.g. a JioSaavn copy) could not be served from the
+     * cache and the cache layer asks upstream for the missing bytes. Only the same source can fill
+     * those bytes without corrupting the cached file, so re-open that source; otherwise drop the hit
+     * and let the player retry with a normal resolution.
+     */
+    private fun resolveSourceKeyedUpstreamDataSpec(
+        dataSpec: DataSpec,
+        cacheKey: String,
+        source: AudioSourceType,
+        songId: String,
+    ): DataSpec {
+        if (source != AudioSourceType.YOUTUBE && !isLowDataModeActive()) {
+            val resolved =
+                runCatching {
+                    resolveMultiSourceDataSpec(
+                        dataSpec = dataSpec.buildUpon().setKey(songId).build(),
+                        mediaId = songId,
+                        lowDataModeActive = false,
+                    )
+                }.getOrNull()
+            if (resolved != null && resolved.key == cacheKey) {
+                Timber.tag("MusicService").i("Re-opened %s to fill the cached copy %s", source.name, cacheKey)
+                return resolved
+            }
+        }
+        unreadableCacheKeys[cacheKey] = android.os.SystemClock.elapsedRealtime() + UNREADABLE_CACHE_KEY_TTL_MS
+        multiSourceMemoByMediaId[songId]?.takeIf { it.cacheKey == cacheKey }?.let { multiSourceMemoByMediaId.remove(songId, it) }
+        Timber.tag("MusicService").w(
+            "Cached copy %s of %s is unreadable and %s cannot re-open it; skipping that cache entry",
+            cacheKey,
+            songId,
+            source.name,
+        )
+        throw UnreadableSourceCacheException(cacheKey)
+    }
 
     private fun tidalSourceApplies(mediaId: String): Boolean {
         if (mediaId.isLocalMediaId()) return false
@@ -11625,6 +11715,9 @@ class MusicService :
                 .buildUpon()
                 .setUri(moe.rukamori.archivetune.plex.PlexSession.streamUrlBlocking(this, mediaId).toUri())
                 .build()
+        }
+        splitSourceCacheKey(mediaId)?.let { (source, songId) ->
+            return resolveSourceKeyedUpstreamDataSpec(dataSpec, mediaId, source, songId)
         }
         val lowDataModeActive = isLowDataModeActive()
 
@@ -14184,6 +14277,7 @@ class MusicService :
         const val MAX_CONSECUTIVE_ERR = 5
         const val PLAYBACK_ERR_RESET_DELAY_MS = 10_000L
         const val MAX_ERROR_CAUSE_DEPTH = 8
+        private const val UNREADABLE_CACHE_KEY_TTL_MS = 30L * 60L * 1000L
         const val AUDIO_ROUTE_CHANGE_DEBOUNCE_MS = 350L
         const val AUDIO_EFFECT_ROUTE_REBIND_DELAY_MS = 200L
         const val AUDIO_ROUTE_RECOVERY_MIN_INTERVAL_MS = 1_500L

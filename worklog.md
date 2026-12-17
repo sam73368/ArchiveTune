@@ -7360,3 +7360,18 @@ Work Log:
 
 Stage Summary:
 - Expected: the update either installs, or the TV shows why it failed and offers the system installer instead of doing nothing.
+
+---
+Task ID: LITE-58
+Agent: Claude (Samy's ArchiveTune fork)
+
+Task: Playback never starts on a friend's phone ("Aucun flux disponible").
+
+Work Log:
+- Log: every attempt asked YouTube for the video id `jiosaavn:be8MsF0lfTE` (400 FAILED_PRECONDITION / "Vidéo non disponible" on all 15 clients, NewPipe "URL not accepted", multi-source "missing metadata").
+- Cause: the cache short-circuit returns a hit under a source cache key (`jiosaavn:<id>`, also `ytm:`, `tidal:`, ...). When that cached copy cannot actually be read (missing file, evicted span), the cache layer asks upstream for the bytes with the same key, and the upstream resolver treated the prefixed key as a YouTube video id. The retry handler then re-prepared into the same cache hit, so the song could never play.
+- Fix (MusicService, phone and TV): the resolver splits source-prefixed keys. It re-opens the same source for the real song id (same bytes, cache stays consistent); otherwise it marks that cache key unreadable for 30 min (skipped by the cache short-circuit) and throws `UnreadableSourceCacheException`, which `onPlayerError` answers with one re-prepare that resolves the song normally from the network.
+- Nothing compiled locally; not run on the affected phone.
+
+Stage Summary:
+- Expected: songs with a broken cached JioSaavn (or other source) copy play again from the network instead of failing forever.
