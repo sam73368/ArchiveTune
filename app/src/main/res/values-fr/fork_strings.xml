@@ -7,9 +7,9 @@
     <string name="ab_loop_clear">Effacer la boucle A-B (%1$s – %2$s)</string>
     <string name="app_lock">Verrou de l\'application</string>
     <string name="app_lock_desc">Demander l\'empreinte, le code ou le schéma de l\'appareil à l\'ouverture</string>
-    <string name="app_lock_title">ArchiveTune est verrouillé</string>
+    <string name="app_lock_title">OpenMusix est verrouillé</string>
     <string name="app_lock_unlock">Déverrouiller</string>
-    <string name="app_lock_prompt">Déverrouiller ArchiveTune</string>
+    <string name="app_lock_prompt">Déverrouiller OpenMusix</string>
     <string name="app_lock_no_screen_lock">Configure un verrouillage d\'écran sur l\'appareil pour l\'utiliser</string>
     <string name="smart_shuffle">Smart Shuffle</string>
     <string name="smart_shuffle_desc">En mode aléatoire, glisse une chanson similaire toutes les quelques pistes</string>
@@ -187,4 +187,5 @@
     <string name="artist_group_compilations">Compilations et autres</string>
     <string name="auto_install_updates">Installer les mises à jour automatiquement</string>
     <string name="auto_install_updates_desc">Télécharge chaque nouvelle version en arrière-plan et lance son installation. Android ou Play Protect peuvent quand même demander une confirmation. Désactivé : une notification s\'affiche et vous installez quand vous voulez.</string>
+    <string name="about_based_on_archivetune">Basé sur ArchiveTune de Rukamori (GPL-3.0)</string>
 </resources>

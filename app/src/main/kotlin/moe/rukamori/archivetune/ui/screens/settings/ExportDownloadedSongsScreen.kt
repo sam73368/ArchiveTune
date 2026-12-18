@@ -108,7 +108,7 @@ private data class DownloadedSongRow(
 }
 
 private const val EXPORT_COPY_BUFFER_BYTES = 1024 * 1024
-private const val TV_EXPORT_FOLDER_LABEL = "Download/ArchiveTune/Music"
+private const val TV_EXPORT_FOLDER_LABEL = "Download/OpenMusix/Music"
 
 private fun openExportOutput(
     context: android.content.Context,
@@ -126,7 +126,7 @@ private fun openExportOutput(
             ) ?: return null
         return context.contentResolver.openOutputStream(destUri, "w")
     }
-    return moe.rukamori.archivetune.utils.openDownloadsOutput(context, "ArchiveTune/Music", mime, fileName)
+    return moe.rukamori.archivetune.utils.openDownloadsOutput(context, "OpenMusix/Music", mime, fileName)
 }
 
 private fun sourceLabelResFor(cacheKey: String): Int =

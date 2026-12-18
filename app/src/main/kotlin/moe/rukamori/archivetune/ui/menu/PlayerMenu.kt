@@ -593,7 +593,7 @@ fun PlayerMenu(
                     albumTitle = mediaMetadata.album?.title,
                 )?.let { artwork ->
                     artwork.preferredAnimationUrl?.takeIf { it.isNotBlank() }?.let { url ->
-                        byUrl[url] = CanvasSourceOption("ArchiveTune / Apple Music", artwork)
+                        byUrl[url] = CanvasSourceOption("OpenMusix / Apple Music", artwork)
                     }
                 }
                 if (spotifyCanvasAvailable && !isLocalMedia) {

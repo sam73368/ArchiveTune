@@ -1230,7 +1230,7 @@ fun ThemeCreatorScreen(navController: NavController) {
                         val safeName =
                             themeName
                                 .trim()
-                                .ifBlank { "ArchiveTune Theme" }
+                                .ifBlank { "OpenMusix Theme" }
                                 .replace(Regex("[^a-zA-Z0-9 _\\-]"), "_")
                                 .take(64)
                         if (context.isTelevision()) {
@@ -1239,7 +1239,7 @@ fun ThemeCreatorScreen(navController: NavController) {
                                 val ok =
                                     withContext(Dispatchers.IO) {
                                         runCatching {
-                                            openDownloadsOutput(context, "ArchiveTune/Themes", "application/json", "$safeName.json")
+                                            openDownloadsOutput(context, "OpenMusix/Themes", "application/json", "$safeName.json")
                                                 ?.use { out ->
                                                     out.write(payload.toByteArray(Charsets.UTF_8))
                                                     out.flush()
@@ -1249,7 +1249,7 @@ fun ThemeCreatorScreen(navController: NavController) {
                                 Toast.makeText(
                                     context,
                                     if (ok) {
-                                        context.getString(R.string.export_downloaded_songs_tv_location, "Download/ArchiveTune/Themes")
+                                        context.getString(R.string.export_downloaded_songs_tv_location, "Download/OpenMusix/Themes")
                                     } else {
                                         context.getString(R.string.theme_export_failed)
                                     },

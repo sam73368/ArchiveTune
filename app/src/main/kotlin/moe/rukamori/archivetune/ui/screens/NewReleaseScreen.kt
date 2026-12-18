@@ -443,7 +443,7 @@ fun NewReleaseScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                text = "ArchiveTune could not load this YouTube Music section. Try again later.",
+                                text = "OpenMusix could not load this YouTube Music section. Try again later.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center,

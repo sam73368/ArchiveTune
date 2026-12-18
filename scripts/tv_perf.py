@@ -7,7 +7,7 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 
-PKG = os.environ.get("PROBE_PKG", "moe.rukamori.archivetune.debug")
+PKG = os.environ.get("PROBE_PKG", "app.openmusix.debug")
 OUT = os.environ.get("PERF_OUT", "perf-out")
 GAP = os.environ.get("PERF_KEY_GAP", "0.12")
 PROFILE = os.environ.get("PERF_PROFILE", "1") == "1"

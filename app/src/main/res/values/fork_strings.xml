@@ -133,7 +133,7 @@
     <string name="lastfm_filter_top_albums">Top Albums</string>
     <string name="lastfm_start_mix">Start Mix with this Song</string>
     <string name="lastfm_genre">Genre</string>
-    <string name="lastfm_play_in_archivetune">Play in ArchiveTune</string>
+    <string name="lastfm_play_in_archivetune">Play in OpenMusix</string>
     <string name="lastfm_play_next">Play next</string>
     <string name="lastfm_add_to_queue">Add to queue</string>
     <string name="lastfm_add_to_playlist">Add to playlist</string>
@@ -149,7 +149,7 @@
     <string name="lastfm_connect_custom_button">Custom endpoint</string>
     <string name="lastfm_connect_custom_button_description">Self-hosted GNU FM / ListenBrainz-compatible scrobbler. Enter endpoint, API key, and shared secret.</string>
     <string name="lastfm_custom_endpoint_hint">Enter the scrobbler\'s /2.0/ endpoint, API key, and shared secret. Leave key / secret blank for endpoints that don\'t validate credentials.</string>
-    <string name="auth_webview_librefm_subtitle">Tap \"Yes, allow access\" on Libre.fm. ArchiveTune captures the session automatically.</string>
+    <string name="auth_webview_librefm_subtitle">Tap \"Yes, allow access\" on Libre.fm. OpenMusix captures the session automatically.</string>
     <string name="lastfm_search_placeholder">Search scrobbles</string>
     <string name="lastfm_no_search_results">No matching tracks.</string>
     <string name="lastfm_player_unavailable">Player not ready. Try again in a moment.</string>
@@ -218,9 +218,9 @@
     <string name="ab_loop_clear">Clear A–B loop (%1$s – %2$s)</string>
     <string name="app_lock">App lock</string>
     <string name="app_lock_desc">Ask for your fingerprint, PIN or pattern when the app is opened</string>
-    <string name="app_lock_title">ArchiveTune is locked</string>
+    <string name="app_lock_title">OpenMusix is locked</string>
     <string name="app_lock_unlock">Unlock</string>
-    <string name="app_lock_prompt">Unlock ArchiveTune</string>
+    <string name="app_lock_prompt">Unlock OpenMusix</string>
     <string name="app_lock_no_screen_lock">Set a screen lock on your device to use this</string>
     <string name="smart_shuffle">Smart Shuffle</string>
     <string name="smart_shuffle_desc">While shuffling, slip in a similar song every few tracks</string>
@@ -398,4 +398,5 @@
     <string name="artist_group_compilations">Compilations and other</string>
     <string name="auto_install_updates">Install updates automatically</string>
     <string name="auto_install_updates_desc">Downloads each new build in the background and starts its installation. Android or Play Protect may still show a confirmation. Off: you get a notification and install when you choose.</string>
+    <string name="about_based_on_archivetune">Based on ArchiveTune by Rukamori (GPL-3.0)</string>
 </resources>

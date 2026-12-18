@@ -88,7 +88,7 @@ class PlexTrackPage(
 )
 
 object PlexClient {
-    const val PRODUCT = "ArchiveTune"
+    const val PRODUCT = "OpenMusix"
     private const val PLEX_TV = "https://plex.tv"
     private const val PAGE_SIZE = 500
     private const val PROBE_GRACE_MS = 700L

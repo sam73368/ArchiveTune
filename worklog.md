@@ -7391,3 +7391,21 @@ Work Log:
 
 Stage Summary:
 - Fresh installs and untouched settings play from YouTube Music only; other sources appear in Settings > Sources as switches the user turns on.
+
+---
+Task ID: OPENMUSIX-REBRAND
+Agent: Claude (Samy's fork)
+
+Task: Rebrand the app as OpenMusix and move it to the new repository sam73368/OpenMusix.
+
+Work Log:
+- Full history of sam73368/ArchiveTune pushed to sam73368/OpenMusix.
+- `applicationId` is now `app.openmusix` (CI builds: `app.openmusix.debug`, lite `app.openmusix.lite.debug`); the Kotlin namespace is unchanged. Shortcuts and TV probe scripts follow the new package.
+- `app_name` is OpenMusix (main and debug); user-facing strings in every language say OpenMusix, except credit strings that name the original project.
+- New neon cyan/pink launcher icon (ring "O" + beamed note): adaptive foreground/background/monochrome PNGs, legacy PNGs, monochrome vector logos, TV banner, fastlane icon, README banner.
+- Updater, GitHub buttons and Discord defaults point to sam73368/OpenMusix; About shows a "Based on ArchiveTune" credit link.
+- Public folders (Download/OpenMusix, Pictures/OpenMusix) and the Plex product name use the new name. User-Agent strings and the archivetune:// OAuth callback keep the old name on purpose.
+- Nothing compiled locally.
+
+Stage Summary:
+- OpenMusix installs as a new app next to ArchiveTune; data moves with the app's backup/restore.

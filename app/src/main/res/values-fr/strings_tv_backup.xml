@@ -2,7 +2,7 @@
 <resources>
     <string name="tv_backup_group">Sauvegarde TV</string>
     <string name="tv_backup_create">Créer une sauvegarde</string>
-    <string name="tv_backup_create_desc">Enregistrée dans l\'appli et copiée dans le dossier Download/ArchiveTune. Aucun sélecteur de fichiers nécessaire.</string>
+    <string name="tv_backup_create_desc">Enregistrée dans l\'appli et copiée dans le dossier Download/OpenMusix. Aucun sélecteur de fichiers nécessaire.</string>
     <string name="tv_backup_pick_file">Ouvrir un fichier de sauvegarde</string>
     <string name="tv_backup_pick_file_desc">Choisir un fichier .tvbackup copié depuis une autre TV ou une clé USB.</string>
     <string name="tv_backup_only_tv_title">Sauvegardes TV uniquement</string>
@@ -11,7 +11,7 @@
     <string name="tv_backup_none_title">Aucune sauvegarde</string>
     <string name="tv_backup_none_desc">Crée-en une ci-dessus, elle apparaîtra ici.</string>
     <string name="tv_backup_delete">Supprimer</string>
-    <string name="tv_backup_location_downloads">Dans Download/ArchiveTune</string>
+    <string name="tv_backup_location_downloads">Dans Download/OpenMusix</string>
     <string name="tv_backup_location_app">Dans l\'appli</string>
     <string name="tv_backup_saved_with_downloads">Sauvegarde enregistrée : %1$s (aussi dans Download/%2$s)</string>
     <string name="tv_backup_saved_app_only">Sauvegarde enregistrée dans l\'appli : %1$s</string>

@@ -57,7 +57,7 @@ object CrashReporter {
     private const val SESSION_LOG_FILE = "session_log.txt"
     private const val PREV_SESSION_LOG_FILE = "session_log.prev.txt"
     private const val SURFACED_MARKER = ".surfaced"
-    private const val PUBLIC_DIR_NAME = "ArchiveTune"
+    private const val PUBLIC_DIR_NAME = "OpenMusix"
 
     private const val SESSION_LOG_MAX_BYTES = 512 * 1024
     private const val SESSION_LOG_KEEP_ON_ROTATE = 128 * 1024
@@ -193,7 +193,7 @@ object CrashReporter {
     private fun buildReportHeader(): String {
         val ctx = appContext
         return buildString {
-            appendLine("ArchiveTune crash report")
+            appendLine("OpenMusix crash report")
             appendLine("time: ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())}")
             appendLine("app: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) ${BuildConfig.FLAVOR}")
             appendLine("device: ${Build.MANUFACTURER} ${Build.MODEL} (api ${Build.VERSION.SDK_INT}, ${Build.VERSION.RELEASE})")

@@ -203,7 +203,7 @@
     <string name="remove_from_library_confirm">Retirer « %1$s » de votre bibliothèque ?</string>
     <string name="export_all_songs">Exporter tous les titres</string>
     <string name="download_cover">Télécharger la pochette</string>
-    <string name="cover_saved">Pochette enregistrée dans Images/ArchiveTune</string>
+    <string name="cover_saved">Pochette enregistrée dans Images/OpenMusix</string>
     <string name="cover_save_failed">Impossible d\'enregistrer la pochette</string>
     <string name="cover_save_no_artwork">Aucune pochette disponible pour ce titre</string>
     <string name="cover_saving">Enregistrement de la pochette…</string>
@@ -318,11 +318,11 @@
     <string name="update">Mettre à jour</string>
     <string name="update_download_channel_name">Téléchargements de mises à jour</string>
     <string name="update_download_channel_desc">Progression des téléchargements de mises à jour dans l\'application</string>
-    <string name="update_download_notification_title">Mise à jour d\'ArchiveTune</string>
+    <string name="update_download_notification_title">Mise à jour d\'OpenMusix</string>
     <string name="update_download_progress_text">Téléchargement de la mise à jour — %1$d %%</string>
     <string name="update_download_progress_text_with_version">%1$s — %2$d %% téléchargé</string>
     <string name="update_download_complete_title">Mise à jour prête à installer</string>
-    <string name="update_download_complete_text">ArchiveTune %1$s a été téléchargé. Touchez pour installer.</string>
+    <string name="update_download_complete_text">OpenMusix %1$s a été téléchargé. Touchez pour installer.</string>
     <string name="update_download_failed">Échec du téléchargement de la mise à jour</string>
     <string name="new_release_notification_channel_name">Nouvelles sorties</string>
     <string name="new_release_notification_channel_desc">Notifications quand un artiste suivi sort de la nouvelle musique</string>
@@ -344,7 +344,7 @@
     <string name="onboarding_login_title">Synchronisez votre écoute</string>
     <string name="onboarding_login_subtitle">Connectez-vous pour synchroniser votre bibliothèque et votre historique entre appareils et obtenir une lecture plus fiable.</string>
     <string name="onboarding_login_optional">Facultatif. Vous pourrez vous connecter plus tard depuis les paramètres.</string>
-    <string name="onboarding_login_benefits_title">Votre compte aide ArchiveTune</string>
+    <string name="onboarding_login_benefits_title">Votre compte aide OpenMusix</string>
     <string name="onboarding_login_library_title">Synchroniser votre bibliothèque</string>
     <string name="onboarding_login_library_desc">Gardez votre musique et vos playlists enregistrées disponibles partout où vous écoutez.</string>
     <string name="onboarding_login_history_title">Garder votre historique</string>

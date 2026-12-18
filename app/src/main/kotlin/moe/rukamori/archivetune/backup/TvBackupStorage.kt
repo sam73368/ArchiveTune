@@ -28,7 +28,7 @@ data class TvBackupFile(
 )
 
 object TvBackupStorage {
-    const val DOWNLOADS_FOLDER = "ArchiveTune"
+    const val DOWNLOADS_FOLDER = "OpenMusix"
     private const val PRIVATE_FOLDER = "tv_backups"
     private const val MIME_TYPE = "application/octet-stream"
     private val extensionSuffix = ".${BackupPlatform.TV_FILE_EXTENSION}"

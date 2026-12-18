@@ -420,10 +420,10 @@ class AboutViewModel
                             url = ForkRepositoryUrl,
                         ),
                         AboutLinkUiModel(
-                            id = "website",
+                            id = "based_on_archivetune",
                             iconResId = R.drawable.website,
-                            labelResId = R.string.about_content_desc_website,
-                            url = "https://archivetune.koiiverse.cloud",
+                            labelResId = R.string.about_based_on_archivetune,
+                            url = "https://github.com/rukamori/ArchiveTune",
                         ),
                         AboutLinkUiModel(
                             id = "telegram",

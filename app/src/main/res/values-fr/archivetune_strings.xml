@@ -520,7 +520,7 @@
     <string name="year_in_music_empty_subtitle">Écoutez davantage de musique pendant %d et votre récapitulatif s\'affichera ici.</string>
     <string name="storage_location_free">%s libre</string>
     <string name="aod_customize_show_artist">Afficher l\'artiste</string>
-    <string name="storage_folder_not_writable">ArchiveTune ne peut pas enregistrer de fichiers de cache dans ce dossier.</string>
+    <string name="storage_folder_not_writable">OpenMusix ne peut pas enregistrer de fichiers de cache dans ce dossier.</string>
     <string name="ai_api_status_failed">L\'API a échoué. Veuillez réessayer après avoir mis à jour les paramètres.</string>
     <string name="storage_folder_unsupported">Ce dossier ne peut pas être utilisé par le cache multimédia basé sur des fichiers.</string>
     <string name="force_sync_on_switch_account">Forcer la synchronisation sur le compte Switch</string>
@@ -565,7 +565,7 @@
     <string name="storage_clear_downloads_progress">Suppression des téléchargements... %1$d %%</string>
     <string name="storage_clear_image_cache_progress">Effacement du cache d\'images... %1$d %%</string>
     <string name="storage_clear_canvas_cache_progress">Effacement du cache du canevas... %1$d %%</string>
-    <string name="storage_cache_clear_warning">Laissez ArchiveTune ouvert pendant la suppression des fichiers de cache.</string>
+    <string name="storage_cache_clear_warning">Laissez OpenMusix ouvert pendant la suppression des fichiers de cache.</string>
     <string name="history_duration_desc">Durée minimale d\'écoute pour qu\'un morceau soit considéré comme écouté</string>
     <string name="history_duration_seconds">%1$s s</string>
     <string name="top_albums">Meilleurs Albums</string>
@@ -580,7 +580,7 @@
     <string name="unblock_artist">Débloquer l\'artiste</string>
     <string name="music_recognition_settings">Paramètres de reconnaissance musicale</string>
     <string name="music_recognition_background_title">Reconnaissance en arrière-plan</string>
-    <string name="music_recognition_background_description">Lorsqu\'elle est activée, la vignette « Paramètres rapides » détecte la lecture audio sur cet appareil sans ouvrir ArchiveTune.</string>
+    <string name="music_recognition_background_description">Lorsqu\'elle est activée, la vignette « Paramètres rapides » détecte la lecture audio sur cet appareil sans ouvrir OpenMusix.</string>
     <string name="music_recognition_background_foss_description">La reconnaissance d\'arrière-plan n\'est pas disponible dans la version FOSS. La vignette « Paramètres rapides » ouvre à la place l\'écran de reconnaissance.</string>
     <string name="music_recognition_notification_channel_name">Reconnaissance musicale</string>
     <string name="music_recognition_notification_channel_description">Progrès et résultats en matière de reconnaissance musicale</string>
@@ -614,9 +614,9 @@
     <string name="plex_settings">Plex</string>
     <string name="plex_server">Serveur Plex</string>
     <string name="plex_integration_description">Écouter la musique de ton serveur Plex</string>
-    <string name="plex_intro">Connecte-toi avec ton compte Plex pour ajouter la musique de ton serveur à ArchiveTune. Ses artistes, albums et titres apparaissent dans ta bibliothèque et dans la recherche, et sont lus directement depuis ton serveur.</string>
+    <string name="plex_intro">Connecte-toi avec ton compte Plex pour ajouter la musique de ton serveur à OpenMusix. Ses artistes, albums et titres apparaissent dans ta bibliothèque et dans la recherche, et sont lus directement depuis ton serveur.</string>
     <string name="plex_sign_in">Se connecter avec Plex</string>
-    <string name="plex_sign_in_description">Ouvre plex.tv dans ton navigateur pour autoriser ArchiveTune</string>
+    <string name="plex_sign_in_description">Ouvre plex.tv dans ton navigateur pour autoriser OpenMusix</string>
     <string name="plex_status_waiting">En attente de l\'autorisation dans le navigateur…</string>
     <string name="plex_status_connecting">Connexion au serveur…</string>
     <string name="plex_status_no_server">Aucun serveur Plex trouvé sur ce compte</string>
@@ -630,7 +630,7 @@
     <string name="plex_sync_now">Synchroniser maintenant</string>
     <string name="plex_sync_now_description">Recharge les artistes, albums et titres du serveur</string>
     <string name="plex_sign_out">Déconnecter</string>
-    <string name="plex_sign_out_description">Retire le serveur et ses titres d\'ArchiveTune</string>
+    <string name="plex_sign_out_description">Retire le serveur et ses titres d\'OpenMusix</string>
     <string name="plex_sign_out_confirm">Les titres de ce serveur Plex seront retirés de ta bibliothèque. Tes fichiers sur le serveur ne sont pas touchés.</string>
     <string name="plex_on_your_server">Sur ton serveur Plex</string>
     <string name="plex_server_offline">plex.tv indique que ce serveur est hors ligne. Vérifie que l\'ordinateur qui fait tourner Plex est allumé et connecté à Internet.</string>

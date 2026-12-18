@@ -186,7 +186,7 @@ class AlbumKindRepository
             const val TAG = "AlbumKinds"
             const val STORE_FILE = "album_kinds_v1.json"
             const val BASE_URL = "https://musicbrainz.org/ws/2"
-            const val USER_AGENT = "ArchiveTune-Fork/1.0 ( https://github.com/sam73368/ArchiveTune )"
+            const val USER_AGENT = "OpenMusix/1.0 ( https://github.com/sam73368/OpenMusix )"
             const val PAGE_SIZE = 100
             const val MAX_PAGES = 5
             const val MAX_ARTISTS = 400

@@ -315,7 +315,7 @@ class LogcatViewModel
                                 .getOrElse { error -> "Diagnostic unavailable: ${error.message}\n" }
                         moe.rukamori.archivetune.utils.PublicDownloads.saveText(
                             appContext,
-                            "ArchiveTune-logs-$stamp.txt",
+                            "OpenMusix-logs-$stamp.txt",
                             summary + "\n== Logs (as shown) ==\n" + formatLogcat(entries),
                         )
                     }

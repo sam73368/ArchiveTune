@@ -77,7 +77,7 @@ object ListenBrainzManager {
                 additionalInfo.put(key, value)
             }
         }
-        additionalInfo.put("submission_client", "ArchiveTune")
+        additionalInfo.put("submission_client", "OpenMusix")
         return additionalInfo
     }
 

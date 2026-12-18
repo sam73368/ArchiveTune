@@ -267,7 +267,7 @@ private fun YearInMusicRecapScreen(
                             ComposeToImage.saveBitmapAsFile(
                                 context = context,
                                 bitmap = cardBitmap,
-                                fileName = "ArchiveTune_YearInMusic_${content.selectedYear}_${currentPage + 1}",
+                                fileName = "OpenMusix_YearInMusic_${content.selectedYear}_${currentPage + 1}",
                             )
                         val shareIntent =
                             Intent(Intent.ACTION_SEND).apply {

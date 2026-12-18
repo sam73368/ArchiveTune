@@ -2,7 +2,7 @@
 import os, re, subprocess, time
 import xml.etree.ElementTree as ET
 
-PKG = os.environ.get("PROBE_PKG", "moe.rukamori.archivetune.debug")
+PKG = os.environ.get("PROBE_PKG", "app.openmusix.debug")
 OUT = os.environ.get("PROBE_OUT", "probe-out")
 os.makedirs(OUT, exist_ok=True)
 report = open(os.path.join(OUT, "report.txt"), "w")

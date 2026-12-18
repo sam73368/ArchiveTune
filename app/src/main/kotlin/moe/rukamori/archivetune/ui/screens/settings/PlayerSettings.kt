@@ -1001,7 +1001,7 @@ internal fun PreferredArtworkProvider.displayName(): String =
         PreferredArtworkProvider.ORIGINAL_METADATA -> "Original metadata"
         PreferredArtworkProvider.TIDAL -> "Tidal"
         PreferredArtworkProvider.SPOTIFY_CANVAS -> "Spotify Canvas"
-        PreferredArtworkProvider.ARCHIVETUNE_CANVAS -> "ArchiveTune Canvas"
+        PreferredArtworkProvider.ARCHIVETUNE_CANVAS -> "OpenMusix Canvas"
     }
 
 @Composable
