@@ -96,7 +96,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-    applicationId = "app.openmusix"
+    applicationId = "moe.rukamori.archivetune"
         minSdk = 26
         targetSdk = 37
 

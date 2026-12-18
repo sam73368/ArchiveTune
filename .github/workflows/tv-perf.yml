@@ -94,7 +94,7 @@ jobs:
             if [ -f base.dm ]; then cp perf.apk base.apk; adb install-multiple -r -g base.apk base.dm || true; else adb install -r -g perf.apk; fi
             adb shell pm list packages | grep -q archivetune || adb install -r -g perf.apk
             python3 scripts/tv_perf.py || true
-            if [ -f base.dm ]; then adb uninstall app.openmusix.debug; adb install -r -g perf.apk && PERF_OUT=perf-out/plain PERF_PROFILE=0 python3 scripts/tv_perf.py; fi || true
+            if [ -f base.dm ]; then adb uninstall moe.rukamori.archivetune.debug; adb install -r -g perf.apk && PERF_OUT=perf-out/plain PERF_PROFILE=0 python3 scripts/tv_perf.py; fi || true
 
       - name: Summarize traces
         if: always()

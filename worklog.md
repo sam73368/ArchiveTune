@@ -7400,7 +7400,7 @@ Task: Rebrand the app as OpenMusix and move it to the new repository sam73368/Op
 
 Work Log:
 - Full history of sam73368/ArchiveTune pushed to sam73368/OpenMusix.
-- `applicationId` is now `app.openmusix` (CI builds: `app.openmusix.debug`, lite `app.openmusix.lite.debug`); the Kotlin namespace is unchanged. Shortcuts and TV probe scripts follow the new package.
+- `applicationId` stays `moe.rukamori.archivetune` so installed ArchiveTune builds update in place (an early OpenMusix build used `app.openmusix`, reverted). OpenMusix CI version codes start at 200000; one last build on the old repo points the updater to OpenMusix.
 - `app_name` is OpenMusix (main and debug); user-facing strings in every language say OpenMusix, except credit strings that name the original project.
 - New neon cyan/pink launcher icon (ring "O" + beamed note): adaptive foreground/background/monochrome PNGs, legacy PNGs, monochrome vector logos, TV banner, fastlane icon, README banner.
 - Updater, GitHub buttons and Discord defaults point to sam73368/OpenMusix; About shows Samy as the creator, the ArchiveTune team under "Largely inspired by ArchiveTune", and a "Based on ArchiveTune" credit link.
@@ -7408,4 +7408,4 @@ Work Log:
 - Nothing compiled locally.
 
 Stage Summary:
-- OpenMusix installs as a new app next to ArchiveTune; data moves with the app's backup/restore.
+- Existing ArchiveTune installs update to OpenMusix through the in-app updater, keeping their data.

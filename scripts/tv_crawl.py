@@ -2,7 +2,7 @@
 import os, re, subprocess, time, json
 import xml.etree.ElementTree as ET
 
-PKG = os.environ.get("PROBE_PKG", "app.openmusix.debug")
+PKG = os.environ.get("PROBE_PKG", "moe.rukamori.archivetune.debug")
 ACTIVITY = f"{PKG}/moe.rukamori.archivetune.MainActivity"
 OUT = os.environ.get("CRAWL_OUT", "crawl-out")
 STEPS = int(os.environ.get("CRAWL_STEPS", "14"))
