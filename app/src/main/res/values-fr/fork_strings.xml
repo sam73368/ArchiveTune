@@ -188,4 +188,7 @@
     <string name="auto_install_updates">Installer les mises à jour automatiquement</string>
     <string name="auto_install_updates_desc">Télécharge chaque nouvelle version en arrière-plan et lance son installation. Android ou Play Protect peuvent quand même demander une confirmation. Désactivé : une notification s\'affiche et vous installez quand vous voulez.</string>
     <string name="about_based_on_archivetune">Basé sur ArchiveTune de Rukamori (GPL-3.0)</string>
+    <string name="about_position_openmusix_creator">Créateur d\'OpenMusix</string>
+    <string name="about_position_archivetune_creator">Créateur d\'ArchiveTune</string>
+    <string name="about_inspired_by_archivetune">Grandement inspiré d\'ArchiveTune · équipe d\'origine</string>
 </resources>

@@ -851,7 +851,7 @@ private fun AboutSuccessContent(
             item(key = "team", contentType = "about_team_section") {
                 AboutContentContainer(horizontalPadding = horizontalContentPadding) {
                     TeamMemberSection(
-                        title = stringResource(R.string.about_archive_tune_team),
+                        title = stringResource(R.string.about_inspired_by_archivetune),
                         members = model.collaborators,
                         onOpenUri = onOpenUri,
                         glassBackdrop = glassBackdrop,

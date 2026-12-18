@@ -453,9 +453,27 @@ class AboutViewModel
                 leadDevelopers =
                     TeamMemberCollection.of(
                         TeamMember(
+                            avatarUrl = "https://avatars.githubusercontent.com/u/191870222?v=4",
+                            name = "Samy",
+                            positionResId = R.string.about_position_openmusix_creator,
+                            profileUrl = "https://github.com/sam73368",
+                            links =
+                                AboutLinkCollection.of(
+                                    AboutLinkUiModel(
+                                        id = "github",
+                                        iconResId = R.drawable.github,
+                                        labelResId = R.string.about_content_desc_github,
+                                        url = "https://github.com/sam73368",
+                                    ),
+                                ),
+                        ),
+                    ),
+                collaborators =
+                    TeamMemberCollection.of(
+                        TeamMember(
                             avatarUrl = "https://avatars.githubusercontent.com/u/107134739?v=4",
                             name = "morie",
-                            positionResId = R.string.about_position_lead_dev,
+                            positionResId = R.string.about_position_archivetune_creator,
                             profileUrl = "https://github.com/rukamori",
                             links =
                                 AboutLinkCollection.of(
@@ -479,9 +497,6 @@ class AboutViewModel
                                     ),
                                 ),
                         ),
-                    ),
-                collaborators =
-                    TeamMemberCollection.of(
                         TeamMember(
                             avatarUrl = "https://avatars.githubusercontent.com/u/89002922?v=4",
                             name = "Miko",

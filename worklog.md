@@ -7403,7 +7403,7 @@ Work Log:
 - `applicationId` is now `app.openmusix` (CI builds: `app.openmusix.debug`, lite `app.openmusix.lite.debug`); the Kotlin namespace is unchanged. Shortcuts and TV probe scripts follow the new package.
 - `app_name` is OpenMusix (main and debug); user-facing strings in every language say OpenMusix, except credit strings that name the original project.
 - New neon cyan/pink launcher icon (ring "O" + beamed note): adaptive foreground/background/monochrome PNGs, legacy PNGs, monochrome vector logos, TV banner, fastlane icon, README banner.
-- Updater, GitHub buttons and Discord defaults point to sam73368/OpenMusix; About shows a "Based on ArchiveTune" credit link.
+- Updater, GitHub buttons and Discord defaults point to sam73368/OpenMusix; About shows Samy as the creator, the ArchiveTune team under "Largely inspired by ArchiveTune", and a "Based on ArchiveTune" credit link.
 - Public folders (Download/OpenMusix, Pictures/OpenMusix) and the Plex product name use the new name. User-Agent strings and the archivetune:// OAuth callback keep the old name on purpose.
 - Nothing compiled locally.
 

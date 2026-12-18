@@ -399,4 +399,7 @@
     <string name="auto_install_updates">Install updates automatically</string>
     <string name="auto_install_updates_desc">Downloads each new build in the background and starts its installation. Android or Play Protect may still show a confirmation. Off: you get a notification and install when you choose.</string>
     <string name="about_based_on_archivetune">Based on ArchiveTune by Rukamori (GPL-3.0)</string>
+    <string name="about_position_openmusix_creator">Creator of OpenMusix</string>
+    <string name="about_position_archivetune_creator">Creator of ArchiveTune</string>
+    <string name="about_inspired_by_archivetune">Largely inspired by ArchiveTune · original team</string>
 </resources>
